@@ -41,7 +41,6 @@ export default function Habits() {
     return { up: pts(Math.abs(rate) || 0), down: pts(-Math.abs(rate) || 0) };
   }, [rate]);
 
-  const upRate = Math.abs(rate);
   const now = compound(rate, day);
   const xDay = PAD + (day / 365) * (W - PAD * 2);
   const yNow = H - PAD - clamp01(Math.sqrt(Math.max(0, now)) / Math.sqrt(38)) * (H - PAD * 2);
