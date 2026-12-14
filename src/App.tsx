@@ -5,6 +5,8 @@ import Hero from './components/Hero';
 import TimeDock from './components/TimeDock';
 import HumanLife from './components/HumanLife';
 import Goals from './components/Goals';
+import BeautyFame from './components/BeautyFame';
+import Perspective from './components/Perspective';
 
 function SkyWash() {
   const { t } = useTime();
@@ -25,8 +27,8 @@ function Shell() {
         <Hero />
         {/* sections are mounted here as they are built, one per commit */}
         <HumanLife />
-        <section id="beauty"><div className="wrap"><h2>Beauty &amp; fame</h2></div></section>
-        <section id="perspective"><div className="wrap"><h2>Perspective</h2></div></section>
+        <BeautyFame />
+        <Perspective />
         <Goals />
         <section id="habits"><div className="wrap"><h2>Habits</h2></div></section>
         <section id="planets"><div className="wrap"><h2>Planets</h2></div></section>
