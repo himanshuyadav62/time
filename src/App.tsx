@@ -8,6 +8,8 @@ import Goals from './components/Goals';
 import BeautyFame from './components/BeautyFame';
 import Perspective from './components/Perspective';
 import Habits from './components/Habits';
+import Planets from './components/Planets';
+import WorldNow from './components/WorldNow';
 
 function SkyWash() {
   const { t } = useTime();
@@ -32,8 +34,8 @@ function Shell() {
         <Perspective />
         <Goals />
         <Habits />
-        <section id="planets"><div className="wrap"><h2>Planets</h2></div></section>
-        <section id="world"><div className="wrap"><h2>The world, then &amp; now</h2></div></section>
+        <Planets />
+        <WorldNow />
         <section id="weeks"><div className="wrap"><h2>Life in weeks</h2></div></section>
         <section id="cosmic"><div className="wrap"><h2>Cosmic calendar</h2></div></section>
         <section id="sources"><div className="wrap"><h2>Sources &amp; credits</h2></div></section>
