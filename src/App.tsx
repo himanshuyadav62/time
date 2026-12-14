@@ -3,6 +3,8 @@ import { skyAt } from './lib/time';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import TimeDock from './components/TimeDock';
+import HumanLife from './components/HumanLife';
+import Goals from './components/Goals';
 
 function SkyWash() {
   const { t } = useTime();
@@ -22,10 +24,10 @@ function Shell() {
       <main>
         <Hero />
         {/* sections are mounted here as they are built, one per commit */}
-        <section id="life"><div className="wrap"><h2>A human life</h2><p className="lede">Coming next — the figure at the centre of this page.</p></div></section>
+        <HumanLife />
         <section id="beauty"><div className="wrap"><h2>Beauty &amp; fame</h2></div></section>
         <section id="perspective"><div className="wrap"><h2>Perspective</h2></div></section>
-        <section id="goals"><div className="wrap"><h2>Goals &amp; dreams</h2></div></section>
+        <Goals />
         <section id="habits"><div className="wrap"><h2>Habits</h2></div></section>
         <section id="planets"><div className="wrap"><h2>Planets</h2></div></section>
         <section id="world"><div className="wrap"><h2>The world, then &amp; now</h2></div></section>
