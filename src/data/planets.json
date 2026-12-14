@@ -1,0 +1,21 @@
+{
+  "intro": "Our neighbourhood is 4.6 billion years old and, by stellar standards, middle-aged. Scroll from its violent birth through today's calm orbits to the Sun's predicted red-giant old age — every date here is a published estimate, not a guess dressed as one.",
+  "timeline": [
+    { "when": "4.57 billion years ago", "title": "A cloud collapses", "text": "The solar system condenses from gas and dust. The Sun ignites at the centre; debris around it will become planets." },
+    { "when": "4.5 billion years ago", "title": "Earth and Moon", "text": "Earth forms, then a Mars-sized body strikes it; the debris gathers into the Moon. For a while, days last hours, not 24." },
+    { "when": "Today", "title": "The long calm", "text": "The Sun sits halfway through its roughly 10-billion-year main-sequence life, burning hydrogen into helium. All eight planets circle it in near-perfect regularity." },
+    { "when": "+2 billion years", "title": "Oceans evaporate", "text": "As the Sun slowly brightens, Earth's oceans begin to evaporate — the end of surface life as we know it, long before the finale (NASA)." },
+    { "when": "+5 to 6 billion years", "title": "Red giant", "text": "The Sun swells enormously, engulfing Mercury and Venus. Earth's fate is genuinely uncertain — models disagree on whether it is swallowed or scorched and pushed outward (NASA)." },
+    { "when": "Afterwards", "title": "White dwarf ember", "text": "The Sun sheds its outer layers as a planetary nebula and shrinks to an Earth-sized white dwarf: hot, dim, and cooling for trillions of years. Surviving outer planets orbit on, in the cold." }
+  ],
+  "planets": [
+    { "name": "Mercury", "period": 0.241, "diameterRatio": 0.383, "file": "Mercury (1).jpg", "credit": "Mercury mosaic via Wikimedia Commons", "licence": "See Commons file page", "blurb": "The sprinter. Smallest planet, closest to the Sun — a year there lasts 88 Earth days, and one full day-night cycle takes 176 of them." },
+    { "name": "Venus", "period": 0.615, "diameterRatio": 0.949, "file": "Venus globe.jpg", "credit": "NASA/JPL, 1991", "licence": "Public domain", "blurb": "Earth's near-twin in size, spinning backwards under crushing clouds. One Venusian year is shorter than one Venusian day." },
+    { "name": "Earth", "period": 1, "diameterRatio": 1, "file": "The Earth seen from Apollo 17.jpg", "credit": "NASA / Apollo 17 crew, 7 December 1972", "licence": "Public domain", "blurb": "The yardstick — and so far the only known home. In 1972 this 'Blue Marble' photograph became the most reproduced image in history." },
+    { "name": "Mars", "period": 1.88, "diameterRatio": 0.532, "file": "Mars Hubble.jpg", "credit": "NASA & Hubble Heritage Team, 2001", "licence": "Public domain", "blurb": "The rust-red desert with the tallest volcano we know. Its seasons last nearly twice as long as ours; its year is 687 Earth days." },
+    { "name": "Jupiter", "period": 11.9, "diameterRatio": 11.21, "file": "Jupiter and its shrunken Great Red Spot (cropped).jpg", "credit": "NASA, ESA & A. Simon, 2014", "licence": "Public domain", "blurb": "The giant. More massive than all other planets combined, with a storm larger than Earth that has raged for centuries." },
+    { "name": "Saturn", "period": 29.4, "diameterRatio": 9.45, "file": "Saturn during Equinox.jpg", "credit": "NASA, 2008", "licence": "Public domain", "blurb": "The rings are almost pure water ice, in places only metres thick — yet they span 280,000 km. Saturn would float in a big enough bathtub." },
+    { "name": "Uranus", "period": 83.7, "diameterRatio": 4.01, "file": "Uranus2.jpg", "credit": "NASA/JPL-Caltech, 1986", "licence": "Public domain", "blurb": "The sideways planet: knocked onto its side long ago, it rolls around the Sun with its rings standing vertical. Each season lasts 21 years." },
+    { "name": "Neptune", "period": 163.7, "diameterRatio": 3.88, "file": "Neptune Voyager2 color calibrated.png", "credit": "NASA / Voyager 2, 1989", "licence": "CC0", "blurb": "The far blue. Found by mathematics before telescopes in 1846, it has completed just over one orbit since its discovery year." }
+  ]
+}

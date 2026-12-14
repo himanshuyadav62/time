@@ -1,0 +1,15 @@
+{
+  "intro": "No invented photographs, dates or statistics. Images come only from Wikimedia Commons (public domain / CC0 / CC BY / CC BY-SA) and carry their licence on the image's own Commons file page. Key facts:",
+  "facts": [
+    { "label": "Planetary periods & sizes — NASA Planetary Fact Sheet (ratio-to-Earth table)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html", "used": "Planet cards & planetary-age calculator" },
+    { "label": "The Sun's future: oceans ~2 Gyr, red giant ~5–6 Gyr, white dwarf — NASA Science", "url": "https://science.nasa.gov/big-idea-3-3-intermediate-level-guiding-question/", "used": "Planets timeline" },
+    { "label": "Will the Sun burn out? — NASA (10-billion-year lifetime; halfway now)", "url": "https://www.nasa.gov/directorates/smd/will-the-sun-ever-burn-out-we-asked-a-nasa-expert-episode-60/", "used": "Planets timeline" },
+    { "label": "Cosmic Calendar dates (13.787 Gyr scale, after Carl Sagan)", "url": "https://en.wikipedia.org/wiki/Cosmic_Calendar", "used": "Cosmic calendar" },
+    { "label": "Lifespan development & Erikson's stages — OpenStax Psychology 2e", "url": "https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development", "used": "Human life & goals sections" },
+    { "label": "Global life expectancy 73.3 years (2023) — WHO Global Health Observatory", "url": "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-life-expectancy-and-healthy-life-expectancy", "used": "Life in weeks (context marker — an average, not a prediction)" },
+    { "label": "1% compounding illustration (1.01^365 = 37.78; 0.99^365 = 0.03) — James Clear, Atomic Habits ch. 1", "url": "https://jamesclear.com/atomic-habits", "used": "Habits section (with limits panel)" },
+    { "label": "Apollo 17 'Blue Marble', 7 Dec 1972 — NASA", "url": "https://www.nasa.gov/mission/apollo-17/", "used": "Earth card" },
+    { "label": "Apollo 8 'Earthrise', 24 Dec 1968 — NASA (via Wikimedia Commons)", "url": "https://commons.wikimedia.org/wiki/File:Earthrise.jpg", "used": "Hero imagery option / credits" }
+  ],
+  "imagesNote": "Every image is served from Wikimedia Commons via Special:FilePath. Each file's credit line and licence are stored in the JSON content files (src/data/*.json) and displayed beside the image. Public-domain and CC0 works need no permission; CC BY / CC BY-SA works are credited to their creators as listed."
+}

@@ -1,0 +1,30 @@
+{
+  "intro": "Fame photographs a face at one age and asks the world to remember it forever. Time declines. These four lives were photographed decades apart — drag the sun and watch a younger self hand over to an older one. No rankings, no verdicts: just the years, honestly labelled.",
+  "note": "Every photograph below is dated (or circa-dated), freely licensed, and credited. Beauty standards themselves have a history — the flapper silhouette of the 1920s, screen-glamour of the 1950s, and today's slower, kinder gaze at silver hair are all fashions of their times, not laws of nature.",
+  "figures": [
+    {
+      "name": "Albert Einstein", "years": "1879 – 1955", "role": "Physicist",
+      "young": { "file": "Einstein 1921 by F Schmutzer - restoration.jpg", "label": "1921 · age 42", "credit": "Ferdinand Schmutzer, 1921", "licence": "Public domain" },
+      "old": { "file": "Albert Einstein sticks his tongue.jpg", "label": "14 March 1951 · age 72", "credit": "International News Service, 1951", "licence": "Public domain" },
+      "caption": "The most famous face of the 20th century ends up remembered for sticking its tongue out at a camera on its 72nd birthday. Fame asked for a genius; time delivered a grandfather with a sense of humour."
+    },
+    {
+      "name": "Marie Curie", "years": "1867 – 1934", "role": "Physicist & chemist, two Nobel Prizes",
+      "young": { "file": "Marie Curie in her laboratory.jpg", "label": "c. 1900 · about age 33", "credit": "Unknown author, c. 1900", "licence": "Public domain" },
+      "old": { "file": "Marie Curie c. 1920s.jpg", "label": "c. 1920 · about age 53", "credit": "Henri Manuel, c. 1920", "licence": "Public domain" },
+      "caption": "In 1903 she became the first woman to win a Nobel Prize; in 1911, the first person ever to win two, in two sciences. The laboratory years were the glamorous ones — and they were spent in a draughty shed."
+    },
+    {
+      "name": "Maya Angelou", "years": "1928 – 2014", "role": "Poet & author",
+      "young": { "file": "Portrait photograph of Maya Angelou, c. 1955.jpg", "label": "c. 1955 · about age 27", "credit": "Unknown author, c. 1955", "licence": "Public domain" },
+      "old": { "file": "Portrait photograph of Maya Angelou, c. 1974.webp", "label": "c. 1974 · about age 46", "credit": "Unknown author, c. 1974", "licence": "Public domain" },
+      "caption": "'Still I'll rise' was published in 1978 — after both of these photographs. What the camera calls ageing, her readers call authority arriving."
+    },
+    {
+      "name": "Audrey Hepburn", "years": "1929 – 1993", "role": "Actor & humanitarian",
+      "young": { "file": "Audrey Hepburn 1953.jpg", "label": "1953 · age 24", "credit": "Via Wikimedia Commons, 1953", "licence": "CC0" },
+      "old": { "file": "Audrey Hepburn in 1966.jpg", "label": "16 September 1966 · age 37", "credit": "Anefo, 1966", "licence": "CC BY-SA 3.0 NL" },
+      "caption": "Hepburn's 1950s screen image defined an era's idea of elegance — gamine, not glamorous. By the 1960s the same face had traded novelty for something sturdier, and later still for decades of humanitarian work with UNICEF."
+    }
+  ]
+}

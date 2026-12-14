@@ -1,0 +1,18 @@
+{
+  "intro": "Compress 13.787 billion years into one calendar year. Midnight on 1 January is the Big Bang; the last second of 31 December is now. Drag the year and watch humanity arrive — very, very late, and in a hurry.",
+  "note": "Dates after Carl Sagan's Cosmic Calendar (The Dragons of Eden, 1977), rescaled to the current 13.787-billion-year age of the universe. Individual dates are rounded teaching values, not precision measurements.",
+  "events": [
+    { "gya": 13.787, "label": "The Big Bang", "note": "Space, time, matter and energy begin. The cosmic background radiation is last emitted about 14 minutes later." },
+    { "gya": 12.85, "label": "First galaxies", "note": "Gravity gathers the first stars into galaxies within the universe's first billion years." },
+    { "gya": 11, "label": "The Milky Way forms", "note": "Our home galaxy takes shape around 1 March on this clock." },
+    { "gya": 4.57, "label": "The Solar System forms", "note": "9 September. A collapsing cloud spins up; the Sun ignites at the centre." },
+    { "gya": 4.5, "label": "Earth and the Moon", "note": "14 September. Our planet accretes, then a giant impact launches the Moon." },
+    { "gya": 0.541, "label": "Cambrian explosion", "note": "Hard-bodied, complex animal life erupts into the oceans around mid-December." },
+    { "gya": 0.066, "label": "Dinosaurs end", "note": "An asteroid impact closes the Cretaceous on 30 December. Mammals inherit the stage." },
+    { "gya": 0.028, "label": "Apes appear", "note": "31 December, about 06:05. The branch leading to us is now less than a day old." },
+    { "gya": 0.007, "label": "Human and chimp lines split", "note": "31 December, about 20:00 — four hours to midnight." },
+    { "gya": 0.0028, "label": "Stone tools & early Homo", "note": "31 December, about 22:24. On the last evening, our lineage picks up tools." },
+    { "gya": 0.0003, "label": "Homo sapiens", "note": "About 300,000 years ago — roughly 23:52 on 31 December. Writing won't exist for another 23:59-and-change." },
+    { "gya": 0.000012, "label": "Agriculture", "note": "About 12,000 years ago — 23:59:32. Farming, then cities, then everything we call 'history', in the final half-minute." }
+  ]
+}

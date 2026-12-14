@@ -1,0 +1,50 @@
+{
+  "intro": "Drag the sun. Watch one life move from first steps to final chapters — not just the body changing, but what the mind is busy with, what matters most, and what quietly frightens us at each stage.",
+  "stages": [
+    {
+      "id": "child", "name": "Child", "ages": "0 – 12", "min": 0, "max": 12,
+      "headline": "The world is enormous, and you are new in it.",
+      "body": "Growing at full speed. Baby teeth give way to adult ones, limbs lengthen, the brain builds itself through play, questions and imitation.",
+      "mind": "Concrete and magical at once. Time is mostly 'now'. Fairness is absolute; imagination is a second reality you can visit at will.",
+      "priorities": "Safety, snacks, being chosen for the team, staying up five more minutes, and knowing exactly who your people are.",
+      "fears": "Separation from caregivers, the dark, getting lost, and adults being angry. Small fears feel enormous.",
+      "milestones": ["First steps to first journeys alone", "Language explodes", "School: competence is tested daily", "Friendship becomes a country of its own"]
+    },
+    {
+      "id": "youth", "name": "Youth", "ages": "13 – 25", "min": 13, "max": 25,
+      "headline": "Who am I — and who will have me?",
+      "body": "Puberty reshapes everything: height spurts, voices drop or soften, hunger becomes legendary. The body arrives at adult size before the life does.",
+      "mind": "Abstract thought switches on. Identity is the great project: try on selves, bands, beliefs and friendships like clothes. Parents shift from gods to people.",
+      "priorities": "Belonging, first freedoms, first love, exams and exits — and any door that leads out of childhood.",
+      "fears": "Embarrassment in public, being ordinary, choosing wrong, and discovering the adult world has no instructions included.",
+      "milestones": ["Abstract thinking emerges", "Identity vs. role confusion (Erikson)", "First work, first heartbreak", "Leaving home — or watching friends leave"]
+    },
+    {
+      "id": "adult", "name": "Adult", "ages": "26 – 64", "min": 26, "max": 64,
+      "headline": "Building a life while living it.",
+      "body": "Physical peak comes early in this stretch — strength, speed and senses — then a slow, honest decline: reading glasses, greying hair, creaks with weather reports attached.",
+      "mind": " crystallised knowledge keeps growing even as raw speed eases. Judgement deepens: fewer certainties, better questions.",
+      "priorities": "Work that matters, people who depend on you, money for rent and future, love maintained on purpose this time.",
+      "fears": "Running out of time or money, failing the people counting on you, and the mirror delivering birthdays faster each year.",
+      "milestones": ["Peak physical function in the 20s", "Generativity: raising, mentoring, making (Erikson)", "The sandwich years: children and parents both need you", "Midlife asks: is this the life I meant?"]
+    },
+    {
+      "id": "old", "name": "Old", "ages": "65 – 85", "min": 65, "max": 85,
+      "headline": "Memory becomes a library you finally have time to read.",
+      "body": "Slower steps, lighter sleep, senses dimming at the edges. The body asks for maintenance — and gives back a surprising amount of calm in return.",
+      "mind": "Life review: sorting what it all meant. Emotional tuning improves for many — less appetite for drama, more for meaning. Experience outruns speed.",
+      "priorities": "Health, grandchildren, friends who remain, unfinished kindnesses, and days with no appointments in them.",
+      "fears": "Pain, dependence, being forgotten — and outliving the people who made the story make sense.",
+      "milestones": ["Retirement rewrites every weekday", "Integrity vs. despair (Erikson)", "The body keeps a diary written in aches", "Wisdom becomes a daily practice, not a title"]
+    },
+    {
+      "id": "gone", "name": "Gone", "ages": "86 +", "min": 86, "max": 100,
+      "headline": "What remains is every life you touched.",
+      "body": "The body rests. What it built in other people does not.",
+      "mind": "In those who remember: habits you taught, phrases you coined, courage you lent. Memory is the afterlife we actually get to witness.",
+      "priorities": "For the living: stories told well, belongings passed with love, and grief carried gently.",
+      "fears": "For the living, mostly one: that the story fades. Telling it is the cure.",
+      "milestones": ["Stories outlive their teller", "Objects become relics, then heirlooms", "A name joins the family weather", "Love, redistributed"]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "intro": "Pick a word — money, love, success, parents, death. Then meet the same person describing it at 5, 20, 40 and 70. Nothing about the word changes. Everything about the describer does.",
+  "topics": [
+    {
+      "topic": "Money", "icon": "◉",
+      "views": {
+        "5": "Coins are treasure. Bigger coins are more treasure. A coin dropped down a drain is a tragedy on the scale of history.",
+        "20": "Money is freedom with a price tag. Earn it fast, spend it braver. Broke feels like a personality flaw to fix by Friday.",
+        "40": "Money is rent, reserves and responsibility. It buys options — and quietly charges interest in worry.",
+        "70": "Money is a tool that finally looks like a tool. Enough is enough; the rest is time you cannot buy back."
+      }
+    },
+    {
+      "topic": "Love", "icon": "♥",
+      "views": {
+        "5": "Love is who shares their crisps and says sorry first. Also: whoever holds your hand crossing the road.",
+        "20": "Love is weather — sudden, total, possibly permanent. Every song is suddenly about one specific person.",
+        "40": "Love is maintenance and mystery. Less fireworks, more hearth fire: showing up on the dull Tuesdays too.",
+        "70": "Love is a long conversation with fewer and fewer people left who remember the beginning. Every ordinary day feels borrowed and precious."
+      }
+    },
+    {
+      "topic": "Success", "icon": "★",
+      "views": {
+        "5": "Success is a star on the chart and being picked first. Also finishing drawing before the crayon breaks.",
+        "20": "Success is being noticed: the offer, the followers, the applause — proof the bet on yourself was right.",
+        "40": "Success is a compound noun: a household that works, work with meaning, health held together with string and sleep.",
+        "70": "Success is who calls, who visits, and whether the grandchildren run to the door. The trophy shelf has been replaced by people."
+      }
+    },
+    {
+      "topic": "Parents", "icon": "⌂",
+      "views": {
+        "5": "Parents are the weather system of the universe. They know where things are. They are in charge of snacks and thunder.",
+        "20": "Parents are the previous generation's draft of life — to be thanked, gently corrected, and absolutely not copied point for point.",
+        "40": "Parents become people: tired, funny, frightened of the same things you are. You start translating their advice into your child's future.",
+        "70": "Parents are the house you grew up in, now mostly in memory. Their phrases run through your head like a radio you never switched off."
+      }
+    },
+    {
+      "topic": "Death", "icon": "◐",
+      "views": {
+        "5": "Death is what happened to the goldfish, and also what villains in stories keep failing to stay dead from. It is far away and mostly theoretical.",
+        "20": "Death is other people's parents, statistics, and a reason to live loudly now. Invincible is the default setting.",
+        "40": "Death moves into the family group chat: a parent's scan, a friend's empty chair. Planning becomes a form of love.",
+        "70": "Death is a neighbour whose knock you can hear in the corridor — less terrifying for being expected, more precious for every day it waits. The question changes from 'why?' to 'what did I do with the time?'"
+      }
+    }
+  ]
+}
