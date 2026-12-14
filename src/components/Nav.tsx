@@ -3,7 +3,7 @@ import { useTime } from '../context/TimeContext';
 const LINKS = [
   ['#life', 'A Life'], ['#beauty', 'Beauty & Fame'], ['#perspective', 'Perspective'],
   ['#goals', 'Goals'], ['#habits', 'Habits'], ['#planets', 'Planets'], ['#world', 'World'],
-  ['#cosmic', 'Cosmic year'], ['#sources', 'Sources'],
+  ['#weeks', 'Your weeks'], ['#cosmic', 'Cosmic year'], ['#letter', 'Letter'], ['#today', 'Today'], ['#sources', 'Sources'],
 ] as const;
 
 export default function Nav() {

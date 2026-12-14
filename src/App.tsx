@@ -10,6 +10,11 @@ import Perspective from './components/Perspective';
 import Habits from './components/Habits';
 import Planets from './components/Planets';
 import WorldNow from './components/WorldNow';
+import LifeInWeeks from './components/LifeInWeeks';
+import CosmicCalendar from './components/CosmicCalendar';
+import FutureLetter from './components/FutureLetter';
+import Ending from './components/Ending';
+import Sources from './components/Sources';
 
 function SkyWash() {
   const { t } = useTime();
@@ -36,10 +41,12 @@ function Shell() {
         <Habits />
         <Planets />
         <WorldNow />
-        <section id="weeks"><div className="wrap"><h2>Life in weeks</h2></div></section>
-        <section id="cosmic"><div className="wrap"><h2>Cosmic calendar</h2></div></section>
-        <section id="sources"><div className="wrap"><h2>Sources &amp; credits</h2></div></section>
+        <LifeInWeeks />
+        <CosmicCalendar />
+        <FutureLetter />
+        <Ending />
       </main>
+      <Sources />
       <TimeDock />
     </>
   );
