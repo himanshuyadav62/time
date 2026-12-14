@@ -82,7 +82,7 @@ html[data-motion="reduced"] * { transition-duration: .001s !important; animation
 .nav-inner { display: flex; align-items: center; gap: 18px; height: 62px; }
 .logo { font-family: var(--disp); font-weight: 700; font-size: 1.25rem; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .logo .orb { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(from 210deg, #ffb35c, #ff8a5c 30%, #a78bfa 55%, #2b2f4a 78%, #ffb35c); box-shadow: 0 0 14px rgba(255,179,92,.55); flex: none; }
-.nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 0 1 auto; }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-links a { text-decoration: none; font-size: .88rem; font-weight: 500; color: var(--ink2); padding: 8px 11px; border-radius: 999px; white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); background: var(--line2); }
@@ -91,7 +91,7 @@ html[data-motion="reduced"] * { transition-duration: .001s !important; animation
   background: var(--card); color: var(--ink); display: grid; place-items: center; font-size: 1.05rem;
 }
 .iconbtn:hover { border-color: var(--accent); color: var(--accent); }
-@media (max-width: 760px) { .nav-links { display: none; } }
+@media (max-width: 1180px) { .nav-links { display: none; } }
 
 /* ---------- hero ---------- */
 .hero { padding: 170px 0 90px; text-align: center; overflow: hidden; }
@@ -104,8 +104,8 @@ html[data-motion="reduced"] * { transition-duration: .001s !important; animation
   box-shadow: 0 0 90px 18px rgba(255,170,80,.35), 0 30px 80px rgba(0,0,0,.5);
   transition: box-shadow .3s linear, filter .3s linear;
 }
-.hero h1 { font-size: clamp(3rem, 10vw, 7.5rem); font-weight: 560; }
-.hero .sub { max-width: 38em; margin: 20px auto 0; color: var(--ink2); font-size: clamp(1.02rem, 2.2vw, 1.28rem); }
+.hero h1 { font-size: clamp(3rem, 10vw, 7.5rem); font-weight: 560; text-shadow: 0 2px 30px rgba(8,8,18,.35); }
+.hero .sub { max-width: 38em; margin: 20px auto 0; color: color-mix(in srgb, var(--ink) 90%, transparent); font-size: clamp(1.02rem, 2.2vw, 1.28rem); text-shadow: 0 1px 16px rgba(8,8,18,.55); }
 .hero-clock {
   font-family: var(--grotesk); margin-top: 26px; display: inline-flex; gap: 10px; align-items: baseline;
   border: 1px solid var(--line); border-radius: 999px; padding: 10px 22px; background: color-mix(in srgb, var(--card) 78%, transparent);
@@ -134,7 +134,7 @@ html[data-motion="reduced"] .scrollhint { animation: none; }
 .dock-labels { display: flex; justify-content: space-between; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; padding: 0 2px; }
 .dock-readout { font-family: var(--grotesk); font-size: .82rem; color: var(--ink2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dock-readout b { color: var(--accent); }
-@media (max-width: 560px) { .dock-readout { display: none; } }
+@media (max-width: 560px) { .dock-readout { display: none; } .dock-labels { display: none; } }
 
 /* range inputs */
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; cursor: pointer; }
@@ -190,7 +190,8 @@ textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
 .life-stage-name { font-family: var(--disp); font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1; }
 .life-age { font-family: var(--grotesk); color: var(--accent); font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 .figure-stage { display: grid; grid-template-columns: 280px 1fr; gap: 34px; align-items: start; }
-@media (max-width: 760px) { .figure-stage { grid-template-columns: 1fr; } .figure-box { max-width: 240px; margin-inline: auto; } }
+.figure-box { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line2); border-radius: var(--radius); padding: 20px 18px 14px; }
+@media (max-width: 760px) { .figure-stage { grid-template-columns: 1fr; } .figure-box { max-width: 300px; margin-inline: auto; width: 100%; } }
 .aspects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 620px) { .aspects { grid-template-columns: 1fr; } }
 .aspect { border-left: 3px solid var(--accent); background: var(--line2); border-radius: 0 14px 14px 0; padding: 14px 18px; }
