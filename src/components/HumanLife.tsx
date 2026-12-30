@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTime } from '../context/TimeContext';
 import { SectionHead, Reveal } from './shared';
 import { lerp, skyAt, clamp01 } from '../lib/time';
@@ -14,7 +14,7 @@ function stageAt(age: number): Stage {
 /**
  * Editorial exhibition plate: a solar life-arc dial (age 0 → 90) paired with a
  * graceful sculpted silhouette that grows from child to poised adult, leans
- * gently with a gold staff in elder years, and dissolves into warm light.
+ * gently with a gold staff in elder years, and softens into warm twilight light.
  */
 function LifeArcStage({ age }: { age: number }) {
   const frac = clamp01(age / 90);
@@ -41,8 +41,8 @@ function LifeArcStage({ age }: { age: number }) {
   const leanDeg = age < 54 ? 0 : lerp(0, 14, Math.min(1, (age - 54) / 34));
   const lean = (leanDeg * Math.PI) / 180;
   const caneAlpha = age < 66 ? 0 : clamp01((age - 66) / 10);
-  const fadeOut = age >= 85 ? clamp01((age - 85) / 5) : 0;
-  const figOpacity = lerp(1, 0.14, fadeOut);
+  const fadeOut = age >= 86 ? clamp01((age - 86) / 4) : 0;
+  const figOpacity = lerp(1, 0.34, fadeOut);
   const starAlpha = age > 68 ? clamp01((age - 68) / 20) : 0;
 
   const groundY = 278;
@@ -62,7 +62,6 @@ function LifeArcStage({ age }: { age: number }) {
   const coatHemW = 20 * grow;
   const coatHemY = hipY + 26 * grow;
 
-  // Continuous editorial silhouette: neck, sculpted shoulders, tapered waist, graceful coat hem
   const bodySilhouette = [
     `M ${shX - 4.5 * grow} ${shY - 2}`,
     `Q ${shX - shW * 0.9} ${shY + 1} ${shX - shW} ${shY + 11 * grow}`,
@@ -72,7 +71,6 @@ function LifeArcStage({ age }: { age: number }) {
     `Q ${shX + shW * 0.9} ${shY + 1} ${shX + 4.5 * grow} ${shY - 2} Z`,
   ].join(' ');
 
-  // Tapered stance legs
   const leftLeg = [
     `M ${hipX - 11 * grow} ${coatHemY - 4}`,
     `L ${hipX - 13 * grow} ${groundY}`,
@@ -117,7 +115,6 @@ function LifeArcStage({ age }: { age: number }) {
         </linearGradient>
       </defs>
 
-      {/* Subtle dusk starlight */}
       {starAlpha > 0 && (
         <g fill="var(--accent)" opacity={starAlpha * 0.72}>
           {[
@@ -133,7 +130,6 @@ function LifeArcStage({ age }: { age: number }) {
         </g>
       )}
 
-      {/* Concentric astronomical reference rings & warm central aura */}
       <circle cx={arcCx} cy={arcCy - 68} r="76" fill="url(#life-aura)" />
       <circle cx={arcCx} cy={arcCy} r="88" fill="none" stroke="var(--line-soft)" strokeDasharray="2 6" />
       <path
@@ -143,7 +139,6 @@ function LifeArcStage({ age }: { age: number }) {
         strokeWidth="1"
       />
 
-      {/* Active burnished-gold elapsed arc */}
       {frac > 0.01 && (
         <path
           d={`M ${arcStartX} ${arcCy} A ${arcRx} ${arcRy} 0 0 1 ${sunX.toFixed(1)} ${sunY.toFixed(1)}`}
@@ -154,7 +149,6 @@ function LifeArcStage({ age }: { age: number }) {
         />
       )}
 
-      {/* Age ticks along the solar arc */}
       {ticks.map((mark) => {
         const th = lerp(Math.PI, 0, mark / 90);
         const x1 = arcCx + Math.cos(th) * (arcRx - 4);
@@ -188,22 +182,18 @@ function LifeArcStage({ age }: { age: number }) {
         );
       })}
 
-      {/* Live solar orb on arc */}
       <circle cx={sunX} cy={sunY} r="42" fill="url(#life-solar-glow)" />
       <circle cx={sunX} cy={sunY} r="7" fill="var(--accent)" />
       <circle cx={sunX} cy={sunY} r="12.5" fill="none" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="1" />
 
-      {/* Ground horizon hairline & subtle shadow */}
       <line x1="18" y1={groundY} x2="302" y2={groundY} stroke="var(--line)" strokeWidth="1" />
       <ellipse cx={hipX} cy={groundY + 1} rx={28 * grow} ry="4" fill="var(--ink)" opacity={0.12 * figOpacity} />
 
-      {/* Graceful sculpted editorial silhouette */}
       <g opacity={figOpacity}>
         <path d={leftLeg} fill="url(#life-sil-grad)" />
         <path d={rightLeg} fill="url(#life-sil-grad)" />
         <path d={bodySilhouette} fill="url(#life-sil-grad)" />
 
-        {/* Subtle elder arm reaching to gold staff only when cane appears */}
         {caneAlpha > 0 && (
           <path
             d={`M ${shX + shW - 3} ${shY + 12 * grow} Q ${shX + shW + 9 * grow} ${shY + torsoH * 0.36} ${caneHandX} ${caneHandY}`}
@@ -215,7 +205,6 @@ function LifeArcStage({ age }: { age: number }) {
           />
         )}
 
-        {/* Subtle waist contour highlight */}
         <line
           x1={hipX - waistW}
           y1={hipY}
@@ -226,7 +215,6 @@ function LifeArcStage({ age }: { age: number }) {
           strokeWidth="1"
         />
 
-        {/* Sculpted head with warm solar rim-light */}
         <circle cx={headCx} cy={headCy} r={headR} fill="url(#life-sil-grad)" />
         <path
           d={`M ${headCx - headR * 0.72} ${headCy - headR * 0.55} A ${headR} ${headR} 0 0 1 ${headCx + headR * 0.75} ${headCy - headR * 0.45}`}
@@ -238,7 +226,6 @@ function LifeArcStage({ age }: { age: number }) {
         />
       </g>
 
-      {/* Slender burnished-gold walking staff in elder years */}
       {caneAlpha > 0 && (
         <g opacity={caneAlpha * figOpacity}>
           <path
@@ -257,7 +244,6 @@ function LifeArcStage({ age }: { age: number }) {
         </g>
       )}
 
-      {/* Luminous departing motes after age 85 */}
       {fadeOut > 0 && (
         <g fill="var(--accent)">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => {
@@ -276,7 +262,6 @@ function LifeArcStage({ age }: { age: number }) {
         </g>
       )}
 
-      {/* Horizon legend */}
       <text x="28" y="302" fill="var(--muted)" fontSize="9.5" fontFamily="var(--mono)" letterSpacing="1.2">
         DAWN · 0
       </text>
@@ -289,6 +274,7 @@ function LifeArcStage({ age }: { age: number }) {
 
 export default function HumanLife() {
   const { t, setT } = useTime();
+  const [showThread, setShowThread] = useState(false);
   const age = t * 90;
   const stage = useMemo(() => stageAt(age), [age]);
 
@@ -355,9 +341,43 @@ export default function HumanLife() {
 
             <div key={stage.id} className="stagefade">
               <div className="life-dossier-head">
-                <p className="eyebrow plain">Ages {stage.ages}</p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <p className="eyebrow plain">Ages {stage.ages}</p>
+                  <button
+                    type="button"
+                    className="sync-toggle"
+                    aria-pressed={showThread}
+                    onClick={() => setShowThread((v) => !v)}
+                  >
+                    <span aria-hidden="true">{showThread ? '●' : '○'}</span>
+                    Thread of Awareness
+                  </button>
+                </div>
                 <h3 className="life-stage-title">{stage.name}</h3>
                 <p className="life-stage-epigraph">“{stage.headline}”</p>
+
+                <div
+                  style={{
+                    marginTop: 14,
+                    padding: '12px 16px',
+                    borderLeft: '2px solid var(--sage)',
+                    background: showThread ? 'var(--sage-soft)' : 'transparent',
+                    borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
+                    transition: 'background 0.25s ease',
+                  }}
+                >
+                  <p className="small" style={{ color: 'var(--ink-2)', fontStyle: 'italic' }}>
+                    {life.awarenessNote}
+                  </p>
+                  {showThread && (
+                    <p className="small stagefade" style={{ marginTop: 6, color: 'var(--ink)' }}>
+                      <span className="mono-num" style={{ color: 'var(--sage)', marginRight: 8 }}>
+                        {stage.name.toUpperCase()} ·
+                      </span>
+                      {stage.awareness}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div className="dossier-grid">

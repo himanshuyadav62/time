@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SectionHead, Reveal } from './shared';
 import { useTime } from '../context/TimeContext';
-import { parseLocalDate, weeksLived, fmt } from '../lib/time';
+import { parseLocalDate, exactAgeYears, weeksLived, fmt } from '../lib/time';
 
 const WEEKS_PER_ROW = 52;
 
@@ -10,12 +10,16 @@ function formatPlainSeconds(sec: number): string {
   return `${Math.round(sec / 1e6).toLocaleString('en-GB')} million`;
 }
 
+function readSavedInt(key: string, fallback: number, min: number, max: number): number {
+  const raw = localStorage.getItem(key);
+  if (raw === null || raw === '') return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= min && n <= max ? n : fallback;
+}
+
 export default function LifeInWeeks() {
   const { birth, setBirth, setExampleBirth } = useTime();
-  const [target, setTarget] = useState(() => {
-    const saved = Number(localStorage.getItem('tt-target'));
-    return saved >= 60 && saved <= 100 ? saved : 90;
-  });
+  const [target, setTarget] = useState(() => readSavedInt('tt-target', 90, 60, 100));
   const [nowMs] = useState(() => Date.now());
   const todayMax = useMemo(() => new Date(nowMs).toISOString().slice(0, 10), [nowMs]);
 
@@ -24,10 +28,13 @@ export default function LifeInWeeks() {
   }, [target]);
 
   const birthDate = parseLocalDate(birth);
-  const lived = birthDate ? weeksLived(birthDate, new Date(nowMs)) : 0;
+  const nowDate = useMemo(() => new Date(nowMs), [nowMs]);
+  const livedCalendarWeeks = birthDate ? weeksLived(birthDate, nowDate) : 0;
+  // Align the 52-column poster cell to exact fractional years so birthdays stay synced to row starts
+  const livedGridIdx = birthDate ? Math.floor(exactAgeYears(birth, nowDate) * WEEKS_PER_ROW) : 0;
   const total = target * WEEKS_PER_ROW;
-  const left = Math.max(0, total - lived);
-  const pct = total ? Math.min(100, (lived / total) * 100) : 0;
+  const left = Math.max(0, total - livedGridIdx);
+  const pct = total ? Math.min(100, (livedGridIdx / total) * 100) : 0;
   const seconds = birthDate ? Math.max(0, Math.floor((nowMs - birthDate.getTime()) / 1000)) : 0;
 
   const yearRows = useMemo(() => Array.from({ length: target }, (_, yr) => yr), [target]);
@@ -89,7 +96,7 @@ export default function LifeInWeeks() {
           {birthDate && (
             <div className="weeks-stats stagefade">
               <div className="weeks-stat-cell">
-                <p className="stat-display accent">{fmt(lived, 0)}</p>
+                <p className="stat-display accent">{fmt(livedCalendarWeeks, 0)}</p>
                 <p className="small" style={{ marginTop: 6 }}>
                   weeks lived
                 </p>
@@ -135,6 +142,28 @@ export default function LifeInWeeks() {
               </div>
             </div>
 
+            {birthDate && (
+              <p
+                className="small stagefade"
+                style={{
+                  marginBottom: 14,
+                  padding: '9px 14px',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'var(--accent-soft)',
+                  border: '1px solid color-mix(in srgb, var(--accent) 32%, transparent)',
+                  color: 'var(--ink)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
+                <span className="legend-dot now" aria-hidden="true" style={{ flex: 'none' }} />
+                <span>
+                  <em>This single square is the only one that actually exists right now.</em>
+                </span>
+              </p>
+            )}
+
             <div className="memento-scroll">
               <div className="memento-axis" aria-hidden="true">
                 <span>AGE</span>
@@ -152,30 +181,35 @@ export default function LifeInWeeks() {
                 role="img"
                 aria-label={
                   birthDate
-                    ? `${fmt(lived, 0)} of ${fmt(total, 0)} weeks lived`
+                    ? `${fmt(livedCalendarWeeks, 0)} calendar weeks lived on a ${fmt(total, 0)}-week life poster`
                     : `${fmt(total, 0)}-week life poster awaiting a birth date`
                 }
               >
                 {yearRows.map((yr) => {
                   const isDecade = yr > 0 && yr % 10 === 0;
-                  const showLabel = yr === 0 || yr % 10 === 0 || yr === target - 1;
+                  const showLabel = yr % 10 === 0;
                   return (
                     <div
                       key={yr}
                       className={`memento-row${isDecade ? ' decade-gap' : ''}`}
                     >
-                      <span className={`memento-year-lbl${yr % 10 === 0 ? ' major' : ''}`}>
-                        {showLabel ? (yr === target - 1 ? target : yr) : ''}
+                      <span className={`memento-year-lbl${showLabel ? ' major' : ''}`}>
+                        {showLabel ? yr : ''}
                       </span>
                       <div className="memento-week-row">
                         {weekCols.map((w) => {
                           const idx = yr * WEEKS_PER_ROW + w;
-                          const isLived = Boolean(birthDate && idx < lived);
-                          const isNow = Boolean(birthDate && idx === lived);
+                          const isLived = Boolean(birthDate && idx < livedGridIdx);
+                          const isNow = Boolean(birthDate && idx === livedGridIdx);
                           return (
                             <span
                               key={w}
                               className={`week-cell${isLived ? ' lived' : ''}${isNow ? ' now' : ''}`}
+                              title={
+                                isNow
+                                  ? 'This single square is the only one that actually exists right now.'
+                                  : undefined
+                              }
                             />
                           );
                         })}
@@ -183,6 +217,12 @@ export default function LifeInWeeks() {
                     </div>
                   );
                 })}
+
+                {/* Clean closing horizon marker at exact target age (e.g. 90) */}
+                <div className="memento-row" style={{ marginTop: 4 }} aria-hidden="true">
+                  <span className="memento-year-lbl major">{target}</span>
+                  <div style={{ height: 1, background: 'var(--line-soft)' }} />
+                </div>
               </div>
             </div>
 
@@ -209,7 +249,8 @@ export default function LifeInWeeks() {
 
             <p className="small" style={{ marginTop: 16 }}>
               Context: WHO global average life expectancy is 73.3 years (2023) — a population
-              average, not a personal prediction.
+              average, not a personal prediction. Each row displays 52 squares aligned to your
+              birthday year.
             </p>
           </div>
         </Reveal>
@@ -221,14 +262,10 @@ export default function LifeInWeeks() {
 }
 
 function ParentsTime() {
-  const [parentAge, setParentAge] = useState(
-    () => Number(localStorage.getItem('tt-parent-age')) || 65
-  );
-  const [horizon, setHorizon] = useState(
-    () => Number(localStorage.getItem('tt-parent-horizon')) || 85
-  );
-  const [visits, setVisits] = useState(() => Number(localStorage.getItem('tt-visits')) || 12);
-  const [hours, setHours] = useState(() => Number(localStorage.getItem('tt-hours')) || 8);
+  const [parentAge, setParentAge] = useState(() => readSavedInt('tt-parent-age', 65, 45, 100));
+  const [horizon, setHorizon] = useState(() => readSavedInt('tt-parent-horizon', 85, 65, 100));
+  const [visits, setVisits] = useState(() => readSavedInt('tt-visits', 12, 0, 52));
+  const [hours, setHours] = useState(() => readSavedInt('tt-hours', 8, 1, 72));
 
   useEffect(() => {
     localStorage.setItem('tt-parent-age', String(parentAge));
@@ -315,26 +352,42 @@ function ParentsTime() {
             matters.
           </p>
         ) : (
-          <div className="parents-results">
-            <div>
-              <p className="stat-display accent">{fmt(totalVisits, 0)}</p>
-              <p className="small" style={{ marginTop: 6 }}>
-                visits together
-              </p>
+          <>
+            <div className="parents-results">
+              <div>
+                <p className="stat-display accent">{fmt(totalVisits, 0)}</p>
+                <p className="small" style={{ marginTop: 6 }}>
+                  visits together
+                </p>
+              </div>
+              <div>
+                <p className="stat-display">{fmt(totalHours, 0)}</p>
+                <p className="small" style={{ marginTop: 6 }}>
+                  hours together
+                </p>
+              </div>
+              <div>
+                <p className="stat-display">{fmt(daysEquiv, 0)}</p>
+                <p className="small" style={{ marginTop: 6 }}>
+                  full days’ worth of shared time
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="stat-display">{fmt(totalHours, 0)}</p>
-              <p className="small" style={{ marginTop: 6 }}>
-                hours together
-              </p>
-            </div>
-            <div>
-              <p className="stat-display">{fmt(daysEquiv, 0)}</p>
-              <p className="small" style={{ marginTop: 6 }}>
-                full days’ worth of shared time
-              </p>
-            </div>
-          </div>
+
+            <p
+              className="small"
+              style={{
+                marginTop: 14,
+                paddingLeft: 14,
+                borderLeft: '2px solid var(--sage)',
+                color: 'var(--ink-2)',
+              }}
+            >
+              <strong style={{ color: 'var(--sage)', fontWeight: 600 }}>Ichigo Ichie</strong>{' '}
+              <em>(“one time, one meeting”)</em> — not a countdown to fear, but an invitation not
+              to sleepwalk through the next visit or phone call.
+            </p>
+          </>
         )}
       </div>
     </Reveal>

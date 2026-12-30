@@ -4,10 +4,10 @@ import { SectionHead, Reveal } from './shared';
 type Sealed = { text: string; years: number; deliverISO: string; sealedISO: string };
 
 const PROMPTS = [
-  'What does a good ordinary day look like right now?',
+  'Which goal I’m chasing today might belong to the crowd?',
+  'What ordinary morning joy do I hope I haven’t outgrown?',
+  'Forgive yourself in advance for the illusions you couldn’t see yet.',
   'Who do I never want to take for granted?',
-  'What small habit do I hope I kept?',
-  'One honest sentence I hope stays true.',
 ];
 
 export default function FutureLetter() {
@@ -21,6 +21,7 @@ export default function FutureLetter() {
       return null;
     }
   });
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('tt-letter-draft', draft);
@@ -45,12 +46,14 @@ export default function FutureLetter() {
     localStorage.setItem('tt-letter-sealed', JSON.stringify(s));
     localStorage.removeItem('tt-letter-draft');
     setSealed(s);
+    setRevealed(false);
   };
 
-  const unseal = () => {
+  const editAgain = () => {
     localStorage.removeItem('tt-letter-sealed');
     setDraft(sealed?.text ?? '');
     setSealed(null);
+    setRevealed(false);
   };
 
   const download = () => {
@@ -69,6 +72,8 @@ export default function FutureLetter() {
     URL.revokeObjectURL(url);
   };
 
+  const deliverYear = sealed ? sealed.deliverISO.slice(0, 4) : String(openYear);
+
   return (
     <section id="letter" className="chapter band-alt">
       <div className="wrap">
@@ -81,8 +86,8 @@ export default function FutureLetter() {
               you’re <em>becoming</em>
             </>
           }
-          lede="Leave a short, honest note for yourself years from now. It stays strictly on this device — and you can download a plain-text copy to keep forever."
-          hint="Tap a prompt chip below to begin on the archival sheet"
+          lede="Leave a short, honest note for yourself years from now — not a performance checklist, just a human voice from today. It stays strictly on this device."
+          hint="Tap a self-inquiry prompt below to begin on the archival sheet"
           centered
         />
 
@@ -94,7 +99,7 @@ export default function FutureLetter() {
                 <span>Target · {openYear}</span>
               </div>
 
-              <div className="chip-row" style={{ marginBottom: 18 }} aria-label="Insert a writing prompt">
+              <div className="chip-row" style={{ marginBottom: 18 }} aria-label="Insert a self-inquiry prompt">
                 {PROMPTS.map((p) => (
                   <button
                     key={p}
@@ -114,7 +119,7 @@ export default function FutureLetter() {
                 id="letter-text"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                placeholder="Write what today feels like, who matters most, and what you hope you never forget…"
+                placeholder="Write what today feels like, which borrowed rush you want to drop, and what you hope you never forget…"
               />
 
               <div
@@ -156,12 +161,38 @@ export default function FutureLetter() {
             <div className="stationery stagefade" role="status">
               <div className="stationery-masthead">
                 <span className="wax-stamp">Sealed · {sealed.sealedISO}</span>
-                <span>Open around {sealed.deliverISO}</span>
+                <span>Delivery year · {deliverYear}</span>
               </div>
 
-              <div className="letter-sealed-body">
-                {`Dear future me (open around ${sealed.deliverISO}) —\n\n${sealed.text}`}
-              </div>
+              {!revealed ? (
+                <div
+                  style={{
+                    padding: '28px 20px 30px',
+                    textAlign: 'center',
+                    borderRadius: 'var(--radius)',
+                    background: 'var(--bg)',
+                    border: '1px dashed var(--line)',
+                    marginBottom: 22,
+                  }}
+                >
+                  <p className="eyebrow plain" style={{ justifyContent: 'center' }}>
+                    Sealed Envelope · Kept Private on This Device
+                  </p>
+                  <h3 style={{ marginTop: 12, fontSize: 'clamp(1.8rem, 3.4vw, 2.5rem)' }}>
+                    Hold until <em>{deliverYear}</em>
+                  </h3>
+                  <p className="small" style={{ marginTop: 10, maxWidth: '46ch', marginInline: 'auto' }}>
+                    Written on <span className="mono-num">{sealed.sealedISO}</span> for delivery
+                    around <span className="mono-num">{sealed.deliverISO}</span> ({sealed.years}{' '}
+                    year{sealed.years === 1 ? '' : 's'} ahead). Its words stay tucked inside the
+                    envelope until you choose to unseal it.
+                  </p>
+                </div>
+              ) : (
+                <div className="letter-sealed-body stagefade">
+                  {`Dear future me (open around ${sealed.deliverISO}) —\n\n${sealed.text}`}
+                </div>
+              )}
 
               <div
                 style={{
@@ -172,11 +203,18 @@ export default function FutureLetter() {
                   borderTop: '1px solid var(--line-soft)',
                 }}
               >
-                <button type="button" className="btn primary" onClick={download}>
-                  Download letter (.txt)
+                <button
+                  type="button"
+                  className="btn primary"
+                  onClick={() => setRevealed((r) => !r)}
+                >
+                  {revealed ? 'Reseal envelope' : 'Unseal & Read'}
                 </button>
-                <button type="button" className="btn" onClick={unseal}>
-                  Unseal & edit
+                <button type="button" className="btn subtle" onClick={download}>
+                  Download copy (.txt)
+                </button>
+                <button type="button" className="btn" onClick={editAgain}>
+                  Rewrite letter
                 </button>
               </div>
             </div>

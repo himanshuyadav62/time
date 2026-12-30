@@ -9,8 +9,8 @@
     { "when": "Far future", "title": "White dwarf ember", "status": "Cold, quiet dark", "text": "The Sun sheds its outer gas and shrinks into a tiny white dwarf, cooling for trillions of years." }
   ],
   "planets": [
-    { "name": "Mercury", "period": 0.241, "diameterRatio": 0.383, "file": "Mercury (1).jpg", "credit": "Smb1001 (Mercury mosaic)", "licence": "CC BY-SA 3.0", "blurb": "Fastest orbit: 1 year takes just 88 Earth days." },
-    { "name": "Venus", "period": 0.615, "diameterRatio": 0.949, "file": "Venus globe.jpg", "credit": "NASA/JPL, 1991", "licence": "Public domain", "blurb": "Spins backwards under thick clouds; its day is longer than its year." },
+    { "name": "Mercury", "period": 0.241, "diameterRatio": 0.383, "file": "Mercury in true color.jpg", "credit": "NASA/JHUAPL/ASU/CIW (MESSENGER, 2008)", "licence": "Public domain", "blurb": "Fastest orbit: 1 year takes just 88 Earth days." },
+    { "name": "Venus", "period": 0.615, "diameterRatio": 0.949, "file": "Venus globe.jpg", "credit": "NASA/JPL (Magellan radar surface map, 1991)", "licence": "Public domain", "blurb": "Spins backwards so slowly that one sidereal rotation (243 Earth days) outlasts its 225-day orbit — though sunrise to sunrise (its solar day) takes 116.8 Earth days. Shown via Magellan radar beneath its clouds." },
     { "name": "Earth", "period": 1, "diameterRatio": 1, "file": "The Earth seen from Apollo 17.jpg", "credit": "NASA / Apollo 17, 1972", "licence": "Public domain", "blurb": "Our yardstick — and still the only home we know." },
     { "name": "Mars", "period": 1.88, "diameterRatio": 0.532, "file": "Mars Hubble.jpg", "credit": "NASA & Hubble, 2001", "licence": "Public domain", "blurb": "Rust-red desert with seasons nearly twice as long as ours." },
     { "name": "Jupiter", "period": 11.9, "diameterRatio": 11.21, "file": "Jupiter and its shrunken Great Red Spot (cropped).jpg", "credit": "NASA/ESA, 2014", "licence": "Public domain", "blurb": "Heavier than every other planet combined, with a centuries-old storm." },

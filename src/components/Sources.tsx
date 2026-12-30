@@ -10,7 +10,7 @@ export default function Sources() {
             <div>
               <p className="eyebrow plain">Colophon · Verified References</p>
               <h3 style={{ marginTop: 8, fontSize: 'clamp(1.8rem, 3vw, 2.4rem)' }}>
-                Sources & Credits
+                Sources &amp; Credits
               </h3>
             </div>
             <p className="small" style={{ maxWidth: '48ch' }}>
@@ -37,13 +37,8 @@ export default function Sources() {
           <div className="colophon-meta">
             <p className="small">{sources.imagesNote}</p>
             <p className="small">
-              Personal entries (birth dates, sealed letters, daily check-ins) stay strictly in your
-              browser’s local storage and are never sent anywhere.
-              <br />
-              <span style={{ color: 'var(--ink-2)' }}>
-                Through Time — crafted with React, Vite & TypeScript. Content lives in{' '}
-                <code className="mono-num">src/data/*.json</code>.
-              </span>
+              Personal entries — birth dates, sealed letters, and daily notes — stay strictly inside
+              your own browser and are never transmitted or tracked.
             </p>
           </div>
         </Reveal>

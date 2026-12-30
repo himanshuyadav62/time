@@ -19,7 +19,6 @@ function shortWeekday(iso: string): string {
 }
 
 export default function Ending() {
-  const [text, setText] = useState('');
   const [today, setToday] = useState(() => todayISO());
   const [doneDates, setDoneDates] = useState<string[]>(() => {
     try {
@@ -28,6 +27,16 @@ export default function Ending() {
       return [];
     }
   });
+  const [dayNotes, setDayNotes] = useState<Record<string, string>>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem('tt-day-notes') || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  });
+  const [text, setText] = useState(() => dayNotes[todayISO()] ?? '');
+  const [editingToday, setEditingToday] = useState(false);
 
   // Refresh local date automatically across local midnight and when returning to the tab
   useEffect(() => {
@@ -46,14 +55,20 @@ export default function Ending() {
       );
       const delay = Math.max(1000, nextMidnight.getTime() - now.getTime());
       timer = setTimeout(() => {
-        setToday(todayISO());
+        const nextDay = todayISO();
+        setToday(nextDay);
+        setEditingToday(false);
         scheduleMidnightRefresh();
       }, delay);
     };
 
     const syncNow = () => {
       const current = todayISO();
-      setToday((prev) => (prev === current ? prev : current));
+      setToday((prev) => {
+        if (prev === current) return prev;
+        setEditingToday(false);
+        return current;
+      });
     };
 
     const onVisibility = () => {
@@ -73,8 +88,9 @@ export default function Ending() {
 
   const doneSet = useMemo(() => new Set(doneDates), [doneDates]);
   const doneToday = doneSet.has(today);
+  const savedTodayNote = dayNotes[today] ?? '';
 
-  const streak = useMemo(() => {
+  const recentPresentDays = useMemo(() => {
     let n = 0;
     let cursor = doneSet.has(today) ? today : addDaysISO(today, -1);
     while (doneSet.has(cursor)) {
@@ -91,6 +107,8 @@ export default function Ending() {
 
   // Recompute current local date at click time so an open tab past midnight never logs yesterday
   const markDone = () => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
     const currentDay = todayISO();
     setToday(currentDay);
     setDoneDates((prev) => {
@@ -98,6 +116,12 @@ export default function Ending() {
       localStorage.setItem('tt-days', JSON.stringify(next));
       return next;
     });
+    setDayNotes((prev) => {
+      const next = { ...prev, [currentDay]: trimmed };
+      localStorage.setItem('tt-day-notes', JSON.stringify(next));
+      return next;
+    });
+    setEditingToday(false);
   };
 
   return (
@@ -111,8 +135,8 @@ export default function Ending() {
             with <em>today?</em>
           </h2>
           <p className="lede" style={{ margin: '18px auto 0' }}>
-            Yesterday is memory. Tomorrow is imagination. The only time you ever actually hold in
-            your hands is right now.
+            Yesterday is memory. Tomorrow is imagination. People rarely postpone living by twenty
+            years — they postpone it by one day at a time.
           </p>
         </Reveal>
 
@@ -121,64 +145,118 @@ export default function Ending() {
             <div className="ritual-card">
               <div>
                 <p className="eyebrow plain">Today · {today}</p>
-                <h3 style={{ marginTop: 8 }}>Pick one small, real thing</h3>
+                <h3 style={{ marginTop: 8 }}>Break tomorrow’s loop — one small honest act today</h3>
 
-                {doneToday ? (
+                {doneToday && !editingToday ? (
                   <div className="stagefade" style={{ marginTop: 18 }}>
                     <p
                       className="serif"
                       style={{ fontSize: 'clamp(1.7rem, 3vw, 2.3rem)', fontStyle: 'italic', color: 'var(--sage)' }}
                     >
-                      Checked in for today.
+                      Today’s intention is set.
                     </p>
-                    <p style={{ marginTop: 8, color: 'var(--ink-2)' }}>
-                      Current streak:{' '}
-                      <strong style={{ color: 'var(--ink)' }}>
-                        {streak} day{streak === 1 ? '' : 's'}
-                      </strong>{' '}
-                      — quiet days add up.
-                    </p>
+                    {savedTodayNote && (
+                      <div
+                        style={{
+                          marginTop: 12,
+                          padding: '12px 16px',
+                          borderRadius: 'var(--radius-sm)',
+                          background: 'var(--bg)',
+                          border: '1px solid var(--line)',
+                          borderLeft: '2px solid var(--sage)',
+                        }}
+                      >
+                        <p className="mono-num" style={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--muted)' }}>
+                          Saved for {today}
+                        </p>
+                        <p style={{ marginTop: 4, color: 'var(--ink)', fontSize: '1rem' }}>
+                          “{savedTodayNote}”
+                        </p>
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginTop: 12 }}>
+                      <p className="small">
+                        {recentPresentDays > 1
+                          ? `${recentPresentDays} quiet days met in a row — no score to chase, just today.`
+                          : 'One unpostponed day, lived in the open.'}
+                      </p>
+                      <button
+                        type="button"
+                        className="btn subtle"
+                        style={{ minHeight: 32, padding: '4px 12px', fontSize: '0.78rem' }}
+                        onClick={() => {
+                          setText(savedTodayNote);
+                          setEditingToday(true);
+                        }}
+                      >
+                        Edit note
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div style={{ marginTop: 18 }}>
                     <label className="field" htmlFor="today-thing">
-                      Today I will…
+                      One thing I won’t push to tomorrow…
                     </label>
                     <input
                       id="today-thing"
                       type="text"
                       value={text}
-                      placeholder="e.g. walk 20 minutes · call Mum · read 10 pages"
+                      placeholder="e.g. call Mum unhurried · walk 20 minutes · say the honest thing"
                       onChange={(e) => setText(e.target.value)}
                     />
-                    <button
-                      type="button"
-                      className="btn primary"
-                      style={{ marginTop: 14 }}
-                      disabled={!text.trim()}
-                      onClick={markDone}
-                    >
-                      Mark today done
-                    </button>
+                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
+                      <button
+                        type="button"
+                        className="btn primary"
+                        disabled={!text.trim()}
+                        onClick={markDone}
+                      >
+                        {doneToday ? 'Save updated note' : 'Meet today'}
+                      </button>
+                      {editingToday && (
+                        <button type="button" className="btn" onClick={() => setEditingToday(false)}>
+                          Cancel
+                        </button>
+                      )}
+                    </div>
                     <p className="small" style={{ marginTop: 12 }}>
-                      Stored privately on this device.{' '}
-                      {streak > 0 ? `Active streak: ${streak} day${streak === 1 ? '' : 's'}.` : 'Begin day one today.'}
+                      Stored privately in this browser.{' '}
+                      {recentPresentDays > 0
+                        ? `Recent rhythm: ${recentPresentDays} day${recentPresentDays === 1 ? '' : 's'} met.`
+                        : 'Begin with a 5-minute version right now.'}
                     </p>
                   </div>
                 )}
 
-                {/* Subtle 7-day presence tracker */}
-                <div className="week-dots" aria-label="Last seven days check-in record">
+                {/* Subtle 7-day presence record */}
+                <div className="week-dots" aria-label="Last seven days presence record">
                   {recent7.map((d) => (
                     <div className="day-dot-wrap" key={d}>
                       <span
                         className={`day-dot${doneSet.has(d) ? ' done' : ''}${d === today ? ' today' : ''}`}
-                        title={`${d}${doneSet.has(d) ? ' — done' : ''}`}
+                        title={`${d}${dayNotes[d] ? ` — ${dayNotes[d]}` : doneSet.has(d) ? ' — met' : ''}`}
                       />
                       <span className="day-dot-lbl">{shortWeekday(d)}</span>
                     </div>
                   ))}
                 </div>
+
+                {/* Quiet closing epigraph: Kabir + Seneca */}
+                <p
+                  className="small"
+                  style={{
+                    marginTop: 20,
+                    paddingTop: 14,
+                    borderTop: '1px solid var(--line-soft)',
+                    color: 'var(--ink-2)',
+                  }}
+                >
+                  <em>“Heera janam amol tha, kaudi badle jaay”</em> — this birth is a priceless
+                  diamond, not to be traded away on autopilot (Kabir, <em>Kavita Kaumudi</em> 1918
+                  &amp; <em>Granthavali</em> tradition). As Seneca wrote in{' '}
+                  <em>De Brevitate Vitae</em>: live immediately.
+                </p>
               </div>
 
               <div
@@ -208,8 +286,8 @@ export default function Ending() {
                 loading="lazy"
               />
               <figcaption className="credit">
-                Apollo 11 bootprint — NASA, 21 July 1969 · Public domain. With no wind on the Moon,
-                one small step can endure for millennia.
+                Apollo 11 bootprint — NASA / Buzz Aldrin, 21 July 1969 · Public domain. With no wind
+                on the Moon, one small step can endure for millennia.
               </figcaption>
             </figure>
           </Reveal>

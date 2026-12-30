@@ -1,5 +1,6 @@
 {
   "intro": "One human life in five chapters — see how your body, mind, priorities and fears shift as the years pass.",
+  "awarenessNote": "Biological change (Prakriti) moves across every chapter; the quiet awareness watching it does not age.",
   "stages": [
     {
       "id": "child", "name": "Child", "ages": "0 – 12", "min": 0, "max": 12, "jumpT": 0.07,
@@ -12,6 +13,7 @@
       "priorities": "Snacks, friends, staying up five more minutes, and knowing your people are nearby.",
       "fearsLead": "The dark & being left out",
       "fears": "Losing sight of parents, getting into trouble, or not being picked.",
+      "awareness": "Before status scripts take hold, curiosity meets the morning directly.",
       "milestones": ["First steps & words", "School & friendships", "Play builds the brain"]
     },
     {
@@ -25,20 +27,22 @@
       "priorities": "First love, exams, independence, and proving you are not a kid anymore.",
       "fearsLead": "Embarrassment & choosing wrong",
       "fears": "Looking foolish in public, being ordinary, or picking the wrong path.",
+      "awareness": "Borrowed masks feel urgent here — yet something quieter notices when you are performing.",
       "milestones": ["Finding your identity", "First heartbreak & first pay", "Leaving home"]
     },
     {
       "id": "adult", "name": "Adult", "ages": "26 – 64", "min": 26, "max": 64, "jumpT": 0.5,
-      "headline": "Building a life while living inside it.",
-      "bodyLead": "Peak, then slow upkeep",
-      "body": "Strength peaks in your 20s; later come reading glasses, grey hair and wiser pacing.",
-      "mindLead": "Judgement beats speed",
-      "mind": "Experience keeps growing even as raw speed eases. Fewer certainties, better questions.",
-      "prioritiesLead": "People & responsibility",
-      "priorities": "Meaningful work, bills, raising or mentoring others, and keeping love steady.",
-      "fearsLead": "Running short",
-      "fears": "Not enough time or money, letting loved ones down, and years speeding up.",
-      "milestones": ["Physical peak in the 20s", "Caring for kids & ageing parents", "Asking: is this the life I meant?"]
+      "headline": "Building a life in your thirties, then questioning what it’s for in your fifties.",
+      "bodyLead": "Early peak, then mid-adult upkeep",
+      "body": "Raw stamina peaks in the late 20s and 30s; by the 40s and 50s arrive reading glasses, silver threads, and the quiet wisdom of pacing yourself.",
+      "mindLead": "From proving to discerning",
+      "mind": "Early adulthood chases momentum and certainty; mid-adulthood trades speed for judgement — fewer borrowed certainties, deeper questions.",
+      "prioritiesLead": "Building, then holding two generations",
+      "priorities": "In the 30s: craft, bills, and building a base. In the 40s–60s: raising or mentoring the young while caring for ageing parents and protecting steady love.",
+      "fearsLead": "Running short — or running on autopilot",
+      "fears": "Not enough hours or savings, letting loved ones down, and waking up mid-life to wonder whether the ladder leaned against the right wall.",
+      "awareness": "Between early ambition and mid-life reckoning, you begin seeing which weights were never yours to carry.",
+      "milestones": ["Early-adult stride (26–39)", "Sandwich generation & mid-life shift (40–64)", "Asking: is this the life I meant?"]
     },
     {
       "id": "old", "name": "Old", "ages": "65 – 85", "min": 65, "max": 85, "jumpT": 0.8,
@@ -51,20 +55,22 @@
       "priorities": "Family, old friends, small kindnesses, and mornings with no alarm.",
       "fearsLead": "Losing independence",
       "fears": "Pain, being forgotten, and outliving the people who knew you young.",
+      "awareness": "When roles retire, what remains is the same unhurried witness that watched childhood summers.",
       "milestones": ["Retirement rewrites the week", "Looking back with honesty", "Wisdom in small habits"]
     },
     {
-      "id": "gone", "name": "Gone", "ages": "86 +", "min": 86, "max": 100, "jumpT": 0.98,
-      "headline": "What stays is every life you touched.",
-      "bodyLead": "The body rests",
-      "body": "The physical chapter ends. What you gave to others keeps moving.",
-      "mindLead": "Carried in memory",
-      "mind": "Your phrases, recipes, habits and kindness echo in the people who remember you.",
-      "prioritiesLead": "Stories kept alive",
-      "priorities": "For the living: sharing the memories and carrying love forward gently.",
-      "fearsLead": "Being forgotten",
-      "fears": "For those left behind: that the stories fade. Telling them keeps them alive.",
-      "milestones": ["Stories outlive us", "Objects become heirlooms", "Love stays behind"]
+      "id": "return", "name": "Elder & Return", "ages": "86 +", "min": 86, "max": 100, "jumpT": 0.98,
+      "headline": "Wearing the finely woven shawl with care — and laying it back down gently.",
+      "bodyLead": "Deep elderhood & rest",
+      "body": "Some walk gracefully into their late eighties and nineties; eventually every body returns to earth. Neither stage is a failure — both belong to the arc.",
+      "mindLead": "Stewardship, not possession",
+      "mind": "In the Kabir nirgun bhajan tradition, life is a finely woven shawl ('Jhini jhini bini chadariya'): worn with attentiveness and returned just as cleanly as it was given.",
+      "prioritiesLead": "Presence & stories carried forward",
+      "priorities": "Uncluttered days, quiet gratitude, and the phrases, recipes and kindness that keep moving through the living.",
+      "fearsLead": "Clinging to a passing season",
+      "fears": "Only clinging turns impermanence into defeat. Spoken memory and lived love outlast any single frame.",
+      "awareness": "The garment changes and returns to the loom; the quiet awareness that wore it never rusted.",
+      "milestones": ["Elder grace past 86", "Jhini jhini bini chadariya (Kabir oral tradition)", "Love & stories stay behind"]
     }
   ]
 }

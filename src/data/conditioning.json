@@ -2,16 +2,28 @@
   "intro": "If beauty, goals and status flip completely across borders and centuries, a quiet question appears: how many of my own opinions did I actually choose?",
   "lenses": [
     {
-      "thinker": "Inspired by Acharya Prashant",
-      "title": "Spot the borrowed script",
-      "summary": "Most desires we call 'mine' were quietly installed by birthplace, family, ads and crowd habits. You weren't born wanting a specific look, status symbol or career. When you question who handed you the script, freedom begins.",
-      "keyIdea": "Beauty and ugliness are mostly local conditioning — what matches your familiar pattern gets called beautiful; what doesn't gets dismissed."
+      "id": "prashant",
+      "accent": "amber",
+      "thinker": "Inspired by Acharya Prashant · Advaita Self-Inquiry",
+      "title": "Two layers of conditioning & W = f(I)",
+      "summary": "Conditioning arrives in two layers: evolutionary impulse (body, survival, tribal belonging — Prakriti) and social scripting (birthplace, ads, peers). Every want (W) is a function of how you define 'I': W = f(I). Through Neti Neti ('not this, not this'), peeling away inherited labels reveals what is genuinely yours.",
+      "keyIdea": "Changing goals without questioning the 'I' that chases them only swaps one borrowed script for another."
     },
     {
-      "thinker": "Inspired by Osho",
-      "title": "Clock time vs. mind time",
-      "summary": "Clock time is practical — you need it to catch a train. Psychological time is where suffering lives: replaying the past (nostalgia/regret) or postponing joy until the future ('I'll be happy when...').",
-      "keyIdea": "Youth often wastes today chasing tomorrow; old age often wastes today replaying yesterday. Real life only ever happens now."
+      "id": "osho",
+      "accent": "sage",
+      "thinker": "Inspired by Osho · Sakshi & Presence",
+      "title": "The inner mirror vs. psychological time",
+      "summary": "Clock time catches a train; psychological time is where suffering lives — replaying yesterday's nostalgia or postponing joy into tomorrow. Sakshi (witnessing) is the quiet inner mirror noticing anxiety, envy, or ageing stories pass without mistaking yourself for the passing cloud.",
+      "keyIdea": "You are not the restless weather crossing your mind — you are the mirror noticing it come and go."
+    },
+    {
+      "id": "kabir",
+      "accent": "dusk",
+      "thinker": "Kabir · 15th-c. Nirguna Oral & Manuscript Tradition",
+      "title": "Seeing through masks & borrowed status",
+      "summary": "Kabir's plainspoken verses — preserved across the Guru Granth Sahib, Kabir Granthavali, Bijak, and living North Indian oral traditions — cut straight through pomp, caste pride, and social applause. Status looks solid until you watch how quickly time dissolves every stage.",
+      "keyIdea": "“Paani kera budbuda, as maanus ki jaat / Dekhat hi chhipi jaayagi, jyon taara parbhaat.” — A bubble on water, vanishing like a star at daybreak (Kavita Kaumudi 1918 & Granthavali variant)."
     }
   ],
   "cardsIntro": "Tap any everyday belief below to see where the script came from — and what clarity looks like.",
@@ -59,12 +71,47 @@
       "clarity": "Without time, a seed never becomes a tree and a stranger never becomes an old friend. Impermanence is what makes today matter."
     }
   ],
-  "checkIntro": "Test any desire or standard you carry with 4 honest questions (inspired by Vedantic self-inquiry):",
-  "sampleDesires": ["Looking younger", "A prestigious job title", "Buying the latest phone", "Matching local beauty standards", "Being richer than peers"],
-  "questions": [
-    "Was I born wanting this, or did I pick it up from people around me?",
-    "Would I still want this if I had been born in a completely different country?",
-    "Will this actually matter to me 10 years from now?",
-    "Does chasing this bring quiet peace — or only brief approval?"
+  "xrayIntro": "Every want W flows from an unspoken self-definition I — W = f(I). Pick a desire or type your own, then pass it through three quiet probes to see what it is actually made of.",
+  "sampleDesires": [
+    "Looking 10 years younger",
+    "A prestigious job title",
+    "Buying a luxury car",
+    "Earning more than my peers",
+    "Learning a craft I love"
+  ],
+  "probes": [
+    {
+      "id": "audience",
+      "num": "01",
+      "name": "Audience Test",
+      "question": "If nobody ever found out you achieved or owned this, how would your wish feel?",
+      "options": [
+        { "id": "fade", "label": "It would mostly fade", "weights": { "crowd": 32, "fear": 6, "joy": 2 } },
+        { "id": "mixed", "label": "Quieter, yet partly still there", "weights": { "crowd": 16, "fear": 10, "joy": 14 } },
+        { "id": "private", "label": "Just as meaningful in private", "weights": { "crowd": 2, "fear": 4, "joy": 34 } }
+      ]
+    },
+    {
+      "id": "origin",
+      "num": "02",
+      "name": "Origin Test",
+      "question": "Where did you first absorb the feeling that this equals worth?",
+      "options": [
+        { "id": "peers", "label": "Ads, social feeds, or peer status", "weights": { "crowd": 28, "fear": 4, "joy": 0 } },
+        { "id": "lack", "label": "Fear of falling behind or not being enough", "weights": { "crowd": 6, "fear": 26, "joy": 0 } },
+        { "id": "curiosity", "label": "Direct curiosity or genuine everyday need", "weights": { "crowd": 0, "fear": 4, "joy": 28 } }
+      ]
+    },
+    {
+      "id": "completion",
+      "num": "03",
+      "name": "Completion Test",
+      "question": "If you woke up with this tonight, how soon would a new lack replace it?",
+      "options": [
+        { "id": "days", "label": "Within weeks — the bar would move again", "weights": { "crowd": 6, "fear": 22, "joy": 0 } },
+        { "id": "shift", "label": "Relief at first, then another comparison", "weights": { "crowd": 10, "fear": 12, "joy": 6 } },
+        { "id": "settle", "label": "It would settle into quiet everyday use", "weights": { "crowd": 0, "fear": 2, "joy": 26 } }
+      ]
+    }
   ]
 }

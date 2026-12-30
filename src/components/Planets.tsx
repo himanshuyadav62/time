@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SectionHead, Reveal } from './shared';
 import { useTime } from '../context/TimeContext';
-import { commonsImg, mixHex, lerp, parseLocalDate, ageYears, planetaryAge, fmt } from '../lib/time';
+import { commonsImg, mixHex, lerp, parseLocalDate, exactAgeYears, planetaryAge, fmt } from '../lib/time';
 import data from '../data/planets.json';
 
 function SunMorph({ epoch01 }: { epoch01: number }) {
@@ -69,7 +69,7 @@ export default function Planets() {
   const [epoch, setEpoch] = useState(2);
   const [todayMax] = useState(() => new Date().toISOString().slice(0, 10));
   const birthDate = parseLocalDate(birth);
-  const earthAge = birthDate ? ageYears(birthDate) : null;
+  const earthAge = birthDate ? exactAgeYears(birth) : null;
   const ev = data.timeline[epoch];
 
   return (
