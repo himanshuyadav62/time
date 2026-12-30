@@ -7,7 +7,8 @@ import life from '../data/life.json';
 type Stage = (typeof life.stages)[number];
 
 function stageAt(age: number): Stage {
-  return life.stages.find((s) => age >= s.min && age <= s.max) ?? life.stages[life.stages.length - 1];
+  const a = Math.round(age);
+  return life.stages.find((s) => a >= s.min && a <= s.max) ?? life.stages[life.stages.length - 1];
 }
 
 /** Parametric figure: grows, stands tall, bends with age; cane appears; finally lets go. */

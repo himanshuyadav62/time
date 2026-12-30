@@ -1,0 +1,70 @@
+{
+  "intro": "If beauty, goals and status flip completely across borders and centuries, a quiet question appears: how many of my own opinions did I actually choose?",
+  "lenses": [
+    {
+      "thinker": "Inspired by Acharya Prashant",
+      "title": "Spot the borrowed script",
+      "summary": "Most desires we call 'mine' were quietly installed by birthplace, family, ads and crowd habits. You weren't born wanting a specific look, status symbol or career. When you question who handed you the script, freedom begins.",
+      "keyIdea": "Beauty and ugliness are mostly local conditioning — what matches your familiar pattern gets called beautiful; what doesn't gets dismissed."
+    },
+    {
+      "thinker": "Inspired by Osho",
+      "title": "Clock time vs. mind time",
+      "summary": "Clock time is practical — you need it to catch a train. Psychological time is where suffering lives: replaying the past (nostalgia/regret) or postponing joy until the future ('I'll be happy when...').",
+      "keyIdea": "Youth often wastes today chasing tomorrow; old age often wastes today replaying yesterday. Real life only ever happens now."
+    }
+  ],
+  "cardsIntro": "Tap any everyday belief below to see where the script came from — and what clarity looks like.",
+  "cards": [
+    {
+      "id": "beauty-rule",
+      "tag": "Beauty",
+      "belief": "“Someone looks beautiful only if they match my ideal look.”",
+      "origin": "Conditioning: You grew up surrounded by one region's cinema, dress and norms. Born elsewhere, your 'obvious' taste would be completely different.",
+      "clarity": "Real beauty isn't a checklist on a face — it is an eye free enough not to divide people into 'pretty' and 'not enough'."
+    },
+    {
+      "id": "same-dreams",
+      "tag": "Ambition",
+      "belief": "“We are all unique — and I chose my big life goals myself.”",
+      "origin": "Borrowed identity: If millions of 'unique' people all chase the exact same status markers, the goal came from the crowd, not from quiet self-knowledge.",
+      "clarity": "Ask 'Who am I without the labels?' First understand yourself; honest goals follow naturally."
+    },
+    {
+      "id": "later-happy",
+      "tag": "Time & Happiness",
+      "belief": "“I will finally relax and enjoy life once I reach my next milestone.”",
+      "origin": "Psychological time: The mind treats today as a waiting room for tomorrow — and when tomorrow arrives, it invents a new waiting room.",
+      "clarity": "Clock time moves horizontally (A → B → C). Joy is vertical: stepping fully into this ordinary moment."
+    },
+    {
+      "id": "old-past",
+      "tag": "Ageing",
+      "belief": "“My best years are behind me — getting older means losing my glow.”",
+      "origin": "Nostalgia trap: Psychological old age doesn't start with grey hair; it starts the day you stop living in today and only romanticise yesterday.",
+      "clarity": "Change doesn't ruin a face or a life — it seasons it. Every stage has its own grace when lived completely."
+    },
+    {
+      "id": "crowd-score",
+      "tag": "Approval",
+      "belief": "“If I fit what society praises, I’ll finally feel secure.”",
+      "origin": "Moving target: Society changes its mind every decade — what earns applause at 20 looks dated at 40.",
+      "clarity": "Inner peace never comes from winning a popularity contest whose rules keep changing."
+    },
+    {
+      "id": "fear-time",
+      "tag": "Impermanence",
+      "belief": "“Time is my enemy — it takes everything away.”",
+      "origin": "Clinging: We try to freeze a season, a youth, or a role that was always meant to flow.",
+      "clarity": "Without time, a seed never becomes a tree and a stranger never becomes an old friend. Impermanence is what makes today matter."
+    }
+  ],
+  "checkIntro": "Test any desire or standard you carry with 4 honest questions (inspired by Vedantic self-inquiry):",
+  "sampleDesires": ["Looking younger", "A prestigious job title", "Buying the latest phone", "Matching local beauty standards", "Being richer than peers"],
+  "questions": [
+    "Was I born wanting this, or did I pick it up from people around me?",
+    "Would I still want this if I had been born in a completely different country?",
+    "Will this actually matter to me 10 years from now?",
+    "Does chasing this bring quiet peace — or only brief approval?"
+  ]
+}

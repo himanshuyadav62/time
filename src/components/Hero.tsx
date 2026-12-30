@@ -27,7 +27,7 @@ export default function Hero() {
             <b>{sky.clock}</b><span>{sky.label}</span><span aria-hidden="true">·</span><span>age {Math.round(t * 90)}</span>
           </span>
         </div>
-        <div style={{ maxWidth: 680, margin: '18px auto 0', display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div style={{ maxWidth: 820, margin: '18px auto 0', display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn primary" onClick={() => { setT(0.06); document.getElementById('life')?.scrollIntoView({ behavior: 'smooth' }); }}>
             ↓ Start the journey
           </button>
@@ -35,7 +35,6 @@ export default function Hero() {
           <a className="btn" href="#conditioning">Borrowed or yours?</a>
           <a className="btn" href="#weeks">My life in weeks</a>
         </div>
-        <p className="scrollhint">Scroll down — or move the sun slider below ↓</p>
       </div>
     </section>
   );
