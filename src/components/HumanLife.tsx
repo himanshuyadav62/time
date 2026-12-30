@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTime } from '../context/TimeContext';
 import { SectionHead, Reveal } from './shared';
-import { lerp, skyAt, mixHex } from '../lib/time';
+import { lerp, skyAt, clamp01 } from '../lib/time';
 import life from '../data/life.json';
 
 type Stage = (typeof life.stages)[number];
@@ -11,75 +11,278 @@ function stageAt(age: number): Stage {
   return life.stages.find((s) => a >= s.min && a <= s.max) ?? life.stages[life.stages.length - 1];
 }
 
-/** Parametric figure: grows, stands tall, bends with age; cane appears; finally lets go. */
-function Figure({ age }: { age: number }) {
-  const a = age;
-  const grow = a < 18 ? lerp(0.42, 1, a / 18) : a > 70 ? lerp(1, 0.94, Math.min(1, (a - 70) / 20)) : 1;
-  const headBoost = a < 20 ? lerp(1.3, 1, a / 20) : 1;
-  const bendDeg = a < 50 ? 0 : lerp(0, 16, Math.min(1, (a - 50) / 35));
-  const cane = a < 68 ? 0 : Math.min(1, (a - 68) / 10);
-  const gone = a >= 86 ? Math.min(1, (a - 86) / 4) : 0;
-  const hair = a < 35 ? '#6b4a2f' : a < 60 ? mixHex('#6b4a2f', '#b9b4a6', (a - 35) / 25) : '#d8d2c4';
+/**
+ * Editorial exhibition plate: a solar life-arc dial (age 0 → 90) paired with a
+ * graceful sculpted silhouette that grows from child to poised adult, leans
+ * gently with a gold staff in elder years, and dissolves into warm light.
+ */
+function LifeArcStage({ age }: { age: number }) {
+  const frac = clamp01(age / 90);
+  const sky = skyAt(frac);
 
-  const groundY = 296;
-  const legLen = 118 * grow;
-  const torsoLen = 92 * grow;
-  const headR = 21 * headBoost * (0.7 + 0.3 * grow);
-  const hipX = 96, hipY = groundY - legLen;
-  const bend = (bendDeg * Math.PI) / 180;
-  const shX = hipX + Math.sin(bend) * torsoLen;
-  const shY = hipY - Math.cos(bend) * torsoLen;
-  const headDirX = Math.sin(bend * 0.55), headDirY = -Math.cos(bend * 0.55);
-  const headCx = shX + headDirX * (headR + 6);
-  const headCy = shY + headDirY * (headR + 6);
-  const footSpread = 26 * grow;
-  const kneeBend = a > 55 ? lerp(0, 8, Math.min(1, (a - 55) / 30)) : 0;
-  const kneeY = hipY + legLen * 0.52;
-  const footLx = hipX - footSpread, footRx = hipX + footSpread + kneeBend * 0.6;
-  const handRx = shX + 44, handRy = shY + torsoLen * 0.78;
-  const caneTopX = handRx + 6, caneTopY = handRy - 4;
-  const caneBotX = caneTopX + 14, caneBotY = groundY;
-  const armLx = shX - 34, armLy = shY + torsoLen * 0.72;
+  const arcCx = 160;
+  const arcCy = 278;
+  const arcRx = 126;
+  const arcRy = 198;
+  const theta = lerp(Math.PI, 0, frac);
+  const sunX = arcCx + Math.cos(theta) * arcRx;
+  const sunY = arcCy - Math.sin(theta) * arcRy;
+  const arcStartX = arcCx - arcRx;
+  const arcEndX = arcCx + arcRx;
 
-  const sky = skyAt(Math.min(1, a / 90));
-  const opacity = lerp(1, 0.18, gone);
+  // Sculpted proportions across a 90-year arc
+  const grow =
+    age < 18
+      ? lerp(0.48, 1, age / 18)
+      : age > 72
+        ? lerp(1, 0.92, Math.min(1, (age - 72) / 18))
+        : 1;
+  const headScale = age < 18 ? lerp(1.22, 1, age / 18) : 1;
+  const leanDeg = age < 54 ? 0 : lerp(0, 14, Math.min(1, (age - 54) / 34));
+  const lean = (leanDeg * Math.PI) / 180;
+  const caneAlpha = age < 66 ? 0 : clamp01((age - 66) / 10);
+  const fadeOut = age >= 85 ? clamp01((age - 85) / 5) : 0;
+  const figOpacity = lerp(1, 0.14, fadeOut);
+  const starAlpha = age > 68 ? clamp01((age - 68) / 20) : 0;
+
+  const groundY = 278;
+  const legH = 88 * grow;
+  const torsoH = 74 * grow;
+  const hipX = 158;
+  const hipY = groundY - legH;
+  const shX = hipX + Math.sin(lean) * torsoH;
+  const shY = hipY - Math.cos(lean) * torsoH;
+  const headR = 14.5 * headScale * (0.78 + 0.22 * grow);
+  const neckH = 6 * grow;
+  const headCx = shX + Math.sin(lean * 0.65) * (headR + neckH);
+  const headCy = shY - Math.cos(lean * 0.65) * (headR + neckH);
+
+  const shW = 19 * grow;
+  const waistW = 11.5 * grow;
+  const coatHemW = 20 * grow;
+  const coatHemY = hipY + 26 * grow;
+
+  // Continuous editorial silhouette: neck, sculpted shoulders, tapered waist, graceful coat hem
+  const bodySilhouette = [
+    `M ${shX - 4.5 * grow} ${shY - 2}`,
+    `Q ${shX - shW * 0.9} ${shY + 1} ${shX - shW} ${shY + 11 * grow}`,
+    `C ${shX - shW - 3 * grow} ${shY + torsoH * 0.56} ${hipX - coatHemW - 2} ${hipY + 4} ${hipX - coatHemW} ${coatHemY}`,
+    `Q ${hipX} ${coatHemY + 4 * grow} ${hipX + coatHemW} ${coatHemY}`,
+    `C ${hipX + coatHemW + 2} ${hipY + 4} ${shX + shW + 3 * grow} ${shY + torsoH * 0.56} ${shX + shW} ${shY + 11 * grow}`,
+    `Q ${shX + shW * 0.9} ${shY + 1} ${shX + 4.5 * grow} ${shY - 2} Z`,
+  ].join(' ');
+
+  // Tapered stance legs
+  const leftLeg = [
+    `M ${hipX - 11 * grow} ${coatHemY - 4}`,
+    `L ${hipX - 13 * grow} ${groundY}`,
+    `L ${hipX - 5 * grow} ${groundY}`,
+    `L ${hipX - 2.5 * grow} ${coatHemY - 4} Z`,
+  ].join(' ');
+
+  const strideShift = age > 55 ? lerp(0, 5, (age - 55) / 35) : 0;
+  const rightLeg = [
+    `M ${hipX + 2.5 * grow} ${coatHemY - 4}`,
+    `L ${hipX + 5.5 * grow + strideShift * 0.5} ${groundY}`,
+    `L ${hipX + 13.5 * grow + strideShift} ${groundY}`,
+    `L ${hipX + 11 * grow} ${coatHemY - 4} Z`,
+  ].join(' ');
+
+  const caneHandX = shX + shW + 11 * grow;
+  const caneHandY = shY + torsoH * 0.58;
+  const caneFootX = caneHandX + 11;
+
+  const ticks = [0, 15, 30, 45, 60, 75, 90];
 
   return (
-    <svg viewBox="0 0 200 320" role="img" aria-label={`Figure at about age ${Math.round(a)}`} style={{ width: '100%', height: 'auto' }}>
+    <svg
+      viewBox="0 0 320 324"
+      role="img"
+      aria-label={`Editorial solar life arc and human silhouette at age ${Math.round(age)}`}
+      style={{ width: '100%', height: 'auto', display: 'block' }}
+    >
       <defs>
-        <radialGradient id="figsun" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={sky.horizon} stopOpacity="0.9" />
-          <stop offset="100%" stopColor={sky.horizon} stopOpacity="0" />
+        <radialGradient id="life-solar-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={sky.horizon} stopOpacity="0.52" />
+          <stop offset="52%" stopColor="var(--accent)" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="life-aura" cx="50%" cy="46%" r="50%">
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="life-sil-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="var(--ink)" stopOpacity="0.94" />
+          <stop offset="100%" stopColor="var(--ink-2)" stopOpacity="0.72" />
+        </linearGradient>
       </defs>
-      <circle cx={lerp(24, 176, Math.min(1, a / 90))} cy={lerp(268, 40, Math.sin(Math.min(1, (a / 90) * 1.1) * Math.PI))} r="52" fill="url(#figsun)" />
-      <line x1="8" y1={groundY} x2="192" y2={groundY} stroke="var(--line)" strokeWidth="2" strokeLinecap="round" />
-      {[0.25, 0.5, 0.75].map((f) => (
-        <circle key={f} cx="100" cy="150" r={120 * f + 30} fill="none" stroke="var(--line2)" strokeWidth="1" strokeDasharray="2 5" />
-      ))}
-      <g opacity={opacity} stroke="var(--ink)" strokeWidth="5" strokeLinecap="round" fill="none">
-        <path d={`M${hipX} ${hipY} L${hipX - footSpread * 0.5} ${kneeY} L${footLx} ${groundY}`} />
-        <path d={`M${hipX} ${hipY} L${hipX + footSpread * 0.45 + kneeBend * 0.4} ${kneeY + 2} L${footRx} ${groundY}`} />
-        <path d={`M${hipX} ${hipY} L${shX} ${shY}`} />
-        <path d={`M${shX} ${shY} L${armLx} ${armLy}`} />
-        <path d={`M${shX} ${shY} L${handRx} ${handRy}`} />
-      </g>
-      <g opacity={(1 - cane) * opacity} stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" fill="none">
-        <path d={`M${handRx} ${handRy} L${handRx + 16} ${handRy + 30} L${handRx + 30} ${handRy + 34}`} />
-      </g>
-      <g opacity={cane * opacity}>
-        <path d={`M${caneTopX} ${caneTopY} L${caneBotX} ${caneBotY}`} stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" />
-        <path d={`M${caneTopX - 12} ${caneTopY - 2} Q${caneTopX} ${caneTopY - 14} ${caneTopX + 12} ${caneTopY - 2}`} fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" />
-      </g>
-      <circle cx={headCx} cy={headCy} r={headR} fill="var(--card2)" stroke="var(--ink)" strokeWidth="4" opacity={opacity} />
-      <path d={`M${headCx - headR} ${headCy + 2} A${headR} ${headR} 0 0 1 ${headCx + headR} ${headCy + 2} Z`} fill={hair} opacity={opacity} />
-      {gone > 0 && (
-        <g fill="var(--accent)">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <circle key={i} cx={70 + i * 16} cy={150 - gone * (30 + i * 12)} r={3.2 - i * 0.3} opacity={gone * (1 - i * 0.13)} />
+
+      {/* Subtle dusk starlight */}
+      {starAlpha > 0 && (
+        <g fill="var(--accent)" opacity={starAlpha * 0.72}>
+          {[
+            [52, 62, 1.4],
+            [92, 34, 1.1],
+            [144, 24, 1.6],
+            [218, 36, 1.2],
+            [266, 68, 1.5],
+            [284, 114, 1.0],
+          ].map(([cx, cy, r], idx) => (
+            <circle key={idx} cx={cx} cy={cy} r={r} />
           ))}
         </g>
       )}
+
+      {/* Concentric astronomical reference rings & warm central aura */}
+      <circle cx={arcCx} cy={arcCy - 68} r="76" fill="url(#life-aura)" />
+      <circle cx={arcCx} cy={arcCy} r="88" fill="none" stroke="var(--line-soft)" strokeDasharray="2 6" />
+      <path
+        d={`M ${arcStartX} ${arcCy} A ${arcRx} ${arcRy} 0 0 1 ${arcEndX} ${arcCy}`}
+        fill="none"
+        stroke="var(--line)"
+        strokeWidth="1"
+      />
+
+      {/* Active burnished-gold elapsed arc */}
+      {frac > 0.01 && (
+        <path
+          d={`M ${arcStartX} ${arcCy} A ${arcRx} ${arcRy} 0 0 1 ${sunX.toFixed(1)} ${sunY.toFixed(1)}`}
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="2"
+          strokeOpacity="0.78"
+        />
+      )}
+
+      {/* Age ticks along the solar arc */}
+      {ticks.map((mark) => {
+        const th = lerp(Math.PI, 0, mark / 90);
+        const x1 = arcCx + Math.cos(th) * (arcRx - 4);
+        const y1 = arcCy - Math.sin(th) * (arcRy - 4);
+        const x2 = arcCx + Math.cos(th) * (arcRx + 5);
+        const y2 = arcCy - Math.sin(th) * (arcRy + 5);
+        const lx = arcCx + Math.cos(th) * (arcRx + 16);
+        const ly = arcCy - Math.sin(th) * (arcRy + 14);
+        const reached = age >= mark;
+        return (
+          <g key={mark}>
+            <line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke={reached ? 'var(--accent)' : 'var(--line)'}
+              strokeWidth={reached ? '1.5' : '1'}
+            />
+            <text
+              x={lx}
+              y={ly + 3}
+              textAnchor="middle"
+              fill={reached ? 'var(--ink-2)' : 'var(--muted)'}
+              fontSize="9"
+              fontFamily="var(--mono)"
+            >
+              {mark}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Live solar orb on arc */}
+      <circle cx={sunX} cy={sunY} r="42" fill="url(#life-solar-glow)" />
+      <circle cx={sunX} cy={sunY} r="7" fill="var(--accent)" />
+      <circle cx={sunX} cy={sunY} r="12.5" fill="none" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="1" />
+
+      {/* Ground horizon hairline & subtle shadow */}
+      <line x1="18" y1={groundY} x2="302" y2={groundY} stroke="var(--line)" strokeWidth="1" />
+      <ellipse cx={hipX} cy={groundY + 1} rx={28 * grow} ry="4" fill="var(--ink)" opacity={0.12 * figOpacity} />
+
+      {/* Graceful sculpted editorial silhouette */}
+      <g opacity={figOpacity}>
+        <path d={leftLeg} fill="url(#life-sil-grad)" />
+        <path d={rightLeg} fill="url(#life-sil-grad)" />
+        <path d={bodySilhouette} fill="url(#life-sil-grad)" />
+
+        {/* Subtle elder arm reaching to gold staff only when cane appears */}
+        {caneAlpha > 0 && (
+          <path
+            d={`M ${shX + shW - 3} ${shY + 12 * grow} Q ${shX + shW + 9 * grow} ${shY + torsoH * 0.36} ${caneHandX} ${caneHandY}`}
+            stroke="url(#life-sil-grad)"
+            strokeWidth={5.5 * grow}
+            strokeLinecap="round"
+            fill="none"
+            opacity={caneAlpha}
+          />
+        )}
+
+        {/* Subtle waist contour highlight */}
+        <line
+          x1={hipX - waistW}
+          y1={hipY}
+          x2={hipX + waistW}
+          y2={hipY}
+          stroke="var(--bg)"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+
+        {/* Sculpted head with warm solar rim-light */}
+        <circle cx={headCx} cy={headCy} r={headR} fill="url(#life-sil-grad)" />
+        <path
+          d={`M ${headCx - headR * 0.72} ${headCy - headR * 0.55} A ${headR} ${headR} 0 0 1 ${headCx + headR * 0.75} ${headCy - headR * 0.45}`}
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity="0.72"
+        />
+      </g>
+
+      {/* Slender burnished-gold walking staff in elder years */}
+      {caneAlpha > 0 && (
+        <g opacity={caneAlpha * figOpacity}>
+          <path
+            d={`M ${caneHandX} ${caneHandY - 2} L ${caneFootX} ${groundY}`}
+            stroke="var(--accent)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M ${caneHandX - 6.5} ${caneHandY - 1} A 6 6 0 0 1 ${caneHandX + 5} ${caneHandY - 2}`}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+
+      {/* Luminous departing motes after age 85 */}
+      {fadeOut > 0 && (
+        <g fill="var(--accent)">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+            const mx = 122 + i * 13 + Math.sin(i * 1.9) * 6;
+            const my = 212 - fadeOut * (36 + i * 18);
+            return (
+              <circle
+                key={i}
+                cx={mx}
+                cy={my}
+                r={Math.max(1.2, 3.2 - i * 0.25)}
+                opacity={fadeOut * (0.95 - i * 0.1)}
+              />
+            );
+          })}
+        </g>
+      )}
+
+      {/* Horizon legend */}
+      <text x="28" y="302" fill="var(--muted)" fontSize="9.5" fontFamily="var(--mono)" letterSpacing="1.2">
+        DAWN · 0
+      </text>
+      <text x="292" y="302" textAnchor="end" fill="var(--muted)" fontSize="9.5" fontFamily="var(--mono)" letterSpacing="1.2">
+        DUSK · 90
+      </text>
     </svg>
   );
 }
@@ -88,66 +291,92 @@ export default function HumanLife() {
   const { t, setT } = useTime();
   const age = t * 90;
   const stage = useMemo(() => stageAt(age), [age]);
+
   const aspects = [
-    ['Body', stage.bodyLead, stage.body],
-    ['Mind', stage.mindLead, stage.mind],
-    ['Priorities', stage.prioritiesLead, stage.priorities],
-    ['Fears', stage.fearsLead, stage.fears],
+    ['01 / Body', stage.bodyLead, stage.body],
+    ['02 / Mind', stage.mindLead, stage.mind],
+    ['03 / Priorities', stage.prioritiesLead, stage.priorities],
+    ['04 / Fears', stage.fearsLead, stage.fears],
   ] as const;
 
   return (
-    <section id="life">
+    <section id="life" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="01 · A human life"
-          title={<>From first steps<br />to <em>final chapters</em></>}
+          kicker="Act I · Chapter 01 · A Human Life"
+          title={
+            <>
+              From first steps
+              <br />
+              to <em>final chapters</em>
+            </>
+          }
           lede={life.intro}
-          hint="Tap a stage below, or drag the slider"
+          hint="Select a chapter below, or scrub the solar arc"
         />
 
         <Reveal>
-          <div className="chiprow" role="tablist" aria-label="Jump to a life stage">
-            {life.stages.map((s) => (
+          <div className="tab-strip" role="tablist" aria-label="Jump to a life chapter">
+            {life.stages.map((s, idx) => (
               <button
                 key={s.id}
                 type="button"
-                className="chip"
+                className="tab-btn"
                 role="tab"
                 aria-selected={s.id === stage.id}
-                aria-pressed={s.id === stage.id}
                 onClick={() => setT(s.jumpT)}
               >
-                {s.name} ({s.ages})
+                <span className="tab-meta">0{idx + 1}</span>
+                <span>{s.name}</span>
+                <span className="tab-meta">({s.ages})</span>
               </button>
             ))}
           </div>
 
-          <div className="figure-stage">
-            <div className="figure-box">
-              <Figure age={age} />
-              <input
-                type="range" min={0} max={1000} value={Math.round(t * 1000)}
-                onChange={(e) => setT(Number(e.target.value) / 1000)}
-                aria-label="Life age slider — linked to the bottom dock"
-              />
-              <p className="life-age" role="status">Age {Math.round(age)} · {stage.name}</p>
+          <div className="life-layout">
+            <div className="life-stage-plate">
+              <LifeArcStage age={age} />
+              <div className="life-plate-foot">
+                <div className="life-plate-meta" role="status">
+                  <span>CHAPTER · {stage.name.toUpperCase()}</span>
+                  <b>AGE {Math.round(age)}</b>
+                </div>
+                <input
+                  type="range"
+                  className="solar-track"
+                  min={0}
+                  max={1000}
+                  value={Math.round(t * 1000)}
+                  onChange={(e) => setT(Number(e.target.value) / 1000)}
+                  aria-label="Life age slider — synchronised with the bottom time dock"
+                />
+              </div>
             </div>
+
             <div key={stage.id} className="stagefade">
-              <p className="life-stage-name">{stage.name}</p>
-              <p style={{ fontFamily: 'var(--disp)', fontStyle: 'italic', fontSize: 'clamp(1.15rem,2.2vw,1.5rem)', color: 'var(--ink2)', margin: '6px 0 18px' }}>
-                {stage.headline}
-              </p>
-              <div className="aspects">
-                {aspects.map(([h, lead, p]) => (
-                  <div className="aspect" key={h}>
-                    <h4>{h}</h4>
-                    <div className="aspect-lead">{lead}</div>
-                    <p>{p}</p>
+              <div className="life-dossier-head">
+                <p className="eyebrow plain">Ages {stage.ages}</p>
+                <h3 className="life-stage-title">{stage.name}</h3>
+                <p className="life-stage-epigraph">“{stage.headline}”</p>
+              </div>
+
+              <div className="dossier-grid">
+                {aspects.map(([label, lead, body]) => (
+                  <div className="dossier-cell" key={label}>
+                    <p className="dossier-k">{label}</p>
+                    <p className="dossier-lead">{lead}</p>
+                    <p>{body}</p>
                   </div>
                 ))}
               </div>
-              <div className="milestones" aria-label="Key milestones">
-                {stage.milestones.map((m) => <span key={m}>{m}</span>)}
+
+              <div className="milestone-strip" aria-label="Key milestones">
+                <span className="milestone-label">Markers</span>
+                {stage.milestones.map((m) => (
+                  <span className="milestone-item" key={m}>
+                    {m}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

@@ -5,35 +5,61 @@ import goals from '../data/goals.json';
 export default function Goals() {
   const [sel, setSel] = useState(2);
   const g = goals.stages[sel];
+
   return (
-    <section id="goals">
+    <section id="goals" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="06 · Goals & dreams"
-          title={<>What a good day<br />means <em>at each age</em></>}
+          kicker="Act III · Chapter 06 · Goals & Dreams"
+          title={
+            <>
+              What a good day
+              <br />
+              means <em>at each age</em>
+            </>
+          }
           lede={goals.intro}
-          hint="Tap an age to compare daily goals with the bigger dream"
+          hint="Select an age horizon to compare daily focus with the deeper dream"
         />
+
         <Reveal>
-          <div className="chiprow" role="tablist" aria-label="Choose an age">
+          <div className="tab-strip" role="tablist" aria-label="Choose an age horizon">
             {goals.stages.map((s, i) => (
-              <button key={s.label} type="button" className="chip" role="tab" aria-selected={i === sel} aria-pressed={i === sel} onClick={() => setSel(i)}>
-                {s.label} · {s.shift}
+              <button
+                key={s.label}
+                type="button"
+                className="tab-btn"
+                role="tab"
+                aria-selected={i === sel}
+                onClick={() => setSel(i)}
+              >
+                <span>{s.label}</span>
+                <span className="tab-meta">· {s.shift}</span>
               </button>
             ))}
           </div>
         </Reveal>
+
         <Reveal delay={60}>
-          <div key={sel} className="grid2 stagefade">
-            <div className="card">
-              <p className="tag">Daily goals · {g.label}</p>
-              <ul style={{ marginTop: 12, paddingLeft: 20, color: 'var(--ink2)', display: 'grid', gap: 10, fontSize: '1.02rem' }}>
-                {g.daily.map((d) => <li key={d}>{d}</li>)}
-              </ul>
+          <div key={sel} className="horizon-split stagefade">
+            <div>
+              <p className="eyebrow plain">Daily Horizon · {g.label}</p>
+              <ol className="daily-ledger">
+                {g.daily.map((d, i) => (
+                  <li key={d}>
+                    <span className="idx">0{i + 1}</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="card">
-              <p className="tag">The dream underneath</p>
-              <p className="persp-quote" style={{ marginTop: 12 }}>“{g.dream}”</p>
+
+            <div className="dream-panel">
+              <p className="eyebrow plain">The Dream Underneath</p>
+              <p className="dream-quote">“{g.dream}”</p>
+              <p className="small">
+                Chapter theme: <strong style={{ color: 'var(--ink)' }}>{g.shift}</strong>
+              </p>
             </div>
           </div>
         </Reveal>
