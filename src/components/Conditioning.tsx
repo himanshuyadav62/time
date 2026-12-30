@@ -11,6 +11,10 @@ export default function Conditioning() {
 
   const answeredCount = Object.keys(answers).length;
   const borrowedCount = Object.values(answers).filter((v) => v === 'borrowed').length;
+  const mineCount = Object.values(answers).filter((v) => v === 'mine').length;
+
+  // Position on 0% (Borrowed from the crowd) → 100% (Truly yours)
+  const spectrumPct = answeredCount === 0 ? 50 : Math.round((mineCount / answeredCount) * 100);
 
   const selectDesire = (d: string) => {
     setDesire(d);
@@ -18,123 +22,187 @@ export default function Conditioning() {
   };
 
   return (
-    <section id="conditioning">
+    <section id="conditioning" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="05 · Borrowed or yours?"
-          title={<>Conditioning,<br /><em>presence & clarity</em></>}
+          kicker="Act II · Chapter 05 · Borrowed or Yours?"
+          title={
+            <>
+              Conditioning,
+              <br />
+              <em>presence & clarity</em>
+            </>
+          }
           lede={data.intro}
-          hint="Tap any belief card below to flip it open"
+          hint="Tap any belief card to reveal where it came from"
         />
 
-        <div className="grid2" style={{ marginTop: 26 }}>
-          {data.lenses.map((l, i) => (
-            <Reveal key={l.thinker} delay={i * 80}>
-              <article className="card" style={{ height: '100%', borderTop: `3px solid ${i === 0 ? 'var(--accent)' : 'var(--teal)'}` }}>
-                <p className="tag" style={{ color: i === 0 ? 'var(--accent)' : 'var(--teal)' }}>{l.thinker}</p>
-                <h3 style={{ marginTop: 6 }}>{l.title}</h3>
-                <p>{l.summary}</p>
-                <p style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--line2)', color: 'var(--ink)', fontStyle: 'italic', fontFamily: 'var(--disp)', fontSize: '1.06rem' }}>
-                  {l.keyIdea}
-                </p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
+        {/* Contemplative editorial lenses (hairline-separated, preserving "Inspired by" attribution) */}
         <Reveal>
-          <p className="small" style={{ marginTop: 32, marginBottom: 14 }}>{data.cardsIntro}</p>
-          <div className="grid3">
-            {data.cards.map((c) => {
-              const isOpen = !!openIds[c.id];
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`flip-card${isOpen ? ' open' : ''}`}
-                  aria-expanded={isOpen}
-                  onClick={() => toggle(c.id)}
-                >
-                  <div>
-                    <p className="tag" style={{ color: isOpen ? 'var(--teal)' : 'var(--accent)' }}>{c.tag}</p>
-                    <p style={{ fontFamily: 'var(--disp)', fontSize: '1.16rem', lineHeight: 1.3, color: 'var(--ink)', marginTop: 8 }}>
-                      {c.belief}
-                    </p>
-                    {isOpen && (
-                      <div className="stagefade" style={{ marginTop: 14, display: 'grid', gap: 10 }}>
-                        <p style={{ fontSize: '.9rem', color: 'var(--ink2)' }}><b style={{ color: 'var(--accent)' }}>Where it came from:</b> {c.origin}</p>
-                        <p style={{ fontSize: '.9rem', color: 'var(--ink)' }}><b style={{ color: 'var(--teal)' }}>Clear view:</b> {c.clarity}</p>
-                      </div>
-                    )}
-                  </div>
-                  <span className="flip-cue">{isOpen ? '▴ Hide reflection' : '▾ Question this belief'}</span>
-                </button>
-              );
-            })}
+          <div className="lenses-split">
+            {data.lenses.map((l, i) => (
+              <article
+                key={l.thinker}
+                className={`lens-column${i === 1 ? ' sage-accent' : ''}`}
+              >
+                <p className={`eyebrow plain${i === 1 ? ' sage' : ''}`}>{l.thinker}</p>
+                <h3>{l.title}</h3>
+                <p>{l.summary}</p>
+                <p className="lens-takeaway">{l.keyIdea}</p>
+              </article>
+            ))}
           </div>
         </Reveal>
 
-        <Reveal delay={60}>
-          <div className="card" style={{ marginTop: 26 }}>
-            <p className="tag" style={{ color: 'var(--violet)' }}>Interactive · 4-question reality check</p>
-            <h3 style={{ marginTop: 6 }}>Is this desire truly yours?</h3>
-            <p>{data.checkIntro}</p>
+        {/* Interactive flip/reveal belief cards */}
+        <Reveal>
+          <div style={{ marginTop: 44 }}>
+            <p className="small">{data.cardsIntro}</p>
+            <div className="belief-grid">
+              {data.cards.map((c) => {
+                const isOpen = !!openIds[c.id];
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`belief-card${isOpen ? ' open' : ''}`}
+                    aria-expanded={isOpen}
+                    onClick={() => toggle(c.id)}
+                  >
+                    <div>
+                      <p className={`eyebrow plain${isOpen ? ' sage' : ''}`}>{c.tag}</p>
+                      <p className="belief-quote">{c.belief}</p>
+                      {isOpen && (
+                        <div className="belief-reveal stagefade">
+                          <div className="belief-reveal-block">
+                            <span className="belief-reveal-label origin">Where it came from</span>
+                            <span style={{ color: 'var(--ink-2)' }}>{c.origin}</span>
+                          </div>
+                          <div className="belief-reveal-block">
+                            <span className="belief-reveal-label clarity">Clear view</span>
+                            <span style={{ color: 'var(--ink)' }}>{c.clarity}</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <span className="belief-cue">
+                      {isOpen ? 'Hide reflection ↑' : 'Examine this script →'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
 
-            <div className="chiprow" aria-label="Pick an example want to test">
+        {/* Elevated 4-Question Reality Check with Visual Spectrum Meter */}
+        <Reveal delay={60}>
+          <div className="inquiry-box">
+            <p className="eyebrow plain dusk">Interactive · 4-Question Reality Check</p>
+            <h3 style={{ marginTop: 8, fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)' }}>
+              Is this desire <em>truly yours?</em>
+            </h3>
+            <p className="lede" style={{ marginTop: 8 }}>
+              {data.checkIntro}
+            </p>
+
+            <div className="chip-row" style={{ marginTop: 20 }} aria-label="Pick an example want to test">
               {data.sampleDesires.map((s) => (
-                <button key={s} type="button" className="chip" aria-pressed={desire === s} onClick={() => selectDesire(s)} style={{ fontSize: '.84rem', padding: '6px 13px' }}>
+                <button
+                  key={s}
+                  type="button"
+                  className="chip"
+                  aria-pressed={desire === s}
+                  onClick={() => selectDesire(s)}
+                >
                   {s}
                 </button>
               ))}
             </div>
 
-            <div style={{ maxWidth: 480, marginBottom: 18 }}>
-              <label className="field" htmlFor="desire-input">Or type your own want / standard:</label>
-              <input id="desire-input" type="text" value={desire} onChange={(e) => { setDesire(e.target.value); setAnswers({}); }} placeholder="e.g. Buying a bigger car" />
+            <div style={{ maxWidth: 480, marginTop: 18 }}>
+              <label className="field" htmlFor="desire-input">
+                Or test your own want / standard
+              </label>
+              <input
+                id="desire-input"
+                type="text"
+                value={desire}
+                onChange={(e) => {
+                  setDesire(e.target.value);
+                  setAnswers({});
+                }}
+                placeholder="e.g. Buying a bigger car"
+              />
             </div>
 
-            <div className="grid2">
+            <div className="inquiry-rows">
               {data.questions.map((q, idx) => (
-                <div key={q} style={{ background: 'var(--bg2)', padding: 14, borderRadius: 12, border: '1px solid var(--line2)' }}>
-                  <p style={{ fontSize: '.95rem', color: 'var(--ink)', marginBottom: 10 }}><b>{idx + 1}.</b> {q}</p>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <div className="inquiry-row" key={q}>
+                  <p className="inquiry-q">
+                    <span className="inquiry-num">0{idx + 1}</span>
+                    <span>{q}</span>
+                  </p>
+                  <div className="seg-pair" role="group" aria-label={`Answer for question ${idx + 1}`}>
                     <button
                       type="button"
-                      className="chip"
-                      style={{ padding: '5px 12px', fontSize: '.82rem' }}
+                      className="seg-btn borrowed"
                       aria-pressed={answers[idx] === 'borrowed'}
                       onClick={() => setAnswers((p) => ({ ...p, [idx]: 'borrowed' }))}
                     >
-                      Mostly borrowed / crowd
+                      Borrowed / crowd
                     </button>
                     <button
                       type="button"
-                      className="chip"
-                      style={{ padding: '5px 12px', fontSize: '.82rem' }}
+                      className="seg-btn mine"
                       aria-pressed={answers[idx] === 'mine'}
                       onClick={() => setAnswers((p) => ({ ...p, [idx]: 'mine' }))}
                     >
-                      Truly mine / peaceful
+                      Truly yours
                     </button>
                   </div>
                 </div>
               ))}
             </div>
 
-            {answeredCount === data.questions.length && (
-              <div className="stagefade" style={{ marginTop: 18, padding: 16, borderRadius: 14, border: '1px solid var(--teal)', background: 'color-mix(in srgb, var(--teal) 9%, var(--bg2))' }}>
-                <p style={{ color: 'var(--ink)', fontWeight: 600 }}>
-                  Reflection on “{desire || 'this want'}”:
-                </p>
-                <p style={{ marginTop: 4 }}>
-                  {borrowedCount >= 3
-                    ? 'Most of this looks like a borrowed script from your surroundings or era. You don’t have to fight it — simply seeing that it was handed to you already loosens its grip.'
-                    : borrowedCount >= 1
-                      ? 'Part of this is genuine, part of it carries outside pressure. Keep what genuinely brings depth, and drop the part you’re only doing for applause.'
-                      : 'This sounds grounded in your own quiet clarity rather than crowd pressure — honour it without rushing past today.'}
-                </p>
+            {/* Visual Spectrum Meter */}
+            <div className="spectrum-panel" aria-live="polite">
+              <div className="spectrum-labels">
+                <span className="left-lbl">← Borrowed from the crowd</span>
+                <span className="mono-num" style={{ color: 'var(--muted)' }}>
+                  {answeredCount} / {data.questions.length} answered
+                </span>
+                <span className="right-lbl">Truly yours →</span>
               </div>
-            )}
+              <div className="spectrum-bar" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={spectrumPct} aria-label="Desire clarity spectrum">
+                <div
+                  className="spectrum-marker"
+                  style={{
+                    left: `${spectrumPct}%`,
+                    opacity: answeredCount > 0 ? 1 : 0.35,
+                  }}
+                />
+              </div>
+
+              {answeredCount === data.questions.length ? (
+                <div className="spectrum-reflection stagefade">
+                  <p style={{ color: 'var(--ink)', fontWeight: 600 }}>
+                    Reflection on “{desire || 'this want'}”:
+                  </p>
+                  <p style={{ marginTop: 6, color: 'var(--ink-2)' }}>
+                    {borrowedCount >= 3
+                      ? 'Most of this looks like a borrowed script from your surroundings or era. You don’t have to fight it — simply seeing that it was handed to you already loosens its grip.'
+                      : borrowedCount >= 1
+                        ? 'Part of this is genuine, part of it carries outside pressure. Keep what genuinely brings depth, and drop the part you’re only doing for applause.'
+                        : 'This sounds grounded in your own quiet clarity rather than crowd pressure — honour it without rushing past today.'}
+                  </p>
+                </div>
+              ) : (
+                <p className="small" style={{ marginTop: 12 }}>
+                  Answer all four questions above to place “{desire || 'this want'}” on the spectrum.
+                </p>
+              )}
+            </div>
           </div>
         </Reveal>
       </div>

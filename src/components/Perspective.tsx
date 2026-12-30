@@ -19,19 +19,28 @@ export default function Perspective() {
   const [pickedAge, setPickedAge] = useState<AgeKey | null>('20');
   const sliderAge = closestAge(t * 90);
   const age = pickedAge ?? sliderAge;
+  const ageIdx = AGES.indexOf(age);
   const cur = data.topics[topic];
 
   return (
-    <section id="perspective">
+    <section id="perspective" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="04 · Age & perspective"
-          title={<>Same word,<br />four <em>different ages</em></>}
+          kicker="Act II · Chapter 04 · Age & Perspective"
+          title={
+            <>
+              Same word,
+              <br />
+              four <em>different ages</em>
+            </>
+          }
           lede={data.intro}
-          hint="Pick a topic, then tap any age card below"
+          hint="Choose a topic, then move along the age lens timeline"
+          centered
         />
+
         <Reveal>
-          <div className="chiprow" role="tablist" aria-label="Choose a topic">
+          <div className="persp-controls" role="tablist" aria-label="Choose a topic">
             {data.topics.map((item, i) => (
               <button
                 key={item.topic}
@@ -39,46 +48,59 @@ export default function Perspective() {
                 className="chip"
                 role="tab"
                 aria-selected={i === topic}
-                aria-pressed={i === topic}
                 onClick={() => setTopic(i)}
               >
-                {item.icon} {item.topic}
+                <span aria-hidden="true">{item.icon}</span>
+                {item.topic}
               </button>
             ))}
             <button
               type="button"
-              className="chip"
+              className="sync-toggle"
               aria-pressed={pickedAge === null}
               onClick={() => setPickedAge(pickedAge === null ? age : null)}
-              title="Automatically match the bottom time slider"
+              title="Automatically follow the master time slider"
             >
-              ☀ Follow time slider
+              <span aria-hidden="true">{pickedAge === null ? '●' : '○'}</span>
+              Sync with sun slider
             </button>
           </div>
 
-          <div className="age-strip" role="tablist" aria-label="See this topic across four ages">
-            {AGES.map((a) => (
+          <div className="age-timeline" role="tablist" aria-label="See this topic across four ages">
+            <div className="age-timeline-track" aria-hidden="true">
+              <div
+                className="age-timeline-fill"
+                style={{ width: `${(ageIdx / (AGES.length - 1)) * 100}%` }}
+              />
+            </div>
+
+            {AGES.map((a, idx) => (
               <button
                 key={a}
                 type="button"
-                className="age-step"
+                className={`age-node${idx <= ageIdx ? ' passed' : ''}`}
                 role="tab"
                 aria-selected={a === age}
-                aria-pressed={a === age}
                 onClick={() => setPickedAge(a)}
               >
-                <div className="age-num">Age {a}</div>
-                <div className="age-word">{cur.keywords[a]}</div>
+                <span className="age-node-dot" aria-hidden="true" />
+                <span className="age-node-num">Age {a}</span>
+                <span className="age-node-word">{cur.keywords[a]}</span>
               </button>
             ))}
           </div>
         </Reveal>
 
         <Reveal delay={60}>
-          <div className="card stagefade" key={`${topic}-${age}`} style={{ marginTop: 18, padding: 'clamp(24px,4vw,44px)' }}>
-            <p className="tag">{cur.topic} · at age {age} — {cur.keywords[age]}</p>
-            <p className="persp-quote" style={{ marginTop: 12 }}>“{cur.views[age]}”</p>
-          </div>
+          <blockquote className="persp-stage stagefade" key={`${topic}-${age}`}>
+            <span className="persp-quote-mark" aria-hidden="true">
+              “
+            </span>
+            <p className="persp-quote">{cur.views[age]}</p>
+            <footer className="persp-meta">
+              {cur.topic} · At age {age} — {cur.keywords[age]}
+            </footer>
+          </blockquote>
         </Reveal>
       </div>
     </section>

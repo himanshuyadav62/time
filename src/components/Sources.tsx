@@ -3,24 +3,49 @@ import sources from '../data/sources.json';
 
 export default function Sources() {
   return (
-    <footer id="sources">
+    <footer id="sources" className="colophon">
       <div className="wrap">
         <Reveal>
-          <h3>Sources & credits</h3>
-          <p style={{ marginBottom: 18, maxWidth: '60em' }}>{sources.intro}</p>
-          <ul className="src-list">
-            {sources.facts.map((f) => (
-              <li key={f.label}>
-                <a href={f.url} target="_blank" rel="noreferrer">{f.label}</a>
-                <br /><span className="small">Used for: {f.used}</span>
+          <div className="colophon-head">
+            <div>
+              <p className="eyebrow plain">Colophon · Verified References</p>
+              <h3 style={{ marginTop: 8, fontSize: 'clamp(1.8rem, 3vw, 2.4rem)' }}>
+                Sources & Credits
+              </h3>
+            </div>
+            <p className="small" style={{ maxWidth: '48ch' }}>
+              {sources.intro}
+            </p>
+          </div>
+
+          <ol className="src-grid">
+            {sources.facts.map((f, i) => (
+              <li className="src-item" key={f.label}>
+                <span className="src-idx">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <a href={f.url} target="_blank" rel="noreferrer">
+                    {f.label}
+                  </a>
+                  <p className="small" style={{ marginTop: 2 }}>
+                    Used for: {f.used}
+                  </p>
+                </div>
               </li>
             ))}
-          </ul>
-          <p className="small" style={{ marginTop: 18, maxWidth: '62em' }}>{sources.imagesNote}</p>
-          <p className="small" style={{ marginTop: 22 }}>
-            Personal data (birth dates, letters, streaks) is stored only in your browser's local storage and never sent anywhere.
-            <br />Through Time — built with React, Vite & TypeScript. Content lives in <code>src/data/*.json</code> — add a story, a planet fact, or a photograph there and it appears here.
-          </p>
+          </ol>
+
+          <div className="colophon-meta">
+            <p className="small">{sources.imagesNote}</p>
+            <p className="small">
+              Personal entries (birth dates, sealed letters, daily check-ins) stay strictly in your
+              browser’s local storage and are never sent anywhere.
+              <br />
+              <span style={{ color: 'var(--ink-2)' }}>
+                Through Time — crafted with React, Vite & TypeScript. Content lives in{' '}
+                <code className="mono-num">src/data/*.json</code>.
+              </span>
+            </p>
+          </div>
         </Reveal>
       </div>
     </footer>
