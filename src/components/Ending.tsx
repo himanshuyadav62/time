@@ -14,10 +14,10 @@ function addDaysISO(iso: string, delta: number): string {
 
 export default function Ending() {
   const [text, setText] = useState('');
+  const [today] = useState(() => todayISO());
   const [doneDates, setDoneDates] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('tt-days') || '[]'); } catch { return []; }
   });
-  const today = todayISO();
   const doneToday = doneDates.includes(today);
 
   const streak = useMemo(() => {
@@ -40,44 +40,43 @@ export default function Ending() {
         <Reveal>
           <p className="kicker" style={{ justifyContent: 'center' }}>The ending</p>
           <h2 className="ending-big">What will you do<br />with <em>today?</em></h2>
-          <p className="lede" style={{ margin: '18px auto 0' }}>
-            You have scrolled through dawn and night, childhood and old age, the birth of worlds and their long cooling.
-            The slider was never really about the past. It is a dial you get to turn exactly once, in real time, starting now.
+          <p className="lede" style={{ margin: '14px auto 0' }}>
+            Yesterday is memory. Tomorrow is imagination. The only time you ever actually hold in your hands is right now.
           </p>
         </Reveal>
 
-        <div className="grid2" style={{ marginTop: 36, textAlign: 'left', alignItems: 'stretch' }}>
+        <div className="grid2" style={{ marginTop: 32, textAlign: 'left', alignItems: 'stretch' }}>
           <Reveal>
             <div className="card" style={{ height: '100%' }}>
-              <p className="tag">Today counts · {today}</p>
-              <h3 style={{ marginTop: 8 }}>One small, real thing</h3>
+              <p className="tag">Today · {today}</p>
+              <h3 style={{ marginTop: 6 }}>Pick one small, real thing</h3>
               {doneToday ? (
                 <>
-                  <p className="persp-quote" style={{ fontSize: '1.4rem' }}>Done for today. ✓</p>
-                  <p style={{ marginTop: 8 }}>Streak: <b>{streak} day{streak === 1 ? '' : 's'}</b> — tiny days, compounded (see Habits, above).</p>
+                  <p className="persp-quote" style={{ fontSize: '1.4rem', marginTop: 8 }}>Done for today. ✓</p>
+                  <p style={{ marginTop: 8 }}>Streak: <b>{streak} day{streak === 1 ? '' : 's'}</b> — small days add up.</p>
                 </>
               ) : (
                 <>
                   <label className="field" htmlFor="today-thing">Today I will…</label>
-                  <input id="today-thing" type="text" value={text} placeholder="e.g. walk 20 minutes · call Mum · write 200 words" onChange={(e) => setText(e.target.value)} />
+                  <input id="today-thing" type="text" value={text} placeholder="e.g. walk 20 minutes · call Mum · read 10 pages" onChange={(e) => setText(e.target.value)} />
                   <button type="button" className="btn primary" style={{ marginTop: 14 }} disabled={!text.trim()} onClick={markDone}>
                     ✓ I did it today
                   </button>
-                  <p className="small" style={{ marginTop: 10 }}>Kept on this device only. {streak > 0 ? `Current streak: ${streak} day(s).` : 'Day one is today.'}</p>
+                  <p className="small" style={{ marginTop: 10 }}>Stored on this device only. {streak > 0 ? `Streak: ${streak} day(s).` : 'Start day one today.'}</p>
                 </>
               )}
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 18 }}>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
                 <a className="btn" href="#letter">✉ Write to future-you</a>
-                <a className="btn" href="#top">↑ Replay from dawn</a>
+                <a className="btn" href="#top">↑ Back to dawn</a>
               </div>
             </div>
           </Reveal>
-          <Reveal delay={90}>
-            <figure className="card" style={{ height: '100%', padding: 18 }}>
-              <img src={commonsImg('Apollo 11 bootprint.jpg', 900)} alt="Astronaut Buzz Aldrin's bootprint in lunar dust, Apollo 11, 1969"
-                style={{ borderRadius: 14, width: '100%', height: '100%', minHeight: 220, objectFit: 'cover' }} loading="lazy" />
-              <figcaption className="credit" style={{ marginTop: 10 }}>
-                One small step, permanently printed. The Moon keeps footprints for millennia — no weather to rub them out. NASA / Apollo 11, 21 July 1969 · Public domain.
+          <Reveal delay={80}>
+            <figure className="card" style={{ height: '100%', padding: 16 }}>
+              <img src={commonsImg('Apollo 11 bootprint.jpg', 900)} alt="Buzz Aldrin's bootprint in lunar dust, Apollo 11, 1969"
+                style={{ borderRadius: 12, width: '100%', height: '100%', minHeight: 220, objectFit: 'cover' }} loading="lazy" />
+              <figcaption className="credit" style={{ marginTop: 8 }}>
+                Apollo 11 bootprint — NASA, 21 July 1969 · Public domain. With no wind on the Moon, one small step can last millennia.
               </figcaption>
             </figure>
           </Reveal>

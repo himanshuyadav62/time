@@ -6,6 +6,8 @@ type Ctx = {
   playing: boolean; togglePlay: () => void;
   theme: 'dark' | 'light'; toggleTheme: () => void;
   reduced: boolean; toggleReduced: () => void;
+  birth: string; setBirth: (iso: string) => void;
+  setExampleBirth: (age?: number) => void;
 };
 const TimeCtx = createContext<Ctx | null>(null);
 
@@ -19,16 +21,19 @@ const PLAY_SECONDS = 28; // one full life in 28s
 
 export function TimeProvider({ children }: { children: ReactNode }) {
   const [t, setTRaw] = useState(0.28);
-  const [playing, setPlaying] = useState(false);
+  const [playingRaw, setPlayingRaw] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     typeof localStorage !== 'undefined' && localStorage.getItem('tt-theme') === 'light' ? 'light' : 'dark');
   const [reducedPref, setReducedPref] = useState<boolean | null>(() =>
     typeof localStorage !== 'undefined' && localStorage.getItem('tt-motion') ? localStorage.getItem('tt-motion') === 'reduced' : null);
   const [systemReduced, setSystemReduced] = useState(false);
+  const [birth, setBirthRaw] = useState(() =>
+    typeof localStorage !== 'undefined' ? (localStorage.getItem('tt-birthdate') ?? '') : '');
   const raf = useRef<number | null>(null);
   const last = useRef<number | null>(null);
 
   const reduced = reducedPref ?? systemReduced;
+  const playing = playingRaw && !reduced;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -46,16 +51,34 @@ export function TimeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
     if (reducedPref !== null) localStorage.setItem('tt-motion', reducedPref ? 'reduced' : 'full');
-    if (reduced) setPlaying(false);
   }, [reduced, reducedPref]);
 
   const setT = useCallback((v: number) => setTRaw(clamp01(v)), []);
-  const togglePlay = useCallback(() => { if (!reduced) setPlaying((p) => !p); }, [reduced]);
+  const togglePlay = useCallback(() => { if (!reduced) setPlayingRaw((p) => !p); }, [reduced]);
   const toggleTheme = useCallback(() => setTheme((x) => (x === 'dark' ? 'light' : 'dark')), []);
-  const toggleReduced = useCallback(() => setReducedPref((p) => !(p ?? systemReduced)), [systemReduced]);
+  const toggleReduced = useCallback(() => {
+    setReducedPref((p) => {
+      const next = !(p ?? systemReduced);
+      if (next) setPlayingRaw(false);
+      return next;
+    });
+  }, [systemReduced]);
+
+  const setBirth = useCallback((iso: string) => {
+    setBirthRaw(iso);
+    if (iso) localStorage.setItem('tt-birthdate', iso);
+    else localStorage.removeItem('tt-birthdate');
+  }, []);
+
+  const setExampleBirth = useCallback((age = 25) => {
+    const d = new Date();
+    d.setFullYear(d.getFullYear() - age);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    setBirth(iso);
+  }, [setBirth]);
 
   useEffect(() => {
-    if (!playing || reduced) return;
+    if (!playing) return;
     const step = (now: number) => {
       if (last.current === null) last.current = now;
       const dt = (now - last.current) / 1000;
@@ -68,10 +91,10 @@ export function TimeProvider({ children }: { children: ReactNode }) {
     };
     raf.current = requestAnimationFrame(step);
     return () => { if (raf.current) cancelAnimationFrame(raf.current); last.current = null; };
-  }, [playing, reduced]);
+  }, [playing]);
 
   return (
-    <TimeCtx.Provider value={{ t, setT, playing, togglePlay, theme, toggleTheme, reduced, toggleReduced }}>
+    <TimeCtx.Provider value={{ t, setT, playing, togglePlay, theme, toggleTheme, reduced, toggleReduced, birth, setBirth, setExampleBirth }}>
       {children}
     </TimeCtx.Provider>
   );

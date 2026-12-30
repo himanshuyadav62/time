@@ -47,7 +47,7 @@ function Figure({ age }: { age: number }) {
     <svg viewBox="0 0 200 320" role="img" aria-label={`Figure at about age ${Math.round(a)}`} style={{ width: '100%', height: 'auto' }}>
       <defs>
         <radialGradient id="figsun" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={sky.horizon} stopOpacity="0.95" />
+          <stop offset="0%" stopColor={sky.horizon} stopOpacity="0.9" />
           <stop offset="100%" stopColor={sky.horizon} stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -88,43 +88,68 @@ export default function HumanLife() {
   const age = t * 90;
   const stage = useMemo(() => stageAt(age), [age]);
   const aspects = [
-    ['The body', stage.body], ['The mind', stage.mind],
-    ['What matters now', stage.priorities], ['Quiet fears', stage.fears],
+    ['Body', stage.bodyLead, stage.body],
+    ['Mind', stage.mindLead, stage.mind],
+    ['Priorities', stage.prioritiesLead, stage.priorities],
+    ['Fears', stage.fearsLead, stage.fears],
   ] as const;
 
   return (
     <section id="life">
       <div className="wrap">
-        <SectionHead kicker="01 · A human life" title={<>From first steps<br />to <em>final chapters</em></>} lede={life.intro} />
+        <SectionHead
+          kicker="01 · A human life"
+          title={<>From first steps<br />to <em>final chapters</em></>}
+          lede={life.intro}
+          hint="Tap a stage below, or drag the slider"
+        />
+
         <Reveal>
-          <div className="figure-stage" style={{ marginTop: 36 }}>
+          <div className="chiprow" role="tablist" aria-label="Jump to a life stage">
+            {life.stages.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className="chip"
+                role="tab"
+                aria-selected={s.id === stage.id}
+                aria-pressed={s.id === stage.id}
+                onClick={() => setT(s.jumpT)}
+              >
+                {s.name} ({s.ages})
+              </button>
+            ))}
+          </div>
+
+          <div className="figure-stage">
             <div className="figure-box">
               <Figure age={age} />
-              <input type="range" min={0} max={1000} value={Math.round(t * 1000)}
+              <input
+                type="range" min={0} max={1000} value={Math.round(t * 1000)}
                 onChange={(e) => setT(Number(e.target.value) / 1000)}
-                aria-label="Life slider — same slider as the dock at the bottom of the screen" />
-              <p className="life-age" role="status">Age ≈ {Math.round(age)} · {stage.name} ({stage.ages})</p>
-              <p className="small">This slider <em>is</em> the master slider — the dock below and the hero sky move with it.</p>
+                aria-label="Life age slider — linked to the bottom dock"
+              />
+              <p className="life-age" role="status">Age {Math.round(age)} · {stage.name}</p>
             </div>
             <div key={stage.id} className="stagefade">
               <p className="life-stage-name">{stage.name}</p>
-              <p style={{ fontFamily: 'var(--disp)', fontStyle: 'italic', fontSize: 'clamp(1.2rem,2.4vw,1.6rem)', color: 'var(--ink2)', margin: '8px 0 22px' }}>{stage.headline}</p>
+              <p style={{ fontFamily: 'var(--disp)', fontStyle: 'italic', fontSize: 'clamp(1.15rem,2.2vw,1.5rem)', color: 'var(--ink2)', margin: '6px 0 18px' }}>
+                {stage.headline}
+              </p>
               <div className="aspects">
-                {aspects.map(([h, p]) => (
-                  <div className="aspect" key={h}><h4>{h}</h4><p>{p}</p></div>
+                {aspects.map(([h, lead, p]) => (
+                  <div className="aspect" key={h}>
+                    <h4>{h}</h4>
+                    <div className="aspect-lead">{lead}</div>
+                    <p>{p}</p>
+                  </div>
                 ))}
               </div>
-              <div className="milestones" aria-label="Milestones">
+              <div className="milestones" aria-label="Key milestones">
                 {stage.milestones.map((m) => <span key={m}>{m}</span>)}
               </div>
             </div>
           </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="small" style={{ marginTop: 28 }}>
-            Stage framing follows lifespan-development research (trust → autonomy → initiative → competence → identity → intimacy → generativity → integrity),
-            simplified into five chapters. Real lives loop, stall and surprise — the slider is a portrait, not a timetable.
-          </p>
         </Reveal>
       </div>
     </section>

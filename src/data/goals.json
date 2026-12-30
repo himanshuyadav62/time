@@ -1,10 +1,10 @@
 {
-  "intro": "What counts as a 'good day' keeps changing its definition. Same species, new ambitions — roughly every fifteen years the whole list is rewritten.",
+  "intro": "Every 15 years or so, you quietly rewrite what a 'good day' looks like.",
   "stages": [
-    { "age": 5, "label": "Age 5", "daily": ["Finish the tower before it falls", "Get a turn on the swing", "Stay awake past the story", "Find the missing shoe (again)"], "dream": "To be big. To fly, sometimes. To be allowed to keep the ladybird." },
-    { "age": 12, "label": "Age 12", "daily": ["Survive the school day socially intact", "Beat the level / win the match", "Have something to report at dinner"], "dream": "A famous skill. A room of one's own. Being taken seriously by adults." },
-    { "age": 20, "label": "Age 20", "daily": ["Answer messages before they worry", "Make rent and still go out", "Become the person the group chat trusts"], "dream": "Work that feels like a calling, love that lasts, a life somewhere interesting." },
-    { "age": 40, "label": "Age 40", "daily": ["Keep the plates spinning: work, kids, parents, health", "Protect one quiet hour", "Be useful without burning out"], "dream": "To matter — to build something that outlasts a job title." },
-    { "age": 70, "label": "Age 70", "daily": ["Walk, sleep, ring the friend", "Fix one small thing properly", "Be present for the grandchildren's small news"], "dream": "The same things as at five, translated: to be loved, to be useful, and to leave the place better than found." }
+    { "age": 5, "label": "Age 5", "shift": "Play & wonder", "daily": ["Build the tower before it falls", "Get a turn on the swing", "Stay awake past bedtime"], "dream": "To be big — and maybe learn to fly." },
+    { "age": 12, "label": "Age 12", "shift": "Fitting in", "daily": ["Get through school smoothly", "Win the match or beat the level", "Have a good story at dinner"], "dream": "A cool talent, my own room, and being taken seriously." },
+    { "age": 20, "label": "Age 20", "shift": "Proving yourself", "daily": ["Pay bills and still see friends", "Figure out a career path", "Text back the people who matter"], "dream": "Exciting work, deep love, and a life full of adventure." },
+    { "age": 40, "label": "Age 40", "shift": "Holding it together", "daily": ["Balance work, family and health", "Protect one quiet hour", "Do good work without burning out"], "dream": "To build something useful that lasts beyond a job title." },
+    { "age": 70, "label": "Age 70", "shift": "Full circle", "daily": ["Take a walk and sleep well", "Call an old friend", "Enjoy the small news of family"], "dream": "The same dream as age five, grown up: to love, be loved, and leave things better." }
   ]
 }
