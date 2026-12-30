@@ -1,50 +1,70 @@
 {
-  "intro": "Drag the sun. Watch one life move from first steps to final chapters — not just the body changing, but what the mind is busy with, what matters most, and what quietly frightens us at each stage.",
+  "intro": "One human life in five chapters — see how your body, mind, priorities and fears shift as the years pass.",
   "stages": [
     {
-      "id": "child", "name": "Child", "ages": "0 – 12", "min": 0, "max": 12,
-      "headline": "The world is enormous, and you are new in it.",
-      "body": "Growing at full speed. Baby teeth give way to adult ones, limbs lengthen, the brain builds itself through play, questions and imitation.",
-      "mind": "Concrete and magical at once. Time is mostly 'now'. Fairness is absolute; imagination is a second reality you can visit at will.",
-      "priorities": "Safety, snacks, being chosen for the team, staying up five more minutes, and knowing exactly who your people are.",
-      "fears": "Separation from caregivers, the dark, getting lost, and adults being angry. Small fears feel enormous.",
-      "milestones": ["First steps to first journeys alone", "Language explodes", "School: competence is tested daily", "Friendship becomes a country of its own"]
+      "id": "child", "name": "Child", "ages": "0 – 12", "min": 0, "max": 12, "jumpT": 0.07,
+      "headline": "Everything is new, and today feels endless.",
+      "bodyLead": "Fast growth",
+      "body": "Limbs stretch, baby teeth fall out, and the brain learns through play and questions.",
+      "mindLead": "Living in 'now'",
+      "mind": "Imagination feels real. Rules are black-and-white; tomorrow feels a century away.",
+      "prioritiesLead": "Safety & play",
+      "priorities": "Snacks, friends, staying up five more minutes, and knowing your people are nearby.",
+      "fearsLead": "The dark & being left out",
+      "fears": "Losing sight of parents, getting into trouble, or not being picked.",
+      "milestones": ["First steps & words", "School & friendships", "Play builds the brain"]
     },
     {
-      "id": "youth", "name": "Youth", "ages": "13 – 25", "min": 13, "max": 25,
-      "headline": "Who am I — and who will have me?",
-      "body": "Puberty reshapes everything: height spurts, voices drop or soften, hunger becomes legendary. The body arrives at adult size before the life does.",
-      "mind": "Abstract thought switches on. Identity is the great project: try on selves, bands, beliefs and friendships like clothes. Parents shift from gods to people.",
-      "priorities": "Belonging, first freedoms, first love, exams and exits — and any door that leads out of childhood.",
-      "fears": "Embarrassment in public, being ordinary, choosing wrong, and discovering the adult world has no instructions included.",
-      "milestones": ["Abstract thinking emerges", "Identity vs. role confusion (Erikson)", "First work, first heartbreak", "Leaving home — or watching friends leave"]
+      "id": "youth", "name": "Youth", "ages": "13 – 25", "min": 13, "max": 25, "jumpT": 0.22,
+      "headline": "Who am I — and where do I fit?",
+      "bodyLead": "Adult height arrives first",
+      "body": "Puberty changes everything fast — voice, height, energy, and appetite.",
+      "mindLead": "Trying on identities",
+      "mind": "Abstract thinking turns on. You question parents and test beliefs, music and friend groups.",
+      "prioritiesLead": "Belonging & freedom",
+      "priorities": "First love, exams, independence, and proving you are not a kid anymore.",
+      "fearsLead": "Embarrassment & choosing wrong",
+      "fears": "Looking foolish in public, being ordinary, or picking the wrong path.",
+      "milestones": ["Finding your identity", "First heartbreak & first pay", "Leaving home"]
     },
     {
-      "id": "adult", "name": "Adult", "ages": "26 – 64", "min": 26, "max": 64,
-      "headline": "Building a life while living it.",
-      "body": "Physical peak comes early in this stretch — strength, speed and senses — then a slow, honest decline: reading glasses, greying hair, creaks with weather reports attached.",
-      "mind": " crystallised knowledge keeps growing even as raw speed eases. Judgement deepens: fewer certainties, better questions.",
-      "priorities": "Work that matters, people who depend on you, money for rent and future, love maintained on purpose this time.",
-      "fears": "Running out of time or money, failing the people counting on you, and the mirror delivering birthdays faster each year.",
-      "milestones": ["Peak physical function in the 20s", "Generativity: raising, mentoring, making (Erikson)", "The sandwich years: children and parents both need you", "Midlife asks: is this the life I meant?"]
+      "id": "adult", "name": "Adult", "ages": "26 – 64", "min": 26, "max": 64, "jumpT": 0.5,
+      "headline": "Building a life while living inside it.",
+      "bodyLead": "Peak, then slow upkeep",
+      "body": "Strength peaks in your 20s; later come reading glasses, grey hair and wiser pacing.",
+      "mindLead": "Judgement beats speed",
+      "mind": "Experience keeps growing even as raw speed eases. Fewer certainties, better questions.",
+      "prioritiesLead": "People & responsibility",
+      "priorities": "Meaningful work, bills, raising or mentoring others, and keeping love steady.",
+      "fearsLead": "Running short",
+      "fears": "Not enough time or money, letting loved ones down, and years speeding up.",
+      "milestones": ["Physical peak in the 20s", "Caring for kids & ageing parents", "Asking: is this the life I meant?"]
     },
     {
-      "id": "old", "name": "Old", "ages": "65 – 85", "min": 65, "max": 85,
-      "headline": "Memory becomes a library you finally have time to read.",
-      "body": "Slower steps, lighter sleep, senses dimming at the edges. The body asks for maintenance — and gives back a surprising amount of calm in return.",
-      "mind": "Life review: sorting what it all meant. Emotional tuning improves for many — less appetite for drama, more for meaning. Experience outruns speed.",
-      "priorities": "Health, grandchildren, friends who remain, unfinished kindnesses, and days with no appointments in them.",
-      "fears": "Pain, dependence, being forgotten — and outliving the people who made the story make sense.",
-      "milestones": ["Retirement rewrites every weekday", "Integrity vs. despair (Erikson)", "The body keeps a diary written in aches", "Wisdom becomes a daily practice, not a title"]
+      "id": "old", "name": "Old", "ages": "65 – 85", "min": 65, "max": 85, "jumpT": 0.8,
+      "headline": "Less hurry. More clarity about what mattered.",
+      "bodyLead": "Slower & quieter",
+      "body": "Lighter sleep, gentler pace, and senses softening — the body asks for real care.",
+      "mindLead": "Sorting the story",
+      "mind": "Less appetite for drama, more for meaning. Calm often grows even as energy shrinks.",
+      "prioritiesLead": "Health & unhurried days",
+      "priorities": "Family, old friends, small kindnesses, and mornings with no alarm.",
+      "fearsLead": "Losing independence",
+      "fears": "Pain, being forgotten, and outliving the people who knew you young.",
+      "milestones": ["Retirement rewrites the week", "Looking back with honesty", "Wisdom in small habits"]
     },
     {
-      "id": "gone", "name": "Gone", "ages": "86 +", "min": 86, "max": 100,
-      "headline": "What remains is every life you touched.",
-      "body": "The body rests. What it built in other people does not.",
-      "mind": "In those who remember: habits you taught, phrases you coined, courage you lent. Memory is the afterlife we actually get to witness.",
-      "priorities": "For the living: stories told well, belongings passed with love, and grief carried gently.",
-      "fears": "For the living, mostly one: that the story fades. Telling it is the cure.",
-      "milestones": ["Stories outlive their teller", "Objects become relics, then heirlooms", "A name joins the family weather", "Love, redistributed"]
+      "id": "gone", "name": "Gone", "ages": "86 +", "min": 86, "max": 100, "jumpT": 0.98,
+      "headline": "What stays is every life you touched.",
+      "bodyLead": "The body rests",
+      "body": "The physical chapter ends. What you gave to others keeps moving.",
+      "mindLead": "Carried in memory",
+      "mind": "Your phrases, recipes, habits and kindness echo in the people who remember you.",
+      "prioritiesLead": "Stories kept alive",
+      "priorities": "For the living: sharing the memories and carrying love forward gently.",
+      "fearsLead": "Being forgotten",
+      "fears": "For those left behind: that the stories fade. Telling them keeps them alive.",
+      "milestones": ["Stories outlive us", "Objects become heirlooms", "Love stays behind"]
     }
   ]
 }

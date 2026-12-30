@@ -20,18 +20,20 @@ Requires Node 18+ (developed on Node 22). No backend, no API keys, no tracking.
 
 | # | Section | Interaction |
 |---|---------|-------------|
-| — | Hero + master time dock | Play/pause time; sky, clock and figure follow the slider |
-| 01 | A human life | Slider-driven figure (grows → stands → bends → cane → memory); body / mind / priorities / fears per stage |
+| — | Hero + master time dock | Play/pause or collapse the time slider; sky, clock and figure follow |
+| 01 | A human life | Stage pills + slider-driven figure; scannable body / mind / priorities / fears cards |
 | 02 | Beauty & fame | Drag-compare dated photo pairs (Einstein, Curie, Angelou, Hepburn) — respectful, credited, never ranked |
-| 03 | Perspective | Money / love / success / parents / death at ages 5 · 20 · 40 · 70 |
-| 04 | Goals & dreams | Daily goals vs. the dream underneath, by life stage |
-| 05 | Habits | Compounding chart (1 day / 1 year / 20 years) with rate + day scrubbing and an honest-limits panel |
-| 06 | Planets | Deep-time scrubber with a morphing Sun (formation → red giant → white dwarf); 8 planet cards; planetary-age calculator |
-| 07 | World, then & now | 1903 vs. today flight drag-compare; transport / phones / cities / nature milestones; Pale Blue Dot; generations strip |
-| ★ | Life in weeks | Birth date → week-by-week grid (stored only in your browser) |
-| ★ | Time with parents | Visits-per-year model with explicit, editable assumptions |
-| ★ | Cosmic calendar | 13.787 billion years in one year-ring (after Carl Sagan) |
-| ★ | Letter to your future self | Seal, store locally, download as .txt |
+| 03 | Around the world | Regional beauty lenses (South Asian saree, Japanese kimono & *kintsugi*, West African *gele*, Maasai beadwork, Korean *hanbok*, Renaissance Europe) + 180° cultural flips |
+| 04 | Age & perspective | Money / love / success / parents / beauty / time / death across ages 5 · 20 · 40 · 70 (optional sync with time slider) |
+| 05 | Borrowed or yours? | Conditioning, presence & clock vs. psychological time (inspired by Acharya Prashant & Osho), interactive belief flip cards + 4-question reality check |
+| 06 | Goals & dreams | Daily goals vs. the dream underneath, by life stage |
+| 07 | Habits | Real-life everyday habits (1 day / 1 year / 20 years) + 1% compounding curve with honest-limits note |
+| 08 | Planets | Deep-time scrubber with a morphing Sun + Earth status badge; 8 planet cards; planetary-age calculator |
+| 09 | World, then & now | 1903 vs. today flight drag-compare; Then → Now milestone pairs; Pale Blue Dot; generations strip |
+| ★ | Life in weeks | Birth date (or 1-click age 25 example) → week-by-week grid (stored only in your browser) |
+| ★ | Time with parents | Visits-per-year model with editable sliders |
+| ★ | Cosmic calendar | 13.787 billion years in one year-ring (after Carl Sagan) with active event spotlight |
+| ★ | Letter to your future self | Clickable prompts, seal, store locally, download as .txt |
 | ★ | Ending | “What will you do with today?” + a local today-streak |
 
 Design: cinematic scroll storytelling, large Fraunces typography, dark/light themes,
@@ -40,9 +42,10 @@ autoplay and transitions switch off).
 
 ## Content & images — the rules
 
-- **All copy lives in JSON** under `src/data/` (`life.json`, `perspectives.json`, `goals.json`,
-  `beauty.json`, `planets.json`, `world.json`, `cosmic.json`, `sources.json`). Add a person,
-  planet or milestone there and the UI picks it up — no component edits needed.
+- **All copy lives in JSON** under `src/data/` (`life.json`, `beauty.json`, `cultures.json`,
+  `perspectives.json`, `conditioning.json`, `goals.json`, `planets.json`, `world.json`,
+  `cosmic.json`, `sources.json`). Add a person, region, belief or milestone there and the UI
+  picks it up — no component edits needed.
 - **Images only from Wikimedia Commons** (public domain / CC0 / CC BY / CC BY-SA), served via
   `Special:FilePath`. Every image carries its creator + licence in the JSON and on screen.
   No invented photos, dates or statistics: planetary data is NASA's fact sheet, life-stage

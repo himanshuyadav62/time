@@ -1,0 +1,159 @@
+{
+  "intro": "Move 1,000 km on a map — or 100 years on a calendar — and what people call 'beautiful', 'successful' or 'respectable' completely flips.",
+  "beautyIntro": "Ask five countries what makes a woman look striking, and you get five completely different answers. None of them is a law of nature — each is a mirror of local culture and history.",
+  "beautyRegions": [
+    {
+      "region": "South Asia · India & Bengal",
+      "title": "Grace in six yards of saree",
+      "lens": "Drape, colour, poise & bindi",
+      "text": "Across India, beauty is deeply tied to how an unstitched saree flows with movement — vibrant silk, kohl-lined eyes, bangles and warmth. Even within India, the ideal changes from Bengal to Tamil Nadu to Punjab.",
+      "photo": {
+        "file": "A Traditional Bengali Attire- Saree draped in the Bengali way.jpg",
+        "label": "Bengali saree drape · 2022",
+        "credit": "Sukanya Konar, 2022",
+        "licence": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "region": "Japan",
+      "title": "Restraint, kimono & wabi-sabi",
+      "lens": "Quiet elegance & craft",
+      "text": "Traditional Japanese aesthetics prize calm posture, layered silk, and wabi-sabi — finding beauty in simplicity and imperfection rather than loud display.",
+      "photo": {
+        "file": "Two young maiko in Seirai-in Temple 02.jpg",
+        "label": "Kyoto kimono · 2021",
+        "credit": "Takaaki Kawai, 2021",
+        "licence": "CC BY-SA 2.0"
+      }
+    },
+    {
+      "region": "West Africa · Nigeria (Yoruba)",
+      "title": "Sculpted crowns & bold presence",
+      "lens": "Regal stature & rich textiles",
+      "text": "Here beauty is anything but shy: towering folded gele head-ties, rich patterned fabrics, radiant dark skin, and unmistakable joy and dignity.",
+      "photo": {
+        "file": "A Yoruba woman garbed in traditional clothing.jpg",
+        "label": "Yoruba traditional attire · 2021",
+        "credit": "Oramfe, 2021",
+        "licence": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "region": "East Africa · Kenya & Tanzania",
+      "title": "Beadwork that tells your story",
+      "lens": "Adornment, pride & belonging",
+      "text": "In Maasai tradition, bold circular bead collars, colour symbolism and tall posture celebrate identity, community and life stage.",
+      "photo": {
+        "file": "Maasai Woman Meeyu Sale Wearing her Finest.jpg",
+        "label": "Maasai beadwork · 2010",
+        "credit": "Jack-z, 2010",
+        "licence": "Attribution (CC)"
+      }
+    },
+    {
+      "region": "Korea",
+      "title": "Soft lines & luminous calm",
+      "lens": "Harmony & rested glow",
+      "text": "The flowing silhouette of the hanbok and modern Korea’s focus on clear, hydrated skin value softness, neatness and effortless balance.",
+      "photo": {
+        "file": "Korea Spring of Insadong 23 (13326968084).jpg",
+        "label": "Hanbok in Seoul · 2014",
+        "credit": "Korea.net / Jeon Han, 2014",
+        "licence": "CC BY-SA 2.0"
+      }
+    },
+    {
+      "region": "15th-Century Europe",
+      "title": "Even one region flips over time",
+      "lens": "Soft curves & high foreheads",
+      "text": "Renaissance painters celebrated softness and fullness — the exact opposite of 1920s flapper lines, 1990s runway thinness, or today’s gym-toned ideal.",
+      "photo": {
+        "file": "Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+        "label": "Botticelli · c. 1485",
+        "credit": "Sandro Botticelli, c. 1485",
+        "licence": "Public domain"
+      }
+    }
+  ],
+  "kintsugi": {
+    "tag": "Another way to see age",
+    "title": "Kintsugi — when cracks become gold",
+    "text": "In Japan’s kintsugi craft, a broken bowl isn’t thrown away or disguised to look brand new. It is mended with gold lacquer so its history becomes the most beautiful part of it. Japanese even has a phrase for beauty that grows with years: keinen bika.",
+    "photo": {
+      "file": "Tea bowl, Korea, Joseon dynasty, 16th century AD, Mishima-hakeme type, buncheong ware, stoneware with white engobe and translucent, greenish-gray glaze, gold lacquer - Ethnological Museum, Berlin - DSC02061.JPG",
+      "label": "16th-century tea bowl repaired with gold lacquer",
+      "credit": "Daderot / Ethnological Museum Berlin, 2014",
+      "licence": "CC0"
+    }
+  },
+  "flipsIntro": "It isn’t only beauty. Pick any everyday idea below and watch how geography or history turns it upside down.",
+  "flips": [
+    {
+      "id": "skin",
+      "topic": "Skin & the Sun",
+      "leftTitle": "1800s Europe & Traditional Asia",
+      "leftLead": "Pale skin = high status",
+      "leftText": "When most people farmed outdoors, untanned skin signalled you didn’t have to labour in the sun.",
+      "rightTitle": "Post-1920s Western Culture",
+      "rightLead": "Tanned skin = high status",
+      "rightText": "Once most jobs moved indoors into offices, a tan suddenly signalled leisure, beaches and holidays.",
+      "takeaway": "Same sun. Same human skin. Opposite status — just because work moved indoors."
+    },
+    {
+      "id": "body",
+      "topic": "Body & Wealth",
+      "leftTitle": "Eras of food scarcity",
+      "leftLead": "Fullness = prosperity",
+      "leftText": "When food was scarce and physical work was constant, a fuller body meant safety, health and abundance.",
+      "rightTitle": "Modern abundance era",
+      "rightLead": "Lean & athletic = discipline",
+      "rightText": "When calories became cheap and desks replaced fields, a sculpted physique became the new badge of free time and status.",
+      "takeaway": "What society admires in a body usually mirrors whatever is hardest to get in that century."
+    },
+    {
+      "id": "age",
+      "topic": "Grey Hair & Elders",
+      "leftTitle": "Traditional Asian & Indigenous societies",
+      "leftLead": "Age = authority & respect",
+      "leftText": "Elders sit at the head of the table; grey hair signals experience, patience and moral weight.",
+      "rightTitle": "Modern ad-driven youth culture",
+      "rightLead": "Age = something to 'fight'",
+      "rightText": "Billion-dollar industries call wrinkles 'flaws' and treat looking 22 forever as the highest compliment.",
+      "takeaway": "Is ageing a loss — or is the fear of ageing mostly sold to us?"
+    },
+    {
+      "id": "goodlife",
+      "topic": "A 'Good Life'",
+      "leftTitle": "Contentment traditions",
+      "leftLead": "Santosh · Lagom · Ikigai",
+      "leftText": "India’s santosh (inner contentment), Sweden’s lagom (just enough), and Japan’s ikigai (quiet daily purpose) prize peace over excess.",
+      "rightTitle": "Modern hustle culture",
+      "rightLead": "Faster · Bigger · More",
+      "rightText": "Success is measured by constant upgrades, bigger titles, and staying visibly busy — even when exhausted.",
+      "takeaway": "You only feel 'behind' when you measure yourself with someone else’s scoreboard."
+    },
+    {
+      "id": "love",
+      "topic": "Love & Marriage",
+      "leftTitle": "Family-woven companionship",
+      "leftLead": "Commitment first, love grows",
+      "leftText": "Across much of South Asia and traditional societies, marriage unites two families and love is treated as something built patiently over years.",
+      "rightTitle": "Modern romantic individualism",
+      "leftNote": "",
+      "rightLead": "Spark first, commitment after",
+      "rightText": "Cinema and modern dating treat instant chemistry as the proof of 'the one', and individual choice above family.",
+      "takeaway": "Both sides think the other is strange — yet both are chasing the same thing: being deeply known."
+    },
+    {
+      "id": "time",
+      "topic": "How Time Feels",
+      "leftTitle": "Clock-driven cities",
+      "leftLead": "Time is money",
+      "leftText": "Every minute is scheduled, tracked and monetised. Being five minutes late feels like an insult.",
+      "rightTitle": "Relational & seasonal cultures",
+      "rightLead": "Time is for people",
+      "rightText": "A conversation finishes when it’s complete, not when the alarm rings; seasons matter more than seconds.",
+      "takeaway": "The clock is an invention — how rushed you feel depends on the culture running inside your head."
+    }
+  ]
+}

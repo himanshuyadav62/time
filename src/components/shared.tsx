@@ -10,7 +10,7 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
     if (!el) return;
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }),
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -22,13 +22,14 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
   );
 }
 
-export function SectionHead({ kicker, title, lede, id }: { kicker: string; title: ReactNode; lede?: string; id?: string }) {
+export function SectionHead({ kicker, title, lede, hint, id }: { kicker: string; title: ReactNode; lede?: string; hint?: string; id?: string }) {
   return (
     <Reveal>
-      <div id={id} style={{ scrollMarginTop: 90 }}>
+      <div id={id} style={{ scrollMarginTop: 84 }}>
         <p className="kicker">{kicker}</p>
         <h2>{title}</h2>
         {lede ? <p className="lede">{lede}</p> : null}
+        {hint ? <p className="hint-bar"><b>Try:</b> {hint}</p> : null}
       </div>
     </Reveal>
   );
@@ -39,8 +40,8 @@ export type PhotoRef = { file: string; label: string; credit: string; licence: s
 export function Credit({ photo }: { photo: PhotoRef }) {
   return (
     <p className="credit" style={{ marginTop: 8 }}>
-      Photo: {photo.credit} · {photo.licence} ·{' '}
-      <a href={commonsPage(photo.file)} target="_blank" rel="noreferrer">Wikimedia Commons file page</a>
+      {photo.credit} · {photo.licence} ·{' '}
+      <a href={commonsPage(photo.file)} target="_blank" rel="noreferrer">Commons</a>
     </p>
   );
 }
@@ -63,10 +64,10 @@ export function DragCompare({
           aria-label={`Drag to compare ${before.label} with ${after.label}`}
         />
       </div>
-      <p className="credit" style={{ marginTop: 10 }}>
-        Left: {before.credit} · {before.licence}. Right: {after.credit} · {after.licence}.{' '}
-        <a href={commonsPage(before.file)} target="_blank" rel="noreferrer">Before file</a> ·{' '}
-        <a href={commonsPage(after.file)} target="_blank" rel="noreferrer">After file</a>
+      <p className="credit" style={{ marginTop: 8 }}>
+        Left: {before.credit} ({before.licence}) · Right: {after.credit} ({after.licence}) ·{' '}
+        <a href={commonsPage(before.file)} target="_blank" rel="noreferrer">Before</a> ·{' '}
+        <a href={commonsPage(after.file)} target="_blank" rel="noreferrer">After</a>
       </p>
       {caption ? <p style={{ color: 'var(--ink2)', marginTop: 8 }}>{caption}</p> : null}
     </div>

@@ -1,49 +1,74 @@
 {
-  "intro": "Pick a word — money, love, success, parents, death. Then meet the same person describing it at 5, 20, 40 and 70. Nothing about the word changes. Everything about the describer does.",
+  "intro": "The word stays the same. The person looking at it changes completely.",
   "topics": [
     {
       "topic": "Money", "icon": "◉",
+      "keywords": { "5": "Treasure", "20": "Freedom", "40": "Security", "70": "Just a tool" },
       "views": {
-        "5": "Coins are treasure. Bigger coins are more treasure. A coin dropped down a drain is a tragedy on the scale of history.",
-        "20": "Money is freedom with a price tag. Earn it fast, spend it braver. Broke feels like a personality flaw to fix by Friday.",
-        "40": "Money is rent, reserves and responsibility. It buys options — and quietly charges interest in worry.",
-        "70": "Money is a tool that finally looks like a tool. Enough is enough; the rest is time you cannot buy back."
+        "5": "Coins are treasure. Dropping one down a drain feels like the end of the world.",
+        "20": "Money is freedom with a price tag. Earn it fast, spend it boldly.",
+        "40": "Money is rent, savings, and safety for the people counting on you.",
+        "70": "Enough is enough. Money cannot buy back a single lost year."
       }
     },
     {
       "topic": "Love", "icon": "♥",
+      "keywords": { "5": "Sharing", "20": "Fireworks", "40": "Showing up", "70": "Precious time" },
       "views": {
-        "5": "Love is who shares their crisps and says sorry first. Also: whoever holds your hand crossing the road.",
-        "20": "Love is weather — sudden, total, possibly permanent. Every song is suddenly about one specific person.",
-        "40": "Love is maintenance and mystery. Less fireworks, more hearth fire: showing up on the dull Tuesdays too.",
-        "70": "Love is a long conversation with fewer and fewer people left who remember the beginning. Every ordinary day feels borrowed and precious."
+        "5": "Love is who shares their snacks and holds your hand crossing the road.",
+        "20": "Love is sudden weather — every song on the radio feels about one person.",
+        "40": "Less fireworks, more warmth: showing up kindly on ordinary Tuesdays.",
+        "70": "A long conversation with the few people who still remember your beginning."
       }
     },
     {
       "topic": "Success", "icon": "★",
+      "keywords": { "5": "Gold star", "20": "Applause", "40": "Balance", "70": "Who visits" },
       "views": {
-        "5": "Success is a star on the chart and being picked first. Also finishing drawing before the crayon breaks.",
-        "20": "Success is being noticed: the offer, the followers, the applause — proof the bet on yourself was right.",
-        "40": "Success is a compound noun: a household that works, work with meaning, health held together with string and sleep.",
-        "70": "Success is who calls, who visits, and whether the grandchildren run to the door. The trophy shelf has been replaced by people."
+        "5": "A gold star on the chart and being picked first for the game.",
+        "20": "Being noticed — the offer, the title, the applause.",
+        "40": "Work with meaning, a steady home, and enough sleep to enjoy both.",
+        "70": "Who calls, who visits, and whether the people you love feel safe with you."
       }
     },
     {
       "topic": "Parents", "icon": "⌂",
+      "keywords": { "5": "Superheroes", "20": "Old rules", "40": "Real people", "70": "Living memory" },
       "views": {
-        "5": "Parents are the weather system of the universe. They know where things are. They are in charge of snacks and thunder.",
-        "20": "Parents are the previous generation's draft of life — to be thanked, gently corrected, and absolutely not copied point for point.",
-        "40": "Parents become people: tired, funny, frightened of the same things you are. You start translating their advice into your child's future.",
-        "70": "Parents are the house you grew up in, now mostly in memory. Their phrases run through your head like a radio you never switched off."
+        "5": "They run the whole universe. They know where everything is.",
+        "20": "A draft of life to thank — and definitely do differently yourself.",
+        "40": "Suddenly they look human: tired, funny, trying their best just like you.",
+        "70": "Their voice still echoes in your head like a home you carry inside."
+      }
+    },
+    {
+      "topic": "Beauty", "icon": "✦",
+      "keywords": { "5": "Bright & kind", "20": "What's trending", "40": "Confidence", "70": "Presence" },
+      "views": {
+        "5": "Bright colours, shiny things, and whoever smiles at you warmly.",
+        "20": "Whatever magazines, films and friends say is 'in' right now.",
+        "40": "Comfort in your own skin — and noticing how fleeting trends really are.",
+        "70": "Kind eyes, a lived-in face, and someone who is genuinely present."
+      }
+    },
+    {
+      "topic": "Time", "icon": "◷",
+      "keywords": { "5": "Forever", "20": "Plenty left", "40": "Moving fast", "70": "Sacred" },
+      "views": {
+        "5": "One summer feels like a whole lifetime. Waiting ten minutes is torture.",
+        "20": "There is endless time ahead — you can always start next year.",
+        "40": "Years flip like pages. You start protecting your calendar fiercely.",
+        "70": "Every ordinary morning feels like a gift you don't want to rush past."
       }
     },
     {
       "topic": "Death", "icon": "◐",
+      "keywords": { "5": "Storybook", "20": "Far away", "40": "Close to home", "70": "A teacher" },
       "views": {
-        "5": "Death is what happened to the goldfish, and also what villains in stories keep failing to stay dead from. It is far away and mostly theoretical.",
-        "20": "Death is other people's parents, statistics, and a reason to live loudly now. Invincible is the default setting.",
-        "40": "Death moves into the family group chat: a parent's scan, a friend's empty chair. Planning becomes a form of love.",
-        "70": "Death is a neighbour whose knock you can hear in the corridor — less terrifying for being expected, more precious for every day it waits. The question changes from 'why?' to 'what did I do with the time?'"
+        "5": "What happened to the goldfish — far away and hard to picture.",
+        "20": "Something that happens to old people. You feel almost invincible.",
+        "40": "A parent's hospital visit or an empty chair makes it real.",
+        "70": "Less scary for being honest — it asks one simple question: did I truly live?"
       }
     }
   ]

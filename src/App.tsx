@@ -4,9 +4,11 @@ import Nav from './components/Nav';
 import Hero from './components/Hero';
 import TimeDock from './components/TimeDock';
 import HumanLife from './components/HumanLife';
-import Goals from './components/Goals';
 import BeautyFame from './components/BeautyFame';
+import CulturalLenses from './components/CulturalLenses';
 import Perspective from './components/Perspective';
+import Conditioning from './components/Conditioning';
+import Goals from './components/Goals';
 import Habits from './components/Habits';
 import Planets from './components/Planets';
 import WorldNow from './components/WorldNow';
@@ -20,8 +22,11 @@ function SkyWash() {
   const { t } = useTime();
   const sky = skyAt(t);
   return (
-    <div className="skywash" aria-hidden="true"
-      style={{ background: `radial-gradient(ellipse 90% 55% at ${sky.sunX}% 18%, ${sky.glow}, transparent 60%), linear-gradient(180deg, ${sky.top}26, transparent 42%)` }} />
+    <div
+      className="skywash"
+      aria-hidden="true"
+      style={{ background: `radial-gradient(ellipse 85% 45% at ${sky.sunX}% 10%, ${sky.glow}, transparent 60%)` }}
+    />
   );
 }
 
@@ -33,10 +38,11 @@ function Shell() {
       <Nav />
       <main>
         <Hero />
-        {/* sections are mounted here as they are built, one per commit */}
         <HumanLife />
         <BeautyFame />
+        <CulturalLenses />
         <Perspective />
+        <Conditioning />
         <Goals />
         <Habits />
         <Planets />

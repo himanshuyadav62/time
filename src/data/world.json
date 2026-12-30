@@ -1,25 +1,25 @@
 {
-  "intro": "A single human lifetime now spans more change than previous millennia managed. Drag across 1903 → today in the sky, then walk the milestones below: how we move, talk, gather — and what the wild made of all of it.",
+  "intro": "In a single human lifetime, the everyday world transformed faster than in the thousand years before it.",
   "flight": {
-    "before": { "file": "First flight2.jpg", "label": "17 Dec 1903", "credit": "John T. Daniels, US Coast Guard, 1903", "licence": "Public domain" },
-    "after": { "file": "Boeing 747-400.jpg", "label": "Today's jets", "credit": "asmoth360 (2015 photograph)", "licence": "CC BY-SA 2.0" },
-    "caption": "Kitty Hawk, 1903: 12 seconds of powered flight, about 36 metres. The photograph on the right shows a machine carrying hundreds of people at 900 km/h — less than one human lifetime later. (The two photographs show different aircraft by design; the subject is powered flight.)"
+    "before": { "file": "First flight2.jpg", "label": "1903 · 12 seconds", "credit": "John T. Daniels, 1903", "licence": "Public domain" },
+    "after": { "file": "Boeing 747-400.jpg", "label": "Today · 900 km/h", "credit": "asmoth360, 2015", "licence": "CC BY-SA 2.0" },
+    "caption": "From 36 metres at Kitty Hawk (1903) to crossing oceans in hours — within one lifetime."
   },
   "milestones": [
-    { "area": "Transport", "title": "The journey shrinks", "text": "In 1903 flight lasted 12 seconds. By 1969 Apollo 11 reached the Moon; today wide-body jets cross oceans in hours. The horse-drawn carriage was still ordinary street furniture when the first cars arrived — progress overlapped, it didn't queue politely.", "fact": "12 seconds (1903) → ~384,400 km to the Moon (1969)" },
-    { "area": "Phones", "title": "From booths to pockets", "text": "The first handheld mobile call was made in 1973 on a prototype Motorola phone weighing over a kilogram. Mass mobile phones arrived in the 1990s; the modern smartphone era began in 2007. A phone box photographed today is preserved nostalgia, not infrastructure.", "fact": "1973: first handheld call · 2007: the smartphone era begins" },
-    { "area": "Cities", "title": "Vertical, then networked", "text": "The first skyscrapers rose in the 1880s; the tallest building passed 800 metres in the 2000s. Cities also went invisible-networked: traffic lights, maps and payments now negotiate in real time. Meanwhile many historic centres protect their skylines — the past zoned by law.", "fact": "1880s: first skyscrapers · 2010: Burj Khalifa tops 800 m" },
-    { "area": "Nature", "title": "Loss and regrowth", "text": "The same century that industrialised everything also cut into forests and species at unprecedented rates — yet it also began recovery movements: national parks (Yellowstone, 1872), rewilding, and the return of species like wolves to parts of Europe. Then-vs-now here is not a straight line; it's an argument still running.", "fact": "1872: first national park · today: rewilding projects on several continents" }
+    { "area": "Transport", "title": "Distance shrank", "thenLabel": "1903", "then": "12-second flight, horse carriages on city streets", "nowLabel": "Today", "now": "Jets cross oceans in hours; humans walked on the Moon in 1969" },
+    { "area": "Phones", "title": "Booths to pockets", "thenLabel": "1973", "then": "First handheld mobile call — a 1 kg brick", "nowLabel": "Today", "now": "A pocket computer holds cameras, maps, and everyone you know" },
+    { "area": "Cities", "title": "Upward & connected", "thenLabel": "1880s", "then": "First 10-storey skyscrapers amazed crowds", "nowLabel": "Today", "now": "Towers pass 800 m; live maps and payments run the streets" },
+    { "area": "Nature", "title": "Loss & recovery", "thenLabel": "1872", "then": "First national park (Yellowstone) as industry boomed", "nowLabel": "Today", "now": "Severe habitat loss — alongside active rewilding across continents" }
   ],
   "generations": {
-    "intro": "Bonus: the launch windows of modern generations. Boundaries are conventions, not destiny — every list argues about the edges.",
+    "intro": "Quick map of modern generations — rough labels for the world each group grew up in.",
     "rows": [
-      { "name": "Silent Generation", "born": "1928 – 1945", "context": "Great Depression childhoods; WWII service; famously frugal." },
-      { "name": "Baby Boomers", "born": "1946 – 1964", "context": "Post-war boom; television enters the home; the Moon landing is childhood TV." },
-      { "name": "Generation X", "born": "1965 – 1980", "context": "Latchkey independence; video rentals; the Berlin Wall falls in young adulthood." },
-      { "name": "Millennials", "born": "1981 – 1996", "context": "First digital natives; social media arrives mid-adolescence; 2008 crash shapes early careers." },
-      { "name": "Generation Z", "born": "1997 – 2012", "context": "Smartphone-first childhoods; streaming replaces scheduled TV." },
-      { "name": "Generation Alpha", "born": "2013 – ", "context": "Classrooms with AI assistants; the first generation started entirely in the smartphone era." }
+      { "name": "Silent", "born": "1928 – 1945", "context": "Wartime childhoods, radio, and lifelong thrift." },
+      { "name": "Boomers", "born": "1946 – 1964", "context": "Post-war boom, TV enters living rooms, Moon landing." },
+      { "name": "Gen X", "born": "1965 – 1980", "context": "Latchkey independence, cassettes, early PCs." },
+      { "name": "Millennials", "born": "1981 – 1996", "context": "Dial-up to smartphones, early social media, 2008 crash." },
+      { "name": "Gen Z", "born": "1997 – 2012", "context": "Smartphone-first childhoods, streaming, short video." },
+      { "name": "Gen Alpha", "born": "2013 – now", "context": "Growing up with tablets and AI tools in school." }
     ]
   }
 }

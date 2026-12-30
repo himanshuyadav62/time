@@ -18,16 +18,21 @@ export default function CosmicCalendar() {
 
   const angle = frac * 360 - 90;
   const passed = events.filter((e) => e.frac <= frac + 1e-9);
-  const next = events.find((e) => e.frac > frac + 1e-9);
+  const spotlight = passed[passed.length - 1] ?? events[0];
 
   return (
     <section id="cosmic">
       <div className="wrap">
-        <SectionHead kicker="Extra · Cosmic calendar" title={<>The universe,<br /><em>in one year</em></>} lede={data.intro} />
+        <SectionHead
+          kicker="Extra · Cosmic calendar"
+          title={<>The whole universe,<br /><em>in one single year</em></>}
+          lede={data.intro}
+          hint="Tap any milestone below, or drag the slider around the year"
+        />
         <Reveal>
-          <div className="cosmic-wrap" style={{ marginTop: 30 }}>
+          <div className="cosmic-wrap" style={{ marginTop: 26 }}>
             <div className="cosmic-ring">
-              <svg viewBox="0 0 300 300" role="img" aria-label={`Cosmic calendar ring, cursor at ${dateStr}, ${gya.toFixed(3)} billion years ago`} style={{ width: '100%', height: 'auto' }}>
+              <svg viewBox="0 0 300 300" role="img" aria-label={`Cosmic calendar at ${dateStr}`} style={{ width: '100%', height: 'auto' }}>
                 <circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" strokeWidth="10" />
                 <circle cx="150" cy="150" r="118" fill="none" stroke="var(--accent)" strokeWidth="10"
                   strokeDasharray={`${frac * 741.4} 741.4`} transform="rotate(-90 150 150)" strokeLinecap="round" opacity="0.9" />
@@ -45,36 +50,34 @@ export default function CosmicCalendar() {
                 <g transform={`rotate(${angle + 90} 150 150)`}>
                   <path d="M150 18 L158 34 L142 34 Z" fill="var(--ink)" />
                 </g>
-                <text x="150" y="138" textAnchor="middle" fill="var(--ink)" fontSize="19" fontWeight="700" fontFamily="var(--grotesk)">{dateStr.split(',')[0]}</text>
-                <text x="150" y="160" textAnchor="middle" fill="var(--muted)" fontSize="12">{gya >= 0.001 ? `${gya.toFixed(3)} billion years ago` : `${(gya * 1000).toFixed(1)} million years ago`}</text>
-                <text x="150" y="180" textAnchor="middle" fill="var(--accent)" fontSize="12" fontWeight="600">{frac >= 0.9999 ? 'NOW — last second of 31 Dec' : `${(frac * 100).toFixed(1)}% through the year`}</text>
+                <text x="150" y="138" textAnchor="middle" fill="var(--ink)" fontSize="18" fontWeight="700" fontFamily="var(--grotesk)">{dateStr.split(',')[0]}</text>
+                <text x="150" y="160" textAnchor="middle" fill="var(--muted)" fontSize="12">{gya >= 0.001 ? `${gya.toFixed(2)}B years ago` : `${(gya * 1000).toFixed(1)}M years ago`}</text>
+                <text x="150" y="180" textAnchor="middle" fill="var(--accent)" fontSize="12" fontWeight="600">{frac >= 0.9999 ? 'NOW · Dec 31 midnight' : `${(frac * 100).toFixed(1)}% of the year`}</text>
               </svg>
             </div>
             <div>
-              <label className="field" htmlFor="cosmic-range">Scrub the cosmic year</label>
+              <div className="card stagefade" key={spotlight.label} style={{ borderLeft: '4px solid var(--accent)' }}>
+                <p className="tag">{spotlight.date}</p>
+                <h3 style={{ marginTop: 4 }}>{spotlight.label}</h3>
+                <p>{spotlight.note}</p>
+              </div>
+              <label className="field" htmlFor="cosmic-range" style={{ marginTop: 16 }}>Scrub Jan 1 → Dec 31 ({dateStr})</label>
               <input id="cosmic-range" type="range" min={0} max={10000} value={Math.round(frac * 10000)}
                 onChange={(e) => setFrac(Number(e.target.value) / 10000)} />
-              <p role="status" aria-live="polite" style={{ fontFamily: 'var(--grotesk)', marginBottom: 12 }}>
-                Cursor: <b>{dateStr}</b> · {passed.length} of {events.length} events have happened
-                {next ? <> · next: <b>{next.label}</b> ({next.date})</> : <> · <b>you are here</b></>}
-              </p>
-              <div className="milestones" style={{ marginBottom: 16 }} aria-label="Jump to an event">
+              <div className="chiprow" style={{ margin: '12px 0 0' }} aria-label="Jump to cosmic milestone">
                 {events.map((e) => (
-                  <button key={e.label} type="button" className="chip" aria-pressed={Math.abs(frac - e.frac) < 1e-6} onClick={() => setFrac(e.frac)} style={{ padding: '6px 12px', fontSize: '.8rem' }}>
+                  <button
+                    key={e.label}
+                    type="button"
+                    className="chip"
+                    aria-pressed={spotlight.label === e.label}
+                    onClick={() => setFrac(e.frac)}
+                    style={{ padding: '6px 12px', fontSize: '.82rem' }}
+                  >
                     {e.label}
                   </button>
                 ))}
               </div>
-              <ul style={{ listStyle: 'none', display: 'grid', gap: 8, maxHeight: 320, overflowY: 'auto', paddingRight: 6 }}>
-                {events.map((e) => {
-                  const on = e.frac <= frac + 1e-9;
-                  return (
-                    <li key={e.label} style={{ opacity: on ? 1 : 0.45, borderLeft: `3px solid ${on ? 'var(--accent)' : 'var(--line)'}`, paddingLeft: 12 }}>
-                      <b>{e.date}</b> — {e.label}. <span style={{ color: 'var(--ink2)' }}>{e.note}</span>
-                    </li>
-                  );
-                })}
-              </ul>
               <p className="small" style={{ marginTop: 14 }}>{data.note}</p>
             </div>
           </div>
