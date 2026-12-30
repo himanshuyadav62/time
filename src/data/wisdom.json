@@ -1,0 +1,347 @@
+{
+  "subjectiveTime": {
+    "kicker": "Act II · Exhibition · Subjective Time & Memory",
+    "lede": "A clock measures every year at the same 365 days. Yet a childhood summer feels endless while an adult decade slips by in an exhale. Two forces bend how time feels: proportion and novelty.",
+    "hint": "Scrub the age ratio gauge, then compare a routine year against a novel one",
+    "benchmarks": [
+      { "age": 5, "caption": "One year is a fifth of every memory you have ever held." },
+      { "age": 20, "caption": "One year is a twentieth of your story — still wide, yet noticeably brisker." },
+      { "age": 40, "caption": "Familiar routines begin stacking; a year is now one-fortieth of lived life." },
+      { "age": 60, "caption": "A single year is less than two percent of the road behind you." },
+      { "age": 80, "caption": "By ratio alone, a year occupies a slender slice — unless fresh attention widens it." }
+    ],
+    "ageReflections": [
+      {
+        "maxAge": 12,
+        "label": "Early Horizon",
+        "note": "Nearly every season brings firsts — new skills, streets, and words. Both proportion and novelty make a single year feel vast."
+      },
+      {
+        "maxAge": 26,
+        "label": "Expanding Map",
+        "note": "The proportional share drops rapidly through your twenties, though first jobs, cities, and friendships still anchor rich memories."
+      },
+      {
+        "maxAge": 45,
+        "label": "The Settling Groove",
+        "note": "When commutes, screens, and weekends repeat, the brain stops recording duplicate frames — and whole seasons compress in hindsight."
+      },
+      {
+        "maxAge": 65,
+        "label": "Narrowing Ratio",
+        "note": "By arithmetic alone each year is a smaller fraction of lived life. Only deliberate novelty and awake presence restore its felt width."
+      },
+      {
+        "maxAge": 100,
+        "label": "Deep Perspective",
+        "note": "The calendar moves swiftly, yet a single unhurried morning noticed with fresh eyes can still feel as spacious as childhood."
+      }
+    ],
+    "holidayParadox": {
+      "eyebrow": "Instrument B · The Holiday Paradox",
+      "title": "Routine drags today, then vanishes tomorrow",
+      "intro": "Memory science (described by Claudia Hammond as the Holiday Paradox) reveals a quiet inversion: repetitive weeks feel slow while you endure them, yet leave almost nothing for memory to hold. Novel weeks fly past in the moment, then expand when you look back.",
+      "modes": {
+        "routine": {
+          "id": "routine",
+          "label": "A Routine Year",
+          "tagline": "Dense autopilot blocks — slow while living, compressed to a blur in hindsight.",
+          "whileLivingLabel": "Feels slow & heavy",
+          "whileLivingPct": 78,
+          "whileLivingDesc": "Watching the clock on interchangeable Tuesdays makes each afternoon drag.",
+          "lookingBackLabel": "Compresses into a blur",
+          "lookingBackPct": 22,
+          "lookingBackDesc": "Because the brain skips storing identical days, twelve months fold into a thin strip.",
+          "summary": "When every week wears the same route, feed, and small worries, your memory files twelve months under a single label: “same as usual.”",
+          "months": [
+            { "month": "Jan", "title": "Same commute, grey light", "detail": "Alarm, inbox, evening screen — folded into autopilot.", "kind": "repeat" },
+            { "month": "Feb", "title": "Same commute, colder rain", "detail": "A blur of familiar meetings and identical lunches.", "kind": "repeat" },
+            { "month": "Mar", "title": "Same desk, longer light", "detail": "Weeks pass with no distinct marker to separate them.", "kind": "repeat" },
+            { "month": "Apr", "title": "Same errands on Sunday", "detail": "Chores and scrolling blur into one continuous afternoon.", "kind": "repeat" },
+            { "month": "May", "title": "Same loop, warmer air", "detail": "Busyness feels urgent while leaving few clear memories.", "kind": "repeat" },
+            { "month": "Jun", "title": "Same deadlines, faster pace", "detail": "Half the year gone before you notice the leaves turned full.", "kind": "repeat" },
+            { "month": "Jul", "title": "One short trip away", "detail": "A brief break stands out sharply — the lone clear bookmark.", "kind": "anchor" },
+            { "month": "Aug", "title": "Back inside the groove", "detail": "Within forty-eight hours, the familiar track resumes.", "kind": "repeat" },
+            { "month": "Sep", "title": "Same evenings, earlier dusk", "detail": "Waiting for Friday becomes the quiet rhythm of the month.", "kind": "repeat" },
+            { "month": "Oct", "title": "Same screens, cooler nights", "detail": "Hard to recall what happened on the second week of October.", "kind": "repeat" },
+            { "month": "Nov", "title": "Same rush before winter", "detail": "Days tick past swiftly with few fresh details recorded.", "kind": "repeat" },
+            { "month": "Dec", "title": "“Where did the year go?”", "detail": "Looking back, eleven repeating months collapse behind one holiday.", "kind": "repeat" }
+          ]
+        },
+        "novel": {
+          "id": "novel",
+          "label": "A Novel Year",
+          "tagline": "Distinct textured memories — flies by while living, feels vast looking back.",
+          "whileLivingLabel": "Flies by in absorption",
+          "whileLivingPct": 30,
+          "whileLivingDesc": "Fresh curiosity absorbs attention so completely that hours slip by effortlessly.",
+          "lookingBackLabel": "Feels vast & rich",
+          "lookingBackPct": 88,
+          "lookingBackDesc": "Each unfamiliar texture lays down dense new memory landmarks, stretching the year.",
+          "summary": "Novelty does not require distant flights. Learning an unfamiliar craft, walking a new street without headphones, or hosting an unhurried dinner gives memory fresh grain to hold.",
+          "months": [
+            { "month": "Jan", "title": "First cold-morning sketch", "detail": "Drawing a quiet street corner you used to walk past unseen.", "kind": "accent" },
+            { "month": "Feb", "title": "Learning bread by hand", "detail": "Flour, yeast, and patience turning an ordinary kitchen unfamiliar.", "kind": "sage" },
+            { "month": "Mar", "title": "A slow train to a small town", "detail": "Watching unfamiliar stations pass without looking at a feed.", "kind": "dusk" },
+            { "month": "Apr", "title": "Planting herbs on a sill", "detail": "Noticing daily green changes that anchor the spring weeks.", "kind": "sage" },
+            { "month": "May", "title": "First clumsy chord progression", "detail": "Being a beginner again wakes up the same circuits childhood used.", "kind": "accent" },
+            { "month": "Jun", "title": "Midnight walk in warm air", "detail": "A familiar neighbourhood transformed by seeing it at an unusual hour.", "kind": "dusk" },
+            { "month": "Jul", "title": "Cooking a grandparent’s recipe", "detail": "A long afternoon listening to family stories over a simmering pot.", "kind": "accent" },
+            { "month": "Aug", "title": "Swimming in cold open water", "detail": "Sharp physical sensation writes a memory that lasts decades.", "kind": "sage" },
+            { "month": "Sep", "title": "Joining a neighbourhood reading circle", "detail": "Hearing three strangers interpret the same page differently.", "kind": "dusk" },
+            { "month": "Oct", "title": "Repairing a broken heirloom", "detail": "Hours of quiet focus replacing the urge to discard and buy new.", "kind": "accent" },
+            { "month": "Nov", "title": "Writing three letters by hand", "detail": "Slowing thought down to the speed of ink on paper.", "kind": "sage" },
+            { "month": "Dec", "title": "Twelve distinct seasons", "detail": "Looking back, January feels a long, rich journey away.", "kind": "dusk" }
+          ]
+        }
+      }
+    },
+    "lenses": [
+      {
+        "attribution": "Memory Science · Paul Janet (1877) & Claudia Hammond",
+        "title": "Proportion & Memory Density",
+        "summary": "In 1877, French philosopher Paul Janet proposed that we judge each year against the total years we have already lived. Modern psychology adds a second lever: retrospective time expands with the number of distinct, newly encoded memories.",
+        "takeaway": "You cannot stop the denominator of your age from growing — but you can keep giving memory fresh scenes worth recording."
+      },
+      {
+        "attribution": "Inspired by Osho · Psychological vs. Biological Aging",
+        "title": "Staying Fresh Inside Today",
+        "summary": "In this contemplative lens, silver hair and slower knees belong naturally to the body. Psychological aging is something else entirely: it begins the day you stop meeting today freshly and trade wonder for fixed habit or nostalgia.",
+        "takeaway": "Routine shrinks a decade into an afternoon; meeting one ordinary morning without stale assumptions opens time back up."
+      }
+    ]
+  },
+  "clockVsMind": {
+    "kicker": "Act II · Exhibition · Clock Time vs. Mind Time",
+    "lede": "Clock time is calm and practical: it tells you when the train leaves and when the sun sets. Mind time is the restless pendulum between yesterday’s replay and tomorrow’s rehearsal.",
+    "hint": "Toggle active mental loops to watch NOW narrow, then release them for ten quiet seconds",
+    "clockCaption": "Steady, local, and impartial. Practical time keeps appointments without asking who you should become.",
+    "loops": [
+      {
+        "id": "embarrassment",
+        "label": "Replaying an old embarrassment",
+        "direction": "past",
+        "weight": 22,
+        "tense": "Yesterday",
+        "note": "Memory re-stages a finished afternoon, wishing for a sharper reply that can never be sent."
+      },
+      {
+        "id": "future-success",
+        "label": "Rehearsing how to look successful in 5 years",
+        "direction": "future",
+        "weight": 24,
+        "tense": "Someday",
+        "note": "Imagination builds an audience five years away while leaving today’s room half-uninhabited."
+      },
+      {
+        "id": "waiting-friday",
+        "label": "Waiting for Friday",
+        "direction": "future",
+        "weight": 18,
+        "tense": "Someday",
+        "note": "Turning four full days of a finite life into a hallway leading toward two brief evenings."
+      },
+      {
+        "id": "comparing-peers",
+        "label": "Comparing my timeline to peers",
+        "direction": "both",
+        "weight": 20,
+        "tense": "Past & Someday",
+        "note": "Borrowing someone else’s pace pulls regret from behind and urgency from ahead at once."
+      },
+      {
+        "id": "better-me",
+        "label": "Trying to become a ‘better me’ someday",
+        "direction": "both",
+        "weight": 22,
+        "tense": "Becoming",
+        "note": "Treating ease as a distant self-improvement prize postpones simply seeing what is here now."
+      }
+    ],
+    "release": {
+      "duration": 10,
+      "startLabel": "Drop the Story (10s)",
+      "pauseLabel": "Pause",
+      "resumeLabel": "Resume",
+      "resetLabel": "Reset",
+      "phases": [
+        { "until": 4, "cue": "Inhale slowly — notice the actual room around you" },
+        { "until": 6, "cue": "Pause gently — nothing needs solving in this second" },
+        { "until": 10, "cue": "Exhale — let yesterday and someday step aside" }
+      ],
+      "settledHeadline": "The clock kept ticking. The rush stepped back.",
+      "settledBody": "Ten seconds of practical time passed — identical on the dial, completely different in felt space. Toggle any loop above whenever you want to observe how quickly the wings stretch back out."
+    },
+    "lenses": [
+      {
+        "attribution": "Inspired by Osho · Clock Time & Psychological Time",
+        "title": "Two Tenses of the Mind",
+        "summary": "This lens distinguishes the watch on your wrist from the commentary in your head. The watch moves evenly from second to second; the thinking mind lives almost entirely in memory (past) and projection (future), treating the present merely as a corridor.",
+        "takeaway": "When thought briefly lays down its story, practical time continues — yet inner urgency falls remarkably quiet."
+      },
+      {
+        "attribution": "Inspired by Jiddu Krishnamurti · Chronological Time vs. ‘Becoming’",
+        "title": "The Trap of Psychological Becoming",
+        "summary": "Krishnamurti drew a sharp line between chronological time — needed to learn a language or walk to the station — and psychological time, where the mind says ‘I am restless today, and over time I will become peaceful.’",
+        "takeaway": "Using tomorrow as a bridge to clarity only delays looking directly at the restlessness happening right now."
+      }
+    ]
+  },
+  "postponedLife": {
+    "kicker": "Act III · Exhibition · The Postponed Life Machine",
+    "lede": "Very few people decide to postpone living for twenty years. Instead, we postpone it until one reasonable milestone — and when we arrive, the mind quietly paints a fresh finish line down the road.",
+    "hint": "Pick a waiting-room milestone and fast-forward to see how the horizon keeps moving",
+    "horizonAge": 85,
+    "stepYears": 4,
+    "maxArrivals": 3,
+    "milestones": [
+      {
+        "id": "degree",
+        "label": "Once I finish this degree",
+        "tag": "Credential",
+        "chain": [
+          {
+            "goal": "Once I finish this degree",
+            "arrivalNote": "You crossed the stage, framed the parchment — and within weeks a quieter voice asked what comes next."
+          },
+          {
+            "goal": "Once I land a serious career role",
+            "arrivalNote": "The offer arrived and the relief lasted one weekend before comparison shifted the benchmark upward."
+          },
+          {
+            "goal": "Once I earn a title people respect",
+            "arrivalNote": "Twelve years slipped past inside the waiting room — and the mind is already drafting a fourth finish line."
+          }
+        ],
+        "nextHorizon": "Once I finally feel settled"
+      },
+      {
+        "id": "salary",
+        "label": "Once I hit this salary",
+        "tag": "Number",
+        "chain": [
+          {
+            "goal": "Once I hit this salary",
+            "arrivalNote": "The number landed in your account, expenses adjusted smoothly, and the old feeling of ‘almost enough’ returned."
+          },
+          {
+            "goal": "Once I double my safety cushion",
+            "arrivalNote": "A larger cushion simply introduced a larger fear of losing it — so the finish line moved again."
+          },
+          {
+            "goal": "Once I match the next peer bracket",
+            "arrivalNote": "Twelve summers passed while treating sufficiency as a moving figure on a spreadsheet."
+          }
+        ],
+        "nextHorizon": "Once money never crosses my mind"
+      },
+      {
+        "id": "work-calms",
+        "label": "Once work calms down",
+        "tag": "Season",
+        "chain": [
+          {
+            "goal": "Once work calms down",
+            "arrivalNote": "That frantic project shipped — and the calendar quietly filled the newly opened space before Friday."
+          },
+          {
+            "goal": "Once this big quarter closes",
+            "arrivalNote": "Every closing quarter handed its baton straight to an even more urgent opening quarter."
+          },
+          {
+            "goal": "Once the team is finally staffed",
+            "arrivalNote": "Twelve years of ‘just a busy stretch’ quietly became the shape of life itself."
+          }
+        ],
+        "nextHorizon": "Once the next launch settles"
+      },
+      {
+        "id": "buy-home",
+        "label": "Once I buy a home",
+        "tag": "Place",
+        "chain": [
+          {
+            "goal": "Once I buy a home",
+            "arrivalNote": "The keys felt wonderful for a month — right up until the list of rooms to fix and upgrade took over."
+          },
+          {
+            "goal": "Once the renovations are finished",
+            "arrivalNote": "Fresh walls looked crisp, yet life still felt scheduled for ‘after everything is in order.’"
+          },
+          {
+            "goal": "Once the mortgage feels effortless",
+            "arrivalNote": "Twelve years of waiting to inhabit the exact ordinary evenings you already had."
+          }
+        ],
+        "nextHorizon": "Once we upgrade to the forever place"
+      },
+      {
+        "id": "retire",
+        "label": "Once I retire",
+        "tag": "Later",
+        "chain": [
+          {
+            "goal": "Once I retire",
+            "arrivalNote": "Treating work years as mere fuel for a distant shore quietly postpones curiosity across your strongest seasons."
+          },
+          {
+            "goal": "Once the big obligations clear",
+            "arrivalNote": "Even after major duties ease, the habit of hurrying past today does not vanish on a calendar date."
+          },
+          {
+            "goal": "Once energy, plans, and timing align",
+            "arrivalNote": "Waiting for every condition to turn spotless trades real mornings for an imaginary calm."
+          }
+        ],
+        "nextHorizon": "Once things feel a little simpler"
+      }
+    ],
+    "snapBack": {
+      "eyebrow": "Horizon Restored · Back to Today",
+      "headline": "The waiting room has no exit door — except stepping out today",
+      "body": "Those twelve simulated summers are still yours. In Seneca’s De Brevitate Vitae, expectancy is the quiet thief that trades the single day in our hands for a tomorrow governed by chance. In Osho’s observation of the one-day postponement loop, we rarely defer living by decades — we simply say ‘tomorrow,’ and tomorrow always arrives wearing today’s clothes.",
+      "kabir": {
+        "eyebrow": "Kabir · Traditional Couplet",
+        "hindi": "Raat ganvaai soy kari, divas ganvaaya khaay / Heera janam amol tha, kaudi badle jaay.",
+        "english": "You spent the night sleeping and the day just eating; this birth was a priceless diamond, yet it goes for a cowrie shell.",
+        "provenance": "Provenance: Kavita Kaumudi (1918, p. 31) and Kabir Granthavali editions (with minor regional spelling variants)."
+      }
+    },
+    "reclaimTitle": "Reclaim One Thing This Week",
+    "reclaimIntro": "Choose one ordinary joy that needs zero promotion, zero new salary, and zero future permission.",
+    "reclaimOptions": [
+      {
+        "id": "walk",
+        "title": "An unhurried walk without headphones",
+        "subtitle": "Twenty quiet minutes with no podcast, no step target, and no destination to optimize.",
+        "affirmation": "Set aside twenty unscheduled minutes before the week ends. Notice weather, rooflines, and pace without turning the walk into a task."
+      },
+      {
+        "id": "call",
+        "title": "Calling someone you keep meaning to call",
+        "subtitle": "Break the one-day postponement loop with a five-minute real voice call instead of another ‘soon’.",
+        "affirmation": "Pick the first person who came to mind. Even a brief, ordinary check-in today is worth more than the long catch-up planned for next month."
+      },
+      {
+        "id": "conversation",
+        "title": "An honest conversation without checking the clock",
+        "subtitle": "Give one person across the table your whole attention — phones face-down, no rush to the next item.",
+        "affirmation": "Treat one ordinary meal or cup of tea this week not as a pause between obligations, but as the real event."
+      }
+    ],
+    "lenses": [
+      {
+        "attribution": "Inspired by Seneca · De Brevitate Vitae",
+        "title": "Expectancy Steals Today",
+        "summary": "Seneca noted that people fiercely guard their coin yet hand away their hours to busyness and deferred plans. Hanging life on ‘when I reach X’ pawns the certainty of this afternoon against a future nobody controls.",
+        "takeaway": "Milestones are fine to pursue — just refuse to lock ordinary warmth behind them."
+      },
+      {
+        "attribution": "Inspired by Osho · The One-Day Postponement Loop",
+        "title": "Tomorrow Wears Today’s Clothes",
+        "summary": "Postponing joy by twenty years sounds absurd, so the mind bargains for just one day or one more busy week. Repeated silently, those modest delays assemble an entire postponed decade.",
+        "takeaway": "Step out of the waiting room in one small, concrete way before tonight ends."
+      }
+    ]
+  }
+}
