@@ -167,10 +167,10 @@ export default function WitnessMode() {
   };
 
   return (
-    <section id="witness" className="chapter">
+    <section id="witness" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="Attention Instrument · Osho · Advaita Drig-Drishya · Krishnamurti"
+          kicker="Act IV · Chapter 16 · Witness Mode (Sakshi)"
           title={
             <>
               Witness Mode

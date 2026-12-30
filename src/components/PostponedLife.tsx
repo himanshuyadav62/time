@@ -105,10 +105,10 @@ export default function PostponedLife() {
   const selectedReclaim = data.reclaimOptions.find((r) => r.id === reclaimId) ?? null;
 
   return (
-    <section id="postponed" className="chapter">
+    <section id="postponed" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker={data.kicker}
+          kicker="Act II · Chapter 08 · The Postponed Life Machine"
           title={
             <>
               The Postponed
@@ -302,7 +302,7 @@ export default function PostponedLife() {
                 />
                 <text
                   x={TRACK_X1}
-                  y={TRACK_Y - 18}
+                  y={hasSnappedBack ? TRACK_Y - 22 : TRACK_Y + 28}
                   textAnchor="start"
                   fill={hasSnappedBack ? 'var(--sage)' : 'var(--ink-2)'}
                   fontSize="10.5"

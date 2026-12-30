@@ -55,10 +55,10 @@ export default function Conditioning() {
   };
 
   return (
-    <section id="conditioning" className="chapter">
+    <section id="conditioning" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="Act II · Chapter 05 · Borrowed or Yours?"
+          kicker="Act II · Chapter 06 · Borrowed or Yours?"
           title={
             <>
               Conditioning,

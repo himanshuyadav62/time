@@ -76,7 +76,7 @@ export default function Planets() {
     <section id="planets" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="Act III · Chapter 08 · Planets & Deep Time"
+          kicker="Act III · Chapter 10 · Planets & Deep Time"
           title={
             <>
               Our solar system,

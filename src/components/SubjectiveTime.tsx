@@ -124,7 +124,7 @@ export default function SubjectiveTime() {
     <section id="subjective-time" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker={data.kicker}
+          kicker="Act I · Chapter 03 · Subjective Time"
           title={
             <>
               Why Years

@@ -41,10 +41,10 @@ export default function LifeInWeeks() {
   const weekCols = useMemo(() => Array.from({ length: WEEKS_PER_ROW }, (_, w) => w), []);
 
   return (
-    <section id="weeks" className="chapter band-alt">
+    <section id="weeks" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act IV · Chapter 10 · Life in Weeks"
+          kicker="Act IV · Chapter 13 · Life in Weeks"
           title={
             <>
               Your whole life,

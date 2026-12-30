@@ -204,10 +204,10 @@ export default function ClockVsMind() {
   );
 
   return (
-    <section id="clock-mind" className="chapter band-alt">
+    <section id="clock-mind" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker={data.kicker}
+          kicker="Act II · Chapter 07 · Clock Time vs. Mind Time"
           title={
             <>
               Clock Time vs.

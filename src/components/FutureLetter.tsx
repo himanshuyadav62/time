@@ -75,10 +75,10 @@ export default function FutureLetter() {
   const deliverYear = sealed ? sealed.deliverISO.slice(0, 4) : String(openYear);
 
   return (
-    <section id="letter" className="chapter band-alt">
+    <section id="letter" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act IV · Chapter 12 · Letter to Future You"
+          kicker="Act IV · Chapter 17 · Letter to Future You"
           title={
             <>
               Write to the person

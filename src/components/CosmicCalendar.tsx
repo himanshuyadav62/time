@@ -58,7 +58,7 @@ export default function CosmicCalendar() {
     <section id="cosmic" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act IV · Chapter 11 · Cosmic Calendar"
+          kicker="Act III · Chapter 11 · Cosmic Calendar"
           title={
             <>
               The whole universe,

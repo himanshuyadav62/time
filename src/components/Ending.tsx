@@ -125,10 +125,10 @@ export default function Ending() {
   };
 
   return (
-    <section id="today" className="chapter ending-section">
+    <section id="today" className="chapter band-alt ending-section">
       <div className="wrap">
         <Reveal>
-          <p className="eyebrow plain">Act IV · Chapter 13 · The Closing Ritual</p>
+          <p className="eyebrow plain">Act IV · Chapter 18 · The Closing Ritual</p>
           <h2 className="ending-headline">
             What will you do
             <br />

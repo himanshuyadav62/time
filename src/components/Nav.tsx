@@ -73,7 +73,7 @@ export default function Nav() {
           <div className="nav-actions">
             {activeChapter && (
               <span className="nav-chapter-badge" aria-live="polite">
-                {activeChapter.num} / 13
+                {activeChapter.num} / {ALL_CHAPTERS.length}
               </span>
             )}
             <button

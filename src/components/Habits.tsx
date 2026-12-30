@@ -118,7 +118,7 @@ export default function Habits() {
     <section id="habits" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act III · Chapter 07 · Habits"
+          kicker="Act IV · Chapter 15 · Habits & Trade-offs"
           title={
             <>
               Tiny daily choices,

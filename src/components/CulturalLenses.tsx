@@ -25,7 +25,7 @@ export default function CulturalLenses() {
     <section id="cultures" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act II · Chapter 03 · Around the World"
+          kicker="Act II · Chapter 05 · Around the World"
           title={
             <>
               Same human,

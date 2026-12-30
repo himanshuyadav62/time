@@ -28,7 +28,7 @@ export default function Perspective() {
     <section id="perspective" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="Act II · Chapter 04 · Age & Perspective"
+          kicker="Act I · Chapter 04 · Age & Perspective"
           title={
             <>
               Same word,

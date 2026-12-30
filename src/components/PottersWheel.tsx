@@ -916,7 +916,7 @@ export default function PottersWheel() {
     <section id="impermanence" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="Impermanence Gallery · Kabir · Anicca · Marcus Aurelius"
+          kicker="Act III · Chapter 12 · The Potter’s Wheel"
           title={
             <>
               The Potter&rsquo;s Wheel —
