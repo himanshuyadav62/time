@@ -1,0 +1,143 @@
+{
+  "pottersWheel": {
+    "intro": "Clay, dawn water, millstones, and woven thread share one quiet grammar: everything compounded arises, serves its season, and returns. Looking steadily at impermanence (Anicca) without flinching softens pride and makes ordinary hours luminous.",
+    "provenanceNote": "Scholarly note: Kabir composed orally in 15th-century North India. Verses attributed to him survive across three early lineages — the Guru Granth Sahib (c. 1570s–1604), the western Panchvani / Kabir Granthavali, and the eastern Bijak — alongside later printed anthologies (such as Kavita Kaumudi) and living nirgun bhajan traditions. Each plate notes its textual and oral standing transparently.",
+    "artifacts": [
+      {
+        "id": "clay",
+        "plate": "Plate I",
+        "tabLabel": "Wet Clay",
+        "title": "The Clay Speaks Back",
+        "hindiLines": [
+          "Maati kahe kumhaar se, tu kya raunde moy,",
+          "Ek din aisa aayega, main raundungi toy."
+        ],
+        "translation": "The clay says to the potter: why do you trample me today? A day will come when I will trample you.",
+        "provenance": "Kavita Kaumudi (1917/1918) · North Indian oral & bhajan tradition",
+        "reflection": "Every form we sculpt — a career, a reputation, even the face in the mirror — is temporarily borrowed earth. Remembering that the potter and the clay are made of the same ground turns urgency into humility.",
+        "parallel": {
+          "tradition": "Marcus Aurelius · Meditations",
+          "note": "In Stoic flux, matter continually changes shape without being lost. Remembering how briefly any form holds dissolves arrogance without inviting despair."
+        },
+        "question": "What are you trying to hold rigid today that was always meant to soften and change?"
+      },
+      {
+        "id": "water",
+        "plate": "Plate II",
+        "tabLabel": "Dawn Water",
+        "title": "The Bubble & the Dawn Star",
+        "hindiLines": [
+          "Paani kera budbuda, as maanus ki jaat,",
+          "Dekhat hi chhipi jaayagi, jyon taara parbhaat."
+        ],
+        "translation": "A bubble on water — such is human life. It vanishes even as you watch, like a star at daybreak.",
+        "provenance": "Kavita Kaumudi (1918, p. 31) · Variant in Kabir Granthavali",
+        "reflection": "A bubble on still water is not tragic because it lasts only a breath; its delicacy is why it catches the morning light at all. Seeing life clearly leaves little appetite for hoarding resentment or chasing applause.",
+        "parallel": {
+          "tradition": "Early Buddhism · Anicca & Upadana",
+          "note": "Impermanence (Anicca) itself is not suffering — clinging (Upadana), demanding that a passing bubble stay frozen, is what turns transience into ache."
+        },
+        "question": "If this day were as brief as a star at daybreak, which small feud or worry would drop away first?"
+      },
+      {
+        "id": "millstones",
+        "plate": "Plate III",
+        "tabLabel": "Two Millstones",
+        "title": "Between the Two Stones",
+        "hindiLines": [
+          "Chaaki chalti dekhi kai, diya Kabira roi,",
+          "Doi pat bheetar aaikai, saalim bacha na koi."
+        ],
+        "variantNote": "Popular oral / Bijak variant: “Chalti chakki dekh ke, diya Kabira roy / Do paatan ke beech mein, saabit bacha na koy.”",
+        "translation": "Watching the millstone turn, Kabir wept: of everything caught between the two stones, nothing remains whole.",
+        "provenance": "Kabir Granthavali & Bijak · Center-spindle reply is later oral folk lore",
+        "reflection": "Between birth and death — or earth and sky — every empire, title, trend, and round of applause is ground into fine dust. Later folk tradition adds a witty reply (attributed to Kabir's son Kamal) noting that the grain clinging to the still center spindle survives intact — an oral-lore metaphor for resting in quiet awareness rather than the outer churn.",
+        "parallel": {
+          "tradition": "Marcus Aurelius · The View from Above",
+          "note": "Zooming out to watch generations and reputations turn like millstones shrinks wounded pride and leaves only calm integrity standing at the center."
+        },
+        "millWords": ["Empire", "Title", "Trend", "Applause"],
+        "question": "Which outer title or trend has been grinding your attention, and what stays still at your center?"
+      },
+      {
+        "id": "shawl",
+        "plate": "Plate IV",
+        "tabLabel": "Woven Shawl",
+        "title": "The Finely Woven Shawl",
+        "hindiLines": [
+          "Jhini jhini bini chadariya... So chaadar sur nar muni odhi, odhi kai maili keeni chadariya,",
+          "Daas Kabir jatan kari odhi, jyon ki tyon dhar deeni chadariya."
+        ],
+        "translation": "Finely, finely woven is this shawl... Gods, mortals, and sages wore it and stained it; Kabir wore it with care and laid it back down just as it was given.",
+        "provenance": "Nirgun Bhajan Oral Tradition · Kabirpanth & performance lineages",
+        "reflection": "Aging and mortality need not feel like a slow ruin or a possession being stolen. This bhajan reframes a human life as an heirloom shawl lent for a season — worn attentively, kept free of unnecessary stains, and folded back with grace.",
+        "parallel": {
+          "tradition": "Anicca & Careful Stewardship",
+          "note": "Letting go of ownership does not breed indifference; it invites deeper tenderness for the body, hours, and relationships entrusted to your care."
+        },
+        "question": "How would today feel if you treated it as a finely woven garment lent to you for twenty-four hours?"
+      }
+    ]
+  },
+  "witnessMode": {
+    "intro": "Every earlier chapter offered the mind ideas about time. This quiet instrument invites a direct perceptual shift: noticing the space between being swept inside a thought and watching that same thought cross the sky.",
+    "lineages": [
+      {
+        "source": "Inspired by Osho",
+        "concept": "Sakshi · The Inside Mirror",
+        "note": "You are not the mood, hurry, or aging story passing through the mind — you are the mirror reflecting it without clinging or pushing away."
+      },
+      {
+        "source": "Advaita · Drig-Drishya",
+        "concept": "Seer vs. Seen",
+        "note": "Anything you can observe — a worry, a memory, a comparison — is an object in awareness, not the awareness itself."
+      },
+      {
+        "source": "Jiddu Krishnamurti",
+        "concept": "Choiceless Observation",
+        "note": "Drop the inner judge trying to fix or improve the thought over time. Simply look directly, and the friction of becoming softens."
+      }
+    ],
+    "loops": [
+      {
+        "id": "behind",
+        "tag": "Timeline",
+        "inside": "I am falling behind in life",
+        "witness": "A thought is passing: ‘falling behind’"
+      },
+      {
+        "id": "younger",
+        "tag": "Appearance",
+        "inside": "I should look younger or different",
+        "witness": "A thought is passing: ‘should look different’"
+      },
+      {
+        "id": "time",
+        "tag": "Urgency",
+        "inside": "I don't have enough time",
+        "witness": "A thought is passing: ‘not enough time’"
+      },
+      {
+        "id": "approval",
+        "tag": "Approval",
+        "inside": "What will people think of me?",
+        "witness": "A thought is passing: ‘what people will think’"
+      },
+      {
+        "id": "fixed",
+        "tag": "Postponement",
+        "inside": "I can't relax until everything is fixed",
+        "witness": "A thought is passing: ‘can't relax until everything is fixed’"
+      },
+      {
+        "id": "past",
+        "tag": "Nostalgia",
+        "inside": "My best years are already behind me",
+        "witness": "A thought is passing: ‘best years are behind me’"
+      }
+    ],
+    "closingLine": "The clouds move. The sky they cross does not age with them.",
+    "stillnessPrompt": "Nothing to achieve, fix, or score. Rest your eyes on the open sky and let thoughts pass without chasing them.",
+    "completedNote": "Sixty seconds of ordinary stillness — no badge, no streak. Notice that the awareness watching these words was never in a hurry."
+  }
+}
