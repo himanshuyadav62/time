@@ -10,7 +10,7 @@ export default function Goals() {
     <section id="goals" className="chapter band-alt">
       <div className="wrap">
         <SectionHead
-          kicker="Act III · Chapter 06 · Goals & Dreams"
+          kicker="Act IV · Chapter 14 · Goals & Dreams"
           title={
             <>
               What a good day
@@ -59,6 +59,19 @@ export default function Goals() {
               <p className="dream-quote">“{g.dream}”</p>
               <p className="small">
                 Chapter theme: <strong style={{ color: 'var(--ink)' }}>{g.shift}</strong>
+              </p>
+              <p
+                className="small"
+                style={{
+                  marginTop: 14,
+                  paddingTop: 14,
+                  borderTop: '1px solid var(--line-soft)',
+                  color: 'var(--muted)',
+                }}
+              >
+                <strong style={{ color: 'var(--accent)' }}>Available today:</strong> Notice how
+                Age 70’s good day — a walk, a call to an old friend, unhurried family news — needs
+                no future promotion or permission to live this week.
               </p>
             </div>
           </div>

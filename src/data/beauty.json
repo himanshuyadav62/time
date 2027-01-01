@@ -1,30 +1,34 @@
 {
   "intro": "Cameras freeze famous people at one age. Real life keeps moving. Here are four lives photographed decades apart — no rankings, just the years.",
-  "note": "Every photo is dated and freely licensed. Ageing isn't a flaw to hide — it's simply a life being lived.",
+  "note": "A photograph traps one afternoon; a life keeps ripening. Every photo is dated and freely licensed — ageing isn't a flaw to hide, it's simply a life being lived.",
   "figures": [
     {
       "name": "Albert Einstein", "years": "1879 – 1955", "role": "Physicist",
       "young": { "file": "Einstein 1921 by F Schmutzer - restoration.jpg", "label": "1921 · age 42", "credit": "Ferdinand Schmutzer, 1921", "licence": "Public domain" },
       "old": { "file": "Albert Einstein sticks his tongue.jpg", "label": "1951 · age 72", "credit": "International News Service, 1951", "licence": "Public domain" },
-      "caption": "Fame wanted a serious genius; at 72 he stuck his tongue out at the cameras and became even more beloved."
+      "caption": "Fame wanted a serious genius; at 72 he stuck his tongue out at the cameras and became even more beloved.",
+      "cameraVsLived": "After the solemn Nobel-year portraits, his later decades at Princeton traded formality for civil-rights advocacy, sailing, and an unbothered sense of humour."
     },
     {
       "name": "Marie Curie", "years": "1867 – 1934", "role": "Two-time Nobel scientist",
       "young": { "file": "Marie Curie in her laboratory.jpg", "label": "c. 1900 · ~age 33", "credit": "Unknown author, c. 1900", "licence": "Public domain" },
       "old": { "file": "Marie Curie c. 1920s.jpg", "label": "c. 1920 · ~age 53", "credit": "Henri Manuel, c. 1920", "licence": "Public domain" },
-      "caption": "First woman to win a Nobel Prize (1903), first person to win two (1911). Her gaze only grew steadier."
+      "caption": "First woman to win a Nobel Prize (1903), first person to win two (1911). Her gaze only grew steadier.",
+      "cameraVsLived": "Long after her landmark discoveries, she built mobile X-ray units for First World War field hospitals and founded the Radium Institute in Paris."
     },
     {
       "name": "Maya Angelou", "years": "1928 – 2014", "role": "Poet & author",
       "young": { "file": "Portrait photograph of Maya Angelou, c. 1955.jpg", "label": "c. 1955 · ~age 27", "credit": "Unknown author, c. 1955", "licence": "Public domain" },
-      "old": { "file": "Portrait photograph of Maya Angelou, c. 1974.webp", "label": "c. 1974 · ~age 46", "credit": "Unknown author, c. 1974", "licence": "Public domain" },
-      "caption": "She published 'Still I Rise' in 1978 — after both of these photos. Years brought authority, not decline."
+      "old": { "file": "Maya Angelou visits YCP Feb 2013 (cropped).jpg", "label": "2013 · age 84", "credit": "York College ISLGP, 2013", "licence": "CC BY 2.0" },
+      "caption": "Photographed nearly six decades apart: she published 'Still I Rise' at 50 and kept teaching and speaking into her mid-eighties.",
+      "cameraVsLived": "Her widest literary voice arrived well after forty — proving vitality and authority deepen long after youth's spotlight fades."
     },
     {
       "name": "Audrey Hepburn", "years": "1929 – 1993", "role": "Actor & UNICEF ambassador",
-      "young": { "file": "Audrey Hepburn 1953.jpg", "label": "1953 · age 24", "credit": "Via Wikimedia Commons, 1953", "licence": "CC0" },
-      "old": { "file": "Audrey Hepburn in 1966.jpg", "label": "1966 · age 37", "credit": "Anefo, 1966", "licence": "CC BY-SA 3.0 NL" },
-      "caption": "Remembered for 1950s screen elegance — yet she spent her later years doing hands-on humanitarian work for UNICEF."
+      "young": { "file": "Audrey Hepburn by Bud Fraker, 1953.jpg", "label": "1953 · age 24", "credit": "Bud Fraker, 1953", "licence": "Public domain" },
+      "old": { "file": "Audrey Hepburn in Nederland ter gelegenheid van de Danny Kaye Award, samen met, Bestanddeelnr 934-5055 (cropped).jpg", "label": "1989 · age 60", "credit": "Rob Bogaerts / Anefo, 1989", "licence": "CC0" },
+      "caption": "Thirty-six years apart — from 1950s studio glamour to receiving humanitarian honours during her hands-on UNICEF field years.",
+      "cameraVsLived": "When Hollywood stopped being the centre of her life, she stepped away from the camera's script and travelled to Ethiopia, Sudan, and Somalia for UNICEF."
     }
   ]
 }

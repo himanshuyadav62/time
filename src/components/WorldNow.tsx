@@ -7,7 +7,7 @@ export default function WorldNow() {
     <section id="world" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act III · Chapter 09 · World Right Now"
+          kicker="Act III · Chapter 09 · World: Then & Now"
           title={
             <>
               How fast the world

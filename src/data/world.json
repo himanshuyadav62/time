@@ -2,8 +2,8 @@
   "intro": "In a single human lifetime, the everyday world transformed faster than in the thousand years before it.",
   "flight": {
     "before": { "file": "First flight2.jpg", "label": "1903 · 12 seconds", "credit": "John T. Daniels, 1903", "licence": "Public domain" },
-    "after": { "file": "Boeing 747-400.jpg", "label": "Today · 900 km/h", "credit": "asmoth360, 2015", "licence": "CC BY-SA 2.0" },
-    "caption": "From 36 metres at Kitty Hawk (1903) to crossing oceans in hours — within one lifetime."
+    "after": { "file": "Boeing 787 first flight.jpg", "label": "Today · ~900 km/h", "credit": "Dave Sizer / Altair78, 2009", "licence": "CC BY 2.0" },
+    "caption": "From 36 metres at Kitty Hawk (1903) to wide-body jets crossing oceans in hours — within one human century."
   },
   "milestones": [
     { "area": "Transport", "title": "Distance shrank", "thenLabel": "1903", "then": "12-second flight, horse carriages on city streets", "nowLabel": "Today", "now": "Jets cross oceans in hours; humans walked on the Moon in 1969" },

@@ -5,13 +5,27 @@ import data from '../data/cultures.json';
 
 export default function CulturalLenses() {
   const [flipIdx, setFlipIdx] = useState(0);
+  const [rouletteIdx, setRouletteIdx] = useState(0);
+  const [placeIdx, setPlaceIdx] = useState(0);
+
   const activeFlip = data.flips[flipIdx];
+  const activeInsecurity = data.roulette[rouletteIdx];
+  const activePlace = activeInsecurity.places[placeIdx % activeInsecurity.places.length];
+
+  const pickInsecurity = (idx: number) => {
+    setRouletteIdx(idx);
+    setPlaceIdx(0);
+  };
+
+  const spinRoulette = () => {
+    setPlaceIdx((prev) => (prev + 1) % activeInsecurity.places.length);
+  };
 
   return (
     <section id="cultures" className="chapter">
       <div className="wrap">
         <SectionHead
-          kicker="Act II · Chapter 03 · Around the World"
+          kicker="Act II · Chapter 05 · Around the World"
           title={
             <>
               Same human,
@@ -67,7 +81,7 @@ export default function CulturalLenses() {
             <img
               className="kintsugi-img"
               src={commonsImg(data.kintsugi.photo.file, 900)}
-              alt="16th-century tea bowl repaired with gold lacquer (kintsugi)"
+              alt="16th-century Korean Joseon tea bowl repaired with Japanese gold lacquer (kintsugi)"
               loading="lazy"
             />
           </article>
@@ -125,6 +139,92 @@ export default function CulturalLenses() {
               <div className="flip-takeaway">
                 <span className="flip-takeaway-label">Takeaway</span>
                 <p className="flip-takeaway-text">{activeFlip.takeaway}</p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Interactive Birthplace Roulette */}
+        <Reveal delay={70}>
+          <div className="inquiry-box" style={{ marginTop: 44 }}>
+            <div className="flips-head">
+              <div>
+                <p className="eyebrow plain sage">Interactive · Birthplace Roulette</p>
+                <h3 style={{ marginTop: 8, fontSize: 'clamp(1.7rem, 3vw, 2.35rem)' }}>
+                  Watch a modern insecurity <em>invert into a virtue</em>
+                </h3>
+              </div>
+              <button type="button" className="btn subtle" onClick={spinRoulette}>
+                Spin map & century ({placeIdx + 1}/{activeInsecurity.places.length}) ↻
+              </button>
+            </div>
+
+            <p className="small" style={{ marginTop: 8, maxWidth: '58ch' }}>
+              If your birthplace wrote your aesthetic and status rules, who wrote your insecurities?
+              Pick one below and flip across places and eras.
+            </p>
+
+            <div className="chip-row" style={{ marginTop: 18 }} role="tablist" aria-label="Pick a modern insecurity">
+              {data.roulette.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="chip"
+                  role="tab"
+                  aria-selected={i === rouletteIdx}
+                  onClick={() => pickInsecurity(i)}
+                >
+                  {item.insecurity}
+                </button>
+              ))}
+            </div>
+
+            <div
+              key={`${activeInsecurity.id}-${placeIdx}`}
+              className="stagefade"
+              style={{
+                marginTop: 22,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                gap: 18,
+              }}
+            >
+              <div
+                style={{
+                  padding: '20px 22px',
+                  borderRadius: 'var(--radius)',
+                  background: 'var(--bg)',
+                  border: '1px solid var(--line)',
+                }}
+              >
+                <p className="eyebrow plain">Today’s script</p>
+                <p style={{ marginTop: 10, color: 'var(--ink-2)', fontSize: '0.95rem' }}>
+                  {activeInsecurity.modernScript}
+                </p>
+              </div>
+
+              <div
+                style={{
+                  padding: '20px 22px',
+                  borderRadius: 'var(--radius)',
+                  background: 'var(--sage-soft)',
+                  border: '1px solid color-mix(in srgb, var(--sage) 40%, transparent)',
+                }}
+              >
+                <p className="eyebrow plain sage">
+                  {activePlace.where} · {activePlace.when}
+                </p>
+                <p
+                  className="serif"
+                  style={{
+                    marginTop: 10,
+                    fontSize: 'clamp(1.25rem, 2.2vw, 1.55rem)',
+                    lineHeight: 1.32,
+                    color: 'var(--ink)',
+                  }}
+                >
+                  {activePlace.virtue}
+                </p>
               </div>
             </div>
           </div>

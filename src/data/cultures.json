@@ -16,12 +16,12 @@
     },
     {
       "region": "Japan",
-      "title": "Restraint, kimono & wabi-sabi",
-      "lens": "Quiet elegance & craft",
-      "text": "Traditional Japanese aesthetics prize calm posture, layered silk, and wabi-sabi — finding beauty in simplicity and imperfection rather than loud display.",
+      "title": "Poise, kimono craft & wabi-sabi",
+      "lens": "Ceremonial artistry & quiet restraint",
+      "text": "Japanese aesthetics span two rich poles: the disciplined silk and posture of Kyoto's apprentice maiko (shown here), and wabi-sabi — finding quiet beauty in weathered, imperfect simplicity.",
       "photo": {
         "file": "Two young maiko in Seirai-in Temple 02.jpg",
-        "label": "Kyoto kimono · 2021",
+        "label": "Kyoto maiko kimono · 2021",
         "credit": "Takaaki Kawai, 2021",
         "licence": "CC BY-SA 2.0"
       }
@@ -78,10 +78,10 @@
   "kintsugi": {
     "tag": "Another way to see age",
     "title": "Kintsugi — when cracks become gold",
-    "text": "In Japan’s kintsugi craft, a broken bowl isn’t thrown away or disguised to look brand new. It is mended with gold lacquer so its history becomes the most beautiful part of it. Japanese even has a phrase for beauty that grows with years: keinen bika.",
+    "text": "In Japan’s kintsugi craft, a broken bowl isn’t thrown away or disguised to look brand new. It is mended with gold lacquer so its history becomes the most prized part of it. Sixteenth-century Japanese tea masters deeply prized Korean Joseon stoneware tea bowls like the one shown here and repaired them with gold lacquer — honouring beauty that deepens with age (keinen bika).",
     "photo": {
       "file": "Tea bowl, Korea, Joseon dynasty, 16th century AD, Mishima-hakeme type, buncheong ware, stoneware with white engobe and translucent, greenish-gray glaze, gold lacquer - Ethnological Museum, Berlin - DSC02061.JPG",
-      "label": "16th-century tea bowl repaired with gold lacquer",
+      "label": "16th-century Joseon tea bowl repaired with gold lacquer",
       "credit": "Daderot / Ethnological Museum Berlin, 2014",
       "licence": "CC0"
     }
@@ -139,7 +139,6 @@
       "leftLead": "Commitment first, love grows",
       "leftText": "Across much of South Asia and traditional societies, marriage unites two families and love is treated as something built patiently over years.",
       "rightTitle": "Modern romantic individualism",
-      "leftNote": "",
       "rightLead": "Spark first, commitment after",
       "rightText": "Cinema and modern dating treat instant chemistry as the proof of 'the one', and individual choice above family.",
       "takeaway": "Both sides think the other is strange — yet both are chasing the same thing: being deeply known."
@@ -154,6 +153,96 @@
       "rightLead": "Time is for people",
       "rightText": "A conversation finishes when it’s complete, not when the alarm rings; seasons matter more than seconds.",
       "takeaway": "The clock is an invention — how rushed you feel depends on the culture running inside your head."
+    }
+  ],
+  "roulette": [
+    {
+      "id": "age-grey",
+      "insecurity": "Age & grey hair",
+      "modernScript": "Treated by anti-ageing ads as something to dye, smooth, or conceal.",
+      "places": [
+        {
+          "where": "Traditional East & South Asia",
+          "when": "Centuries of household life",
+          "virtue": "Silver hair marks earned perspective, moral weight, and the seat of honour at the table."
+        },
+        {
+          "where": "Japan · Keinen Bika",
+          "when": "Classical craft aesthetics",
+          "virtue": "Beauty that grows richer with years — like cedar wood, tea bowls, and seasoned faces."
+        },
+        {
+          "where": "West African & Indigenous Councils",
+          "when": "Living oral traditions",
+          "virtue": "Elders are living libraries; lived decades are proof of endurance, not fading relevance."
+        }
+      ]
+    },
+    {
+      "id": "skin-tone",
+      "insecurity": "Skin tone",
+      "modernScript": "Marketed in opposite directions simultaneously — lightening creams in one hemisphere, tanning salons in another.",
+      "places": [
+        {
+          "where": "19th-Century Europe",
+          "when": "Before indoor office economies",
+          "virtue": "Untanned skin signalled freedom from sun-baked fieldwork."
+        },
+        {
+          "where": "Post-1920s Mediterranean & Atlantic",
+          "when": "Rise of desk work & seaside holidays",
+          "virtue": "Sun-darkened skin flipped overnight into the visible badge of leisure and health."
+        },
+        {
+          "where": "Yoruba & East African Aesthetics",
+          "when": "Enduring cultural pride",
+          "virtue": "Deep, luminous skin is celebrated as radiance, vitality, and regal presence."
+        }
+      ]
+    },
+    {
+      "id": "body-shape",
+      "insecurity": "Body shape",
+      "modernScript": "Judged against narrow runway or fitness-feed templates that shift every ten years.",
+      "places": [
+        {
+          "where": "Renaissance Florence",
+          "when": "c. 1480s",
+          "virtue": "Softness and fullness were painted as the very emblem of grace and prosperity."
+        },
+        {
+          "where": "Tang Dynasty China",
+          "when": "8th Century CE",
+          "virtue": "Rounded cheeks and generous stature symbolised noble ease, warmth, and good fortune."
+        },
+        {
+          "where": "1920s Jazz-Age Cities",
+          "when": "One century ago",
+          "virtue": "Straight, uncurved silhouettes suddenly became the height of modern freedom — before flipping again by the 1950s."
+        }
+      ]
+    },
+    {
+      "id": "pace-life",
+      "insecurity": "Pace of life",
+      "modernScript": "Moving slowly or resting without an 'output' gets labelled falling behind.",
+      "places": [
+        {
+          "where": "Sweden · Lagom & Fika",
+          "when": "Contemporary Nordic rhythm",
+          "virtue": "Stopping midday for unhurried coffee and 'just enough' is a sign of balance, not laziness."
+        },
+        {
+          "where": "Traditional Mediterranean & South Asian Towns",
+          "when": "Relational time",
+          "virtue": "Leaving a conversation unfinished to obey a wristwatch feels rude; people outrank schedules."
+        },
+        {
+          "where": "Classical Indian Santosh",
+          "when": "Contemplative tradition",
+          "virtue": "Not chasing the next upgrade is seen as inner wealth — the rare freedom of already having enough."
+        }
+      ]
     }
   ]
 }

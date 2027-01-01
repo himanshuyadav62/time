@@ -1,74 +1,81 @@
 {
-  "intro": "The word stays the same. The person looking at it changes completely.",
+  "intro": "The word stays the same. The person looking at it changes completely — and behind every changing lens sits a quiet witness.",
   "topics": [
     {
       "topic": "Money", "icon": "◉",
-      "keywords": { "5": "Treasure", "20": "Freedom", "40": "Security", "70": "Just a tool" },
+      "keywords": { "5": "Treasure", "20": "Freedom", "40": "Security", "70": "Just a tool", "witness": "Neutral energy" },
       "views": {
         "5": "Coins are treasure. Dropping one down a drain feels like the end of the world.",
         "20": "Money is freedom with a price tag. Earn it fast, spend it boldly.",
         "40": "Money is rent, savings, and safety for the people counting on you.",
-        "70": "Enough is enough. Money cannot buy back a single lost year."
+        "70": "Enough is enough. Money cannot buy back a single lost year.",
+        "witness": "Useful for shelter and generosity, never capable of measuring a human being's worth — notice when chasing 'more' is really chasing safety."
       }
     },
     {
       "topic": "Love", "icon": "♥",
-      "keywords": { "5": "Sharing", "20": "Fireworks", "40": "Showing up", "70": "Precious time" },
+      "keywords": { "5": "Sharing", "20": "Fireworks", "40": "Showing up", "70": "Precious time", "witness": "Attention without bargain" },
       "views": {
         "5": "Love is who shares their snacks and holds your hand crossing the road.",
         "20": "Love is sudden weather — every song on the radio feels about one person.",
         "40": "Less fireworks, more warmth: showing up kindly on ordinary Tuesdays.",
-        "70": "A long conversation with the few people who still remember your beginning."
+        "70": "A long conversation with the few people who still remember your beginning.",
+        "witness": "When you stop asking another person to complete an old emptiness, love becomes simple, unhurried presence."
       }
     },
     {
       "topic": "Success", "icon": "★",
-      "keywords": { "5": "Gold star", "20": "Applause", "40": "Balance", "70": "Who visits" },
+      "keywords": { "5": "Gold star", "20": "Applause", "40": "Balance", "70": "Who visits", "witness": "Unborrowed clarity" },
       "views": {
         "5": "A gold star on the chart and being picked first for the game.",
         "20": "Being noticed — the offer, the title, the applause.",
         "40": "Work with meaning, a steady home, and enough sleep to enjoy both.",
-        "70": "Who calls, who visits, and whether the people you love feel safe with you."
+        "70": "Who calls, who visits, and whether the people you love feel safe with you.",
+        "witness": "Every decade swaps the trophy. Look directly at who inside you still wants the applause, and the scoreboard softens."
       }
     },
     {
       "topic": "Parents", "icon": "⌂",
-      "keywords": { "5": "Superheroes", "20": "Old rules", "40": "Real people", "70": "Living memory" },
+      "keywords": { "5": "Superheroes", "20": "Old rules", "40": "Real people", "70": "Living memory", "witness": "Fellow travellers" },
       "views": {
         "5": "They run the whole universe. They know where everything is.",
         "20": "A draft of life to thank — and definitely do differently yourself.",
         "40": "Suddenly they look human: tired, funny, trying their best just like you.",
-        "70": "Their voice still echoes in your head like a home you carry inside."
+        "70": "Their voice still echoes in your head like a home you carry inside.",
+        "witness": "They carried their own era's conditioning just as we carry ours — meeting them with clear eyes frees both generations."
       }
     },
     {
       "topic": "Beauty", "icon": "✦",
-      "keywords": { "5": "Bright & kind", "20": "What's trending", "40": "Confidence", "70": "Presence" },
+      "keywords": { "5": "Bright & kind", "20": "What's trending", "40": "Confidence", "70": "Presence", "witness": "An undivided gaze" },
       "views": {
         "5": "Bright colours, shiny things, and whoever smiles at you warmly.",
         "20": "Whatever magazines, films and friends say is 'in' right now.",
         "40": "Comfort in your own skin — and noticing how fleeting trends really are.",
-        "70": "Kind eyes, a lived-in face, and someone who is genuinely present."
+        "70": "Kind eyes, a lived-in face, and someone who is genuinely present.",
+        "witness": "Every face, leaf, and cracked tea bowl is ordinary until attention settles cleanly upon it without comparing."
       }
     },
     {
       "topic": "Time", "icon": "◷",
-      "keywords": { "5": "Forever", "20": "Plenty left", "40": "Moving fast", "70": "Sacred" },
+      "keywords": { "5": "Forever", "20": "Plenty left", "40": "Moving fast", "70": "Sacred", "witness": "Only this breath" },
       "views": {
         "5": "One summer feels like a whole lifetime. Waiting ten minutes is torture.",
         "20": "There is endless time ahead — you can always start next year.",
         "40": "Years flip like pages. You start protecting your calendar fiercely.",
-        "70": "Every ordinary morning feels like a gift you don't want to rush past."
+        "70": "Every ordinary morning feels like a gift you don't want to rush past.",
+        "witness": "The clock measures appointments; the mind invents regret and hurry. Right here, before thought labels it, nothing is missing."
       }
     },
     {
       "topic": "Death", "icon": "◐",
-      "keywords": { "5": "Storybook", "20": "Far away", "40": "Close to home", "70": "A teacher" },
+      "keywords": { "5": "Storybook", "20": "Far away", "40": "Close to home", "70": "A teacher", "witness": "The edge that wakes today" },
       "views": {
         "5": "What happened to the goldfish — far away and hard to picture.",
         "20": "Something that happens to old people. You feel almost invincible.",
         "40": "A parent's hospital visit or an empty chair makes it real.",
-        "70": "Less scary for being honest — it asks one simple question: did I truly live?"
+        "70": "Less scary for being honest — it asks one simple question: did I truly live?",
+        "witness": "Notice who is quietly watching fear of death change across four decades — transience is not an enemy, it is what makes today luminous."
       }
     }
   ]

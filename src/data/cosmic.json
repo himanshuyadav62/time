@@ -1,18 +1,19 @@
 {
-  "intro": "Shrink 13.8 billion years into one single year. Jan 1 is the Big Bang. Midnight on Dec 31 is right now.",
-  "note": "Based on Carl Sagan's Cosmic Calendar (1977), scaled to 13.787 billion years. Rounded teaching dates.",
+  "intro": "Shrink 13.8 billion years into one single 365-day year. Jan 1 is the Big Bang. Midnight on Dec 31 is right now.",
+  "note": "Based on Carl Sagan's Cosmic Calendar (1977), rescaled consistently to 13.787 billion years across a 365-day year.",
   "events": [
-    { "gya": 13.787, "label": "The Big Bang", "note": "Space, time and matter begin on 1 January at midnight." },
-    { "gya": 12.85, "label": "First galaxies", "note": "Gravity gathers the first stars into galaxies." },
-    { "gya": 11, "label": "Milky Way forms", "note": "Our home galaxy takes shape around 1 March." },
-    { "gya": 4.57, "label": "Solar System forms", "note": "9 September — our Sun ignites." },
-    { "gya": 4.5, "label": "Earth & Moon", "note": "14 September — Earth forms and gains its Moon." },
-    { "gya": 0.541, "label": "Complex ocean life", "note": "Mid-December — animals suddenly diversify in the seas." },
-    { "gya": 0.066, "label": "Dinosaurs end", "note": "30 December — an asteroid ends the dinosaur era; mammals rise." },
-    { "gya": 0.028, "label": "Early apes", "note": "31 December, ~06:05 — our branch is less than one cosmic day old." },
-    { "gya": 0.007, "label": "Human–chimp split", "note": "31 December, ~20:00 — four hours to midnight." },
-    { "gya": 0.0028, "label": "Stone tools", "note": "31 December, ~22:24 — early humans start crafting tools." },
-    { "gya": 0.0003, "label": "Modern humans", "note": "31 December, ~23:52 — Homo sapiens arrives 8 minutes before midnight." },
-    { "gya": 0.000012, "label": "Farming & history", "note": "31 December, 23:59:32 — all of recorded human history fits in the final 28 seconds." }
+    { "gya": 13.787, "label": "The Big Bang", "note": "1 January, 00:00 — space, time and matter begin." },
+    { "gya": 12.85, "label": "First galaxies", "note": "25 January — gravity gathers the first stars into early galaxies." },
+    { "gya": 11, "label": "Milky Way forms", "note": "15 March — our home galaxy begins assembling its disc and halo." },
+    { "gya": 4.57, "label": "Solar System forms", "note": "2 September — our Sun ignites out of a collapsing molecular cloud." },
+    { "gya": 4.5, "label": "Earth & Moon", "note": "3 September — young Earth coalesces and gains its Moon." },
+    { "gya": 0.541, "label": "Complex ocean life", "note": "17 December — the Cambrian explosion diversifies animals across the seas." },
+    { "gya": 0.066, "label": "Dinosaurs end", "note": "30 December — an asteroid ends the non-avian dinosaurs; mammals diversify." },
+    { "gya": 0.028, "label": "Early apes", "note": "31 December, ~06:13 — our branch is less than one cosmic day old." },
+    { "gya": 0.007, "label": "Human–chimp split", "note": "31 December, ~19:33 — roughly four and a half hours before midnight." },
+    { "gya": 0.0028, "label": "Stone tools", "note": "31 December, ~22:13 — early hominins begin crafting stone tools." },
+    { "gya": 0.0003, "label": "Modern humans", "note": "31 December, ~23:49 — Homo sapiens arrives about 11 minutes before midnight." },
+    { "gya": 0.000012, "label": "Neolithic farming", "note": "31 December, 23:59:32 — agriculture and settled villages begin ~28 seconds before midnight." },
+    { "gya": 0.0000052, "label": "Recorded history", "note": "31 December, 23:59:48 — writing, empires, science and every book ever written fit in the final 12 seconds." }
   ]
 }

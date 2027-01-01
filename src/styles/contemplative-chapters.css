@@ -1,0 +1,890 @@
+/* ============================================================================
+   Contemplative Exhibition Chapters
+   - PottersWheel (.pw-*)  · #impermanence
+   - WitnessMode  (.wm-*)  · #witness
+   Uses only existing design tokens from src/index.css (Dark & Light themes).
+   ============================================================================ */
+
+/* ============================================================================
+   POTTER'S WHEEL — AN IMPERMANENCE GALLERY (.pw-*)
+   ============================================================================ */
+.pw-tabs {
+  margin-top: 32px;
+}
+
+.pw-stage {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.pw-plate-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+
+.pw-plate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pw-plate-head b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pw-svg-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--obs-bg);
+  border: 1px solid var(--obs-line);
+  aspect-ratio: 7 / 5;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.pw-svg-frame.pw-interactive {
+  cursor: pointer;
+}
+
+.pw-svg-frame.pw-grabbable {
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.pw-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pw-canvas-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--obs-muted);
+}
+
+.pw-canvas-pill {
+  background: rgba(11, 12, 18, 0.76);
+  border: 1px solid rgba(243, 237, 226, 0.16);
+  color: var(--obs-ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.pw-controls {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pw-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.pw-slider-head label {
+  margin-bottom: 0;
+}
+
+.pw-slider-val {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pw-actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pw-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Right reading plinth */
+.pw-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.pw-verse-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3.2vw, 32px);
+}
+
+.pw-verse-title {
+  margin-top: 8px;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  color: var(--ink);
+}
+
+.pw-hindi {
+  margin-top: 20px;
+  padding: 18px 0 18px 18px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--disp);
+  font-style: italic;
+  font-size: clamp(1.32rem, 2.25vw, 1.68rem);
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.pw-hindi span {
+  display: block;
+}
+
+.pw-hindi span + span {
+  margin-top: 4px;
+}
+
+.pw-variant {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.pw-translation {
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.pw-provenance {
+  margin-top: 16px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+}
+
+.pw-provenance-k {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pw-reflection {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+
+.pw-parallel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--line-soft);
+}
+
+.pw-parallel-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.pw-parallel p {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.pw-question {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 22px;
+}
+
+.pw-question-k {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.pw-question-text {
+  margin-top: 6px;
+  font-family: var(--disp);
+  font-style: italic;
+  font-size: clamp(1.24rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.pw-provenance-foot {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+/* ============================================================================
+   WITNESS MODE (SAKSHI) — PERCEPTUAL SKY EXHIBIT (.wm-*)
+   ============================================================================ */
+.wm-lineage {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.wm-lineage-item {
+  padding: 22px 24px 22px 0;
+}
+
+.wm-lineage-item + .wm-lineage-item {
+  padding: 22px 24px;
+  border-left: 1px solid var(--line);
+}
+
+.wm-lineage-item:last-child {
+  padding-right: 0;
+}
+
+.wm-lineage-title {
+  margin-top: 6px;
+  font-family: var(--disp);
+  font-size: 1.36rem;
+  color: var(--ink);
+}
+
+.wm-lineage-note {
+  margin-top: 6px;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+/* Thought selector panel */
+.wm-picker {
+  margin-top: 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.wm-picker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wm-picker-count {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.wm-picker-count b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wm-loops-grid {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.wm-loop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  line-height: 1.3;
+  text-align: left;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.wm-loop-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.wm-loop-chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.wm-loop-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  flex: none;
+  transition: background 0.2s var(--ease);
+}
+
+.wm-loop-chip[aria-pressed="true"] .wm-loop-dot {
+  background: var(--accent);
+}
+
+.wm-custom-form {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.wm-custom-field {
+  min-width: 0;
+}
+
+/* Mode switch & Perceptual Sky */
+.wm-exhibit {
+  margin-top: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: var(--shadow-soft);
+}
+
+.wm-mode-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.wm-mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  gap: 4px;
+  max-width: 100%;
+}
+
+.wm-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background 0.24s var(--ease), color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+}
+
+.wm-mode-btn:hover {
+  color: var(--ink);
+}
+
+.wm-mode-btn.inside[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--btn-ink);
+  font-weight: 600;
+}
+
+.wm-mode-btn.witness[aria-pressed="true"] {
+  background: var(--sage);
+  color: var(--btn-ink);
+  font-weight: 600;
+}
+
+.wm-mode-desc {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  max-width: 44ch;
+  line-height: 1.55;
+}
+
+/* Archival Sky Canvas */
+.wm-sky {
+  margin-top: 20px;
+  position: relative;
+  min-height: 330px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--obs-line);
+  color: var(--obs-ink);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 10%, rgba(180, 159, 224, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 55% at 50% 100%, rgba(229, 164, 84, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0b0c14 0%, #10121b 58%, #15141c 100%);
+  transition: background 0.7s var(--ease), border-color 0.5s var(--ease);
+}
+
+.wm-sky[data-mode="inside"] {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, rgba(229, 164, 84, 0.16) 0%, rgba(11, 12, 18, 0.92) 78%),
+    linear-gradient(180deg, #131116 0%, #0d0c11 100%);
+}
+
+.wm-sky[data-mode="witness"] {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 8%, rgba(116, 187, 169, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 95% 55% at 50% 105%, rgba(180, 159, 224, 0.11) 0%, transparent 64%),
+    linear-gradient(180deg, #090b12 0%, #0f131c 62%, #131620 100%);
+}
+
+/* Subtle linen grain over the sky */
+.wm-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(243, 237, 226, 0.5) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(243, 237, 226, 0.4) 0 1px, transparent 1px 4px);
+}
+
+.wm-sky-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+
+.wm-sky[data-mode="inside"] .wm-sky-stars {
+  opacity: 0.25;
+}
+
+.wm-sky[data-mode="witness"] .wm-sky-stars {
+  opacity: 0.85;
+}
+
+.wm-sky-horizon {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(243, 237, 226, 0.1);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obs-muted);
+  z-index: 2;
+}
+
+.wm-sky-horizon-mode {
+  color: #f2be76;
+}
+
+.wm-sky[data-mode="witness"] .wm-sky-horizon-mode {
+  color: #74bba9;
+}
+
+/* Drifting sky lanes (full motion) */
+.wm-lanes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-height: 290px;
+  padding: 28px 0 60px;
+}
+
+.wm-lane {
+  position: relative;
+  height: 56px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  container-type: inline-size;
+}
+
+.wm-cloud {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  will-change: transform;
+  animation-name: wm-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  border-radius: 999px;
+  transition:
+    padding 0.45s var(--ease),
+    background 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    color 0.45s var(--ease),
+    font-size 0.45s var(--ease),
+    letter-spacing 0.45s var(--ease);
+}
+
+.wm-cloud.inside {
+  padding: 9px 20px;
+  background: rgba(229, 164, 84, 0.13);
+  border: 1px solid rgba(242, 190, 118, 0.36);
+  color: #faf6ef;
+  font-family: var(--disp);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.015em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+.wm-cloud.witness {
+  padding: 7px 18px;
+  background: rgba(116, 187, 169, 0.08);
+  border: 1px solid rgba(243, 237, 226, 0.14);
+  color: rgba(243, 237, 226, 0.84);
+  font-family: var(--sans);
+  font-size: clamp(0.84rem, 1.4vw, 0.94rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+.wm-cloud-prefix {
+  font-family: var(--mono);
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #74bba9;
+  margin-right: 8px;
+}
+
+@keyframes wm-drift {
+  0% {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100cqw + 12%));
+    opacity: 0;
+  }
+}
+
+/* Calm spaced card view for reduced-motion users */
+.wm-static-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 28px 24px 66px;
+}
+
+.wm-static-card {
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  line-height: 1.45;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.wm-static-card.inside {
+  background: rgba(229, 164, 84, 0.12);
+  border: 1px solid rgba(242, 190, 118, 0.36);
+  color: #faf6ef;
+  font-family: var(--disp);
+  font-size: 1.38rem;
+  letter-spacing: -0.015em;
+}
+
+.wm-static-card.witness {
+  background: rgba(116, 187, 169, 0.08);
+  border: 1px solid rgba(243, 237, 226, 0.15);
+  color: rgba(243, 237, 226, 0.88);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  letter-spacing: 0.015em;
+}
+
+/* 60s Stillness Bar */
+.wm-stillness {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.wm-stillness-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wm-stillness-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wm-timer-readout {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-timer-readout b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.wm-hairline-track {
+  margin-top: 16px;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.wm-hairline-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--sage) 100%);
+  transition: width 0.25s linear;
+}
+
+.wm-closing {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  text-align: center;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.wm-closing.complete {
+  border-color: color-mix(in srgb, var(--sage) 50%, transparent);
+  background: color-mix(in srgb, var(--sage) 6%, var(--bg));
+}
+
+.wm-closing-quote {
+  font-family: var(--disp);
+  font-style: italic;
+  font-size: clamp(1.32rem, 2.5vw, 1.78rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.wm-closing-note {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  max-width: 56ch;
+  margin-inline: auto;
+  line-height: 1.58;
+}
+
+/* Reduced-motion safety net in CSS */
+html[data-motion="reduced"] .wm-cloud,
+html[data-motion="reduced"] .wm-lanes {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-lane {
+    height: auto;
+    padding: 0 16px;
+    justify-content: center;
+  }
+
+  .wm-cloud {
+    animation: none !important;
+    position: static;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE REFINEMENTS (<= 900px and 390px mobile)
+   ============================================================================ */
+@media (max-width: 900px) {
+  .pw-stage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .wm-lineage {
+    grid-template-columns: 1fr;
+  }
+
+  .wm-lineage-item,
+  .wm-lineage-item + .wm-lineage-item {
+    padding: 18px 0;
+    border-left: 0;
+  }
+
+  .wm-lineage-item + .wm-lineage-item {
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 600px) {
+  .pw-plate-card {
+    padding: 14px;
+  }
+
+  .pw-verse-card {
+    padding: 18px;
+  }
+
+  .pw-canvas-caption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    font-size: 0.6rem;
+  }
+
+  .pw-canvas-pill {
+    padding: 3px 8px;
+  }
+
+  .wm-picker,
+  .wm-exhibit {
+    padding: 16px;
+  }
+
+  .wm-custom-form {
+    grid-template-columns: 1fr;
+  }
+
+  .wm-mode-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wm-mode-btn {
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .wm-sky {
+    min-height: 300px;
+  }
+
+  .wm-sky-horizon {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    font-size: 0.6rem;
+  }
+
+  .wm-static-grid {
+    grid-template-columns: 1fr;
+    padding: 18px 14px 58px;
+  }
+
+  .wm-cloud.inside {
+    font-size: 1.15rem;
+    padding: 7px 14px;
+  }
+
+  .wm-cloud.witness {
+    font-size: 0.8rem;
+    padding: 6px 13px;
+  }
+}

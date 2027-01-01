@@ -65,36 +65,43 @@ export function ageYears(birth: Date, on = new Date()): number {
   if (m < 0 || (m === 0 && on.getDate() < birth.getDate())) y -= 1;
   return y;
 }
+export function exactAgeYears(birthISO: string, now = new Date()): number {
+  const birth = parseLocalDate(birthISO);
+  if (!birth) return 0;
+  return Math.max(0, (now.getTime() - birth.getTime()) / (365.2425 * 86400 * 1000));
+}
 export function weeksLived(birth: Date, on = new Date()): number {
   return Math.max(0, Math.floor((on.getTime() - birth.getTime()) / (7 * 24 * 3600 * 1000)));
 }
-export const WEEKS_PER_YEAR = 365.2425 / 7; // 52.1775
 
-/** Age on another planet = Earth years / orbital period in Earth years (NASA fact sheet). */
+/** Age on another planet = exact Earth years / orbital period in Earth years (NASA fact sheet). */
 export const planetaryAge = (earthYears: number, periodEarthYears: number) =>
   earthYears / periodEarthYears;
 
 /* ---- habits compounding (illustration, per James Clear, Atomic Habits ch.1) ---- */
 export const compound = (dailyPct: number, days: number) => Math.pow(1 + dailyPct / 100, days);
 
-/* ---- cosmic calendar: 13.787 Gyr scaled to one year ---- */
+/* ---- cosmic calendar: 13.787 Gyr scaled to one 365-day year ---- */
 export const UNIVERSE_GYR = 13.787;
+const COSMIC_YEAR_SEC = 365 * 86400;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 export function cosmicDateFromGya(gya: number): string {
   const frac = clamp01(1 - gya / UNIVERSE_GYR);
-  const totalSec = frac * 365 * 86400;
+  const totalSec = Math.min(COSMIC_YEAR_SEC - 1, frac * COSMIC_YEAR_SEC);
   const dayOfYear = Math.floor(totalSec / 86400);
   const secOfDay = Math.floor(totalSec % 86400);
-  const leap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
-  const mdays = [31, leap(2024) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   let d = dayOfYear, mo = 0;
-  while (mo < 11 && d >= mdays[mo]) { d -= mdays[mo]; mo++; }
+  while (mo < 11 && d >= MONTH_DAYS[mo]) { d -= MONTH_DAYS[mo]; mo++; }
   const hh = String(Math.floor(secOfDay / 3600)).padStart(2, '0');
   const mi = String(Math.floor((secOfDay % 3600) / 60)).padStart(2, '0');
   const ss = String(secOfDay % 60).padStart(2, '0');
   const late = dayOfYear >= 364;
   const time = late ? `${hh}:${mi}:${ss}` : '';
   return `${MONTHS[mo]} ${d + 1}${time ? `, ${time}` : ''}`;
+}
+export function cosmicSecondsForYears(earthYears: number): number {
+  return (Math.max(0, earthYears) / (UNIVERSE_GYR * 1e9)) * COSMIC_YEAR_SEC;
 }
 export function gyaFromCosmicFraction(frac01: number): number {
   return UNIVERSE_GYR * (1 - clamp01(frac01));

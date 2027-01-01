@@ -29,6 +29,20 @@ export default function BeautyFame() {
                   </span>
                 </div>
                 <DragCompare before={f.young} after={f.old} caption={f.caption} initial={0.48} />
+                <div
+                  style={{
+                    marginTop: 12,
+                    paddingTop: 10,
+                    borderTop: '1px solid var(--line-soft)',
+                  }}
+                >
+                  <p className="eyebrow plain sage" style={{ fontSize: '0.66rem' }}>
+                    Camera Freeze vs. Lived Years
+                  </p>
+                  <p className="small" style={{ marginTop: 4, color: 'var(--ink-2)' }}>
+                    {f.cameraVsLived}
+                  </p>
+                </div>
               </article>
             </Reveal>
           ))}
